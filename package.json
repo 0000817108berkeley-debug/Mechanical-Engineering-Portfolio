@@ -6,8 +6,8 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "typecheck": "tsc --noEmit",
-    "build": "npm run typecheck && npm run check:content && vite build",
-    "build:hosted": "npm run typecheck && npm run check:content && node scripts/build-hosted.mjs",
+    "build": "npm run typecheck && npm run test:preservation && npm run check:content && vite build",
+    "build:hosted": "npm run typecheck && npm run test:preservation && npm run check:content && node scripts/build-hosted.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "test": "node --import tsx --test server/local-editor.test.ts",
     "test:browser": "playwright test",
@@ -16,6 +16,7 @@
     "check:content": "node --import tsx scripts/check-content.ts",
     "check:publish": "node --import tsx scripts/check-content.ts --for-publish",
     "test:content": "node --import tsx --test scripts/check-content.test.ts",
+    "test:preservation": "node --import tsx --test server/content-preservation.test.ts",
     "test:engines": "playwright test --config playwright.engines.config.ts",
     "test:sync": "node --import tsx --test scripts/portfolio-state.test.ts scripts/portfolio-hmr.test.ts scripts/text-ids.test.ts",
     "test:workflow": "node --import tsx --test server/editor-workflow.test.ts server/editor-async.test.ts server/panel-recovery.test.ts server/editor-baseline.test.ts server/text-style-storage.test.ts",

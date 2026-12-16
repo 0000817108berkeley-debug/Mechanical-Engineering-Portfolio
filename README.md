@@ -19,6 +19,8 @@ For everyday updates, you need only a browser: open the public website → **Dev
 
 After important updates, save first and choose **Export portfolio data** to keep a dated backup on your own computer. To restore, choose **Import portfolio data**, review the loaded draft, and **Save changes**. The [owner guide](docs/hosted-editing.md#keeping-the-site-available) explains the GitHub and hosted-service dependencies: content is stored persistently, but no provider or URL is guaranteed to remain available forever.
 
+Future maintenance must preserve the owner's saved content, presentation settings, stable IDs, and referenced media. [AGENTS.md](AGENTS.md) records this standing instruction for development agents, including backups and compatibility verification before deployment. See [future website changes and your content](docs/hosted-editing.md#future-website-changes-and-your-content).
+
 ## Start locally
 
 Install [Node.js](https://nodejs.org/) 22.13+ or 24 LTS, then run from this repository:
@@ -206,6 +208,7 @@ npm.cmd run test:production
 npm.cmd run test:engines
 npm.cmd run check:content
 npm.cmd run test:content
+npm.cmd run test:preservation
 npm.cmd run test:sync
 npm.cmd run test:workflow
 npm.cmd run test:editing
@@ -220,6 +223,8 @@ npm.cmd run test:pages
 The accessibility suite checks the homepage and every viewer at desktop/mobile sizes using axe-core; automated checks supplement keyboard and visual review. The production suite builds the site and starts an ephemeral, loopback-only static host under `/Mechanical-Engineering-Portfolio/`. It verifies relative image/font/PDF-worker paths, the disabled administrator interface, and the absence of local editing code and endpoints. It stops this test host automatically. Content checks validate references and file confinement; the development server remains separate and available during testing.
 
 The optional engine smoke suite checks Firefox and WebKit in addition to the default Chrome suite: install its browser binaries once with `npx.cmd playwright install firefox webkit`, then run `npm.cmd run test:engines` while the development server is running. It covers desktop/mobile navigation, native nested dialogs and focus restoration, PDF canvas/selectable text, local draft editing, and native media playback. WebKit tests approximate Safari's rendering engine; they are not a substitute for checking the final site on a physical iPhone.
+
+`npm.cmd run test:preservation` checks compatibility with a frozen, fictional saved portfolio rather than regenerating the test data from the current template. Both `build` and `build:hosted` run it before producing deployment files. Preserve that fixture when changing the schema; add a lossless migration when needed.
 
 `npm.cmd run test:sync` verifies clean-preview hot reload and preservation of unsaved drafts using an isolated temporary project. The browser suite also checks narrow 320-CSS-pixel reflow, keyboard confinement inside nested dialogs, and long PDFs with mixed page sizes; synthetic PDFs are generated in memory without changing your portfolio.
 

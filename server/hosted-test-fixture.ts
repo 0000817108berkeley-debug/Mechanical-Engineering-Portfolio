@@ -6,7 +6,10 @@ import type { HostedEnv, Statement } from "./hosted-types";
 
 /** Execute production SQL against SQLite, including transactional D1-style batches. */
 export class TestDatabase {
-  readonly sqlite = new DatabaseSync(":memory:");
+  readonly sqlite: DatabaseSync;
+  constructor(filename = ":memory:") {
+    this.sqlite = new DatabaseSync(filename);
+  }
   beforeRun?: (query: string, values: unknown[]) => Promise<void>;
   prepare(query: string): Statement {
     const owner = this;

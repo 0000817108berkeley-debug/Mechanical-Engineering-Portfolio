@@ -18,6 +18,14 @@ Pages is the public viewer; the hosted editor retains owner sign-in, uploads, an
 
 Closing the editor or entering preview keeps the current in-memory draft. Refreshing or leaving the page can lose unsaved edits. **Discard changes** restores the saved baseline; it does not delete uploaded files that were staged during the draft. If another tab has already saved a newer revision, saving is refused: export your draft first, then reload and review the latest saved content before merging changes.
 
+## Future website changes and your content
+
+Saved portfolio information and presentation settings are stored separately from the application code. Normal website rebuilds and deployments retain them, including text edits, formatting, hidden entries, ordering, icon scale, coursework settings, custom sections, and media references.
+
+The repository's [preservation instructions](../AGENTS.md) apply to future development work. They require a fresh backup before deployment or data migration, preservation of existing fields and text/item IDs, continued availability of referenced media, and compatibility checks before release. Changes to the data format must migrate existing values rather than reset them to the template. Both production build commands run `test:preservation`, which checks a frozen saved-data fixture independently of the current template; a failure stops the build.
+
+Use **Save changes** and wait for its confirmation before handing the site over for an update. An unsaved draft is still held in the current browser session; editor tabs, search queries, and open/closed form panels are temporary interface state. **Export portfolio data** provides an additional portable copy of your content and settings. You do not need to repeat the preservation instruction in each request made in this repository.
+
 ## Add your passkey
 
 1. Sign in with your owner password on the hosted owner editor address.

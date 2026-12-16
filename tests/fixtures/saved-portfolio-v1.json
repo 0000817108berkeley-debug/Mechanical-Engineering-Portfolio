@@ -1,0 +1,440 @@
+{
+  "schemaVersion": 1,
+  "textStyleVersion": 2,
+  "copy": {
+    "headerName": "Saved engineer header",
+    "workNote": "Saved wording: design → test → improve.",
+    "projectsNote": "",
+    "footerNote": "A deliberately customized footer",
+    "documentPage": "Sheet {page}",
+    "download": "Keep a copy"
+  },
+  "textStyles": [
+    {
+      "id": "profile--introduction",
+      "scale": 135,
+      "hidden": false,
+      "text": ""
+    },
+    {
+      "id": "copy--workNote",
+      "scale": 87,
+      "hidden": true,
+      "text": "Preserved hidden wording"
+    },
+    {
+      "id": "projects--project-b--blocks--figure-z--title",
+      "scale": 115,
+      "hidden": false,
+      "text": "Saved figure title"
+    },
+    {
+      "id": "customSections--methods--entries--cad--title",
+      "scale": 140,
+      "hidden": false
+    },
+    {
+      "id": "recovery--ambiguous--1",
+      "unresolvedTarget": "projects--split--id--title",
+      "scale": 175,
+      "hidden": false,
+      "text": "Unresolved legacy wording must survive."
+    }
+  ],
+  "appearance": { "introIconScale": 2.3 },
+  "settings": { "showPlaceholders": false },
+  "profile": {
+    "name": "Anonymous Fixture Engineer",
+    "discipline": "Mechanical engineering",
+    "university": "Example Institute",
+    "graduation": "2028",
+    "introduction": "Line one is intentional.\nLine two preserves spacing & punctuation.",
+    "location": "",
+    "photo": {
+      "id": "portrait",
+      "hidden": false,
+      "sample": false,
+      "src": "assets/preservation/pixel.png",
+      "alt": "Anonymous fixture portrait",
+      "caption": "",
+      "location": "",
+      "date": "2026",
+      "position": "25% 70%"
+    },
+    "resume": {
+      "id": "resume",
+      "hidden": false,
+      "sample": false,
+      "title": "Saved resume",
+      "category": "Resume",
+      "kind": "pdf",
+      "src": "assets/preservation/document.pdf",
+      "original": "",
+      "transcript": ""
+    },
+    "resumePreview": "assets/preservation/pixel.png",
+    "universityLogo": "assets/preservation/pixel.png",
+    "universityLogoSample": false,
+    "linkedin": "https://example.test/profile?view=saved",
+    "github": "",
+    "linksSample": false
+  },
+  "certifications": [
+    {
+      "id": "award",
+      "hidden": true,
+      "sample": false,
+      "name": "Saved award",
+      "organization": "Example Organization",
+      "date": "",
+      "url": "",
+      "resource": {
+        "id": "evidence",
+        "hidden": false,
+        "sample": false,
+        "title": "Award evidence",
+        "category": "Certificate",
+        "kind": "pdf",
+        "src": "assets/preservation/document.pdf"
+      }
+    }
+  ],
+  "work": [
+    {
+      "id": "work-z",
+      "hidden": false,
+      "sample": false,
+      "doNotExpand": false,
+      "organization": "Example Workshop",
+      "role": "Fixture intern",
+      "location": "",
+      "dates": "2026",
+      "logo": "assets/preservation/pixel.png",
+      "logoSample": false,
+      "description": "Saved work description",
+      "bullets": [
+        "Third idea intentionally first",
+        "",
+        "First idea intentionally last"
+      ],
+      "resources": [
+        {
+          "id": "evidence",
+          "hidden": false,
+          "sample": false,
+          "title": "Work evidence",
+          "category": "Report",
+          "kind": "pdf",
+          "src": "assets/preservation/document.pdf"
+        }
+      ]
+    },
+    {
+      "id": "work-a",
+      "hidden": true,
+      "sample": true,
+      "doNotExpand": true,
+      "organization": "Earlier Example",
+      "role": "Assistant",
+      "location": "",
+      "dates": "2025",
+      "logo": "",
+      "logoSample": true,
+      "description": "",
+      "bullets": [],
+      "resources": []
+    }
+  ],
+  "projects": [
+    {
+      "id": "project-b",
+      "hidden": false,
+      "sample": false,
+      "doNotExpand": false,
+      "title": "Second project displayed first",
+      "year": 2026,
+      "category": "Design",
+      "date": "2026-06",
+      "course": "",
+      "association": { "type": "work", "referenceId": "work-z", "text": "" },
+      "team": "Two people",
+      "contributions": "Saved individual contribution",
+      "cover": "assets/preservation/pixel.png",
+      "coverSample": false,
+      "overview": "Saved overview",
+      "github": "https://example.test/project",
+      "blocks": [
+        {
+          "id": "figure-z",
+          "hidden": false,
+          "sample": false,
+          "type": "image",
+          "title": "Original figure title",
+          "text": "",
+          "src": "assets/preservation/pixel.png"
+        },
+        {
+          "id": "notes-a",
+          "hidden": true,
+          "sample": false,
+          "type": "list",
+          "title": "Hidden notes",
+          "items": ["Later bullet first", "Earlier bullet second", ""]
+        },
+        {
+          "id": "report",
+          "hidden": false,
+          "sample": false,
+          "type": "document",
+          "title": "",
+          "resource": {
+            "id": "evidence",
+            "hidden": false,
+            "sample": false,
+            "title": "Project evidence",
+            "category": "Report",
+            "kind": "pdf",
+            "src": "assets/preservation/document.pdf",
+            "original": "https://example.test/slides.pptx"
+          }
+        },
+        {
+          "id": "model",
+          "hidden": false,
+          "sample": false,
+          "type": "model",
+          "title": "Saved model",
+          "src": "assets/preservation/model.gltf"
+        }
+      ]
+    },
+    {
+      "id": "project-a",
+      "hidden": true,
+      "sample": false,
+      "doNotExpand": true,
+      "title": "First project displayed second",
+      "year": 2026,
+      "category": "Analysis",
+      "date": "",
+      "course": "Saved manual course label",
+      "association": { "type": "course", "referenceId": "course-z" },
+      "team": "",
+      "contributions": "",
+      "cover": "",
+      "coverSample": false,
+      "overview": "",
+      "blocks": [],
+      "github": ""
+    }
+  ],
+  "semesters": [
+    {
+      "id": "term-z",
+      "hidden": false,
+      "sample": false,
+      "label": "Later term first",
+      "level": "Third year",
+      "courses": [
+        {
+          "id": "course-z",
+          "hidden": false,
+          "sample": false,
+          "doNotExpand": false,
+          "grade": "A-",
+          "hideGrade": false,
+          "code": "EX 210",
+          "title": "Saved engineering course",
+          "status": "completed",
+          "categories": {
+            "humanities": false,
+            "coreTechnical": true,
+            "technicalElective": false
+          },
+          "description": "Saved course description",
+          "instructor": "",
+          "resources": [
+            {
+              "id": "evidence",
+              "hidden": false,
+              "sample": false,
+              "title": "Course notes",
+              "category": "Notes",
+              "kind": "pdf",
+              "src": "assets/preservation/document.pdf"
+            }
+          ]
+        },
+        {
+          "id": "course-a",
+          "hidden": true,
+          "sample": true,
+          "doNotExpand": true,
+          "grade": "",
+          "hideGrade": true,
+          "code": "EX 110",
+          "title": "Earlier course second",
+          "status": "planned",
+          "categories": {
+            "humanities": true,
+            "coreTechnical": false,
+            "technicalElective": true
+          },
+          "description": "",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "term-a",
+      "hidden": true,
+      "sample": false,
+      "label": "Earlier empty term",
+      "level": "",
+      "courses": []
+    }
+  ],
+  "customSections": [
+    {
+      "id": "methods",
+      "hidden": false,
+      "sample": false,
+      "title": "Saved methods",
+      "description": "",
+      "entries": [
+        {
+          "id": "cad",
+          "hidden": false,
+          "sample": false,
+          "doNotExpand": false,
+          "title": "Saved CAD skill",
+          "thumbnail": "assets/preservation/pixel.png",
+          "thumbnailSample": false,
+          "description": "Saved description",
+          "acquiredHow": "Practice and iteration",
+          "images": [
+            {
+              "id": "detail",
+              "hidden": false,
+              "sample": false,
+              "src": "assets/preservation/pixel.png",
+              "alt": "Saved skill image",
+              "caption": ""
+            }
+          ],
+          "resources": [
+            {
+              "id": "evidence",
+              "hidden": false,
+              "sample": false,
+              "title": "Skill evidence",
+              "category": "Report",
+              "kind": "pdf",
+              "src": "assets/preservation/document.pdf"
+            }
+          ],
+          "blocks": [
+            {
+              "id": "reflection",
+              "hidden": false,
+              "sample": false,
+              "type": "text",
+              "title": "",
+              "text": "Saved reflection."
+            }
+          ]
+        },
+        {
+          "id": "measurement",
+          "hidden": true,
+          "sample": false,
+          "doNotExpand": true,
+          "title": "Hidden skill",
+          "thumbnail": "",
+          "thumbnailSample": false,
+          "description": "",
+          "acquiredHow": "",
+          "images": [],
+          "resources": [],
+          "blocks": []
+        }
+      ]
+    },
+    {
+      "id": "skills",
+      "hidden": true,
+      "sample": false,
+      "title": "",
+      "description": "Intentionally empty section retained after methods.",
+      "entries": []
+    }
+  ],
+  "afrotc": { "title": "Saved activities", "description": "", "photos": [] },
+  "nature": {
+    "title": "Saved gallery",
+    "description": "Order is intentional.",
+    "photos": [
+      {
+        "id": "photo-z",
+        "hidden": false,
+        "sample": false,
+        "src": "assets/preservation/pixel.png",
+        "alt": "Second photo first",
+        "caption": "",
+        "location": "",
+        "position": "60% 20%"
+      },
+      {
+        "id": "photo-a",
+        "hidden": true,
+        "sample": true,
+        "src": "assets/preservation/pixel.png",
+        "alt": "First photo second",
+        "caption": "Saved hidden caption",
+        "date": "2025"
+      }
+    ]
+  },
+  "veterans": {
+    "id": "history",
+    "hidden": false,
+    "sample": false,
+    "doNotExpand": true,
+    "title": "Saved oral history",
+    "year": 2024,
+    "category": "History",
+    "date": "",
+    "association": { "type": "manual", "text": "Independent work" },
+    "cover": "assets/preservation/pixel.png",
+    "coverSample": false,
+    "overview": "Saved interview context",
+    "blocks": []
+  },
+  "piano": {
+    "cover": "assets/preservation/pixel.png",
+    "coverSample": false,
+    "description": "Saved music description",
+    "performances": [
+      {
+        "id": "piece",
+        "hidden": false,
+        "sample": false,
+        "title": "Fixture composition",
+        "composer": "Anonymous",
+        "date": "",
+        "description": "",
+        "audio": "assets/preservation/tone.wav",
+        "video": "https://example.test/recording.mp4",
+        "captions": "assets/preservation/captions.vtt",
+        "transcript": "Speaker: this is an anonymized transcript.\n[Brief pause]"
+      }
+    ]
+  },
+  "contact": {
+    "email": "fixture@example.test",
+    "phone": "Available on request",
+    "linkedin": "",
+    "youtube": "https://example.test/channel",
+    "sample": false
+  }
+}
