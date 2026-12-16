@@ -1,2 +1,2 @@
 # Mechanical-Engineering-Portfolio
-Website to showcase my engineering projects :)
+Website to display my engineering projects from my time at Berkeley
