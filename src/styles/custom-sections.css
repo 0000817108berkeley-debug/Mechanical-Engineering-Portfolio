@@ -1,0 +1,105 @@
+.custom-entry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+  gap: 20px;
+}
+.custom-entry-tile {
+  min-width: 0;
+  text-align: left;
+}
+.custom-entry-thumbnail {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.custom-entry-thumbnail > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.custom-entry-title {
+  display: block;
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+button.custom-entry-tile:hover .custom-entry-thumbnail {
+  border-color: var(--accent);
+}
+button.custom-entry-tile:hover .tile-expand,
+button.custom-entry-tile:focus-visible .tile-expand {
+  opacity: 1;
+  transform: none;
+}
+.custom-entry-tile.is-static {
+  cursor: default;
+}
+.custom-section-empty {
+  padding: 20px 0;
+  font-size: 12px;
+}
+.custom-entry-detail {
+  padding: 30px;
+}
+.custom-entry-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 30px;
+  align-items: start;
+}
+.custom-entry-overview h3 {
+  font-size: 26px;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+.custom-entry-overview p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+.custom-entry-detail h4 {
+  font-size: 13px;
+  margin: 24px 0 10px;
+}
+.custom-entry-cover {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.custom-entry-cover > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.custom-entry-cover > svg {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+}
+.custom-entry-images,
+.custom-entry-resources {
+  margin-top: 25px;
+}
+@media (max-width: 600px) {
+  .custom-entry-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .custom-entry-detail {
+    padding: 20px;
+  }
+  .custom-entry-overview {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .custom-entry-cover {
+    width: min(220px, 100%);
+  }
+}

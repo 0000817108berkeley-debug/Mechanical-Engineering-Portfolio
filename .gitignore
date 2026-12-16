@@ -4,5 +4,6 @@ dist/
 test-results/
 playwright-report/
 *.log
+__pycache__/
 .env*
 !.env.example

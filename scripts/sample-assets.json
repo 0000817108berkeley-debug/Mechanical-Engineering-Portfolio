@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "description": "SHA-256 fingerprints of the original demonstration assets. Replacing a file with different personal content does not inherit its sample status.",
+  "assets": [
+    {
+      "path": "assets/afrotc/flight.jpg",
+      "sha256": "3fb4880a24a267efb7c39911ad399de0a9365fb99072cdd666c26b0ba170117d",
+      "source": "stock photograph"
+    },
+    {
+      "path": "assets/afrotc/horizon.jpg",
+      "sha256": "26524ae08f68d98776ea5f740c9b34fbacfb71fa4254cef448ebe8b46027c8d7",
+      "source": "stock photograph"
+    },
+    {
+      "path": "assets/afrotc/trail.jpg",
+      "sha256": "81cb6554c8d753ed2aab8906bcb1ab2b222a43e0a1281d441cb8e7c11c822922",
+      "source": "stock photograph"
+    },
+    {
+      "path": "assets/afrotc/woodland.jpg",
+      "sha256": "32cbe72af6b29eddcc034e8d50f9c383a1838192a66ced5bf61e07caa4a34bda",
+      "source": "stock photograph"
+    },
+    {
+      "path": "assets/coursework/sample-handwritten.png",
+      "sha256": "d18f7b2bca51b0cd1d5102f69dae25818cfbd42a23d9fcd640d16928b8d2c19e",
+      "source": "original sample document"
+    },
+    {
+      "path": "assets/coursework/sample-notes.pdf",
+      "sha256": "78bee0c5d7be28c29804582a7851ded352a3e0d895e3eb4d1fdc6d5806872879",
+      "source": "original sample document"
+    },
+    {
+      "path": "assets/coursework/sample-notes.png",
+      "sha256": "7011d20f186ccd936c9cc90d381d8164643807a67ca9eef6c0b289bc37c5a203",
+      "source": "original sample document"
+    },
+    {
+      "path": "assets/coursework/sample-presentation.pdf",
+      "sha256": "36cfb60d4ad40cca983434e4c0acacc7f3b78a10b68b8841aa7c592bbae4dc7f",
+      "source": "original sample document"
+    },
+    {
+      "path": "assets/coursework/sample-presentation.png",
+      "sha256": "5cd2f51546cf25a1f690ef84e5b43459344c92537ec1a1d859ac102001fefc49",
+      "source": "original sample document"
+    },
+    {
+      "path": "assets/coursework/sample-presentation.pptx",
+      "sha256": "dff604d634f853dcf782cbca4be380e71fb6f894cea8ff03b3fdf1799f44e478",
+      "source": "original sample document"
+    },
+    {
+      "path": "assets/coursework/sample-report.pdf",
+      "sha256": "5a5db5fdf87b25be4e6264b29fb9a118032bb2b8d5baf9780692e9f24e6688a8",
+      "source": "original sample document"
+    },
+    {
+      "path": "assets/coursework/sample-report.png",
+      "sha256": "5eb5e0b16eb2b6d13416830c6c64f5d394f26bcfdf0bd959758b02aa0b500e66",
+      "source": "original sample document"
+    },
+    {
+      "path": "assets/logos/amazon.svg",
+      "sha256": "2b2af93e093573ea4146a9a3b0edb4aed5be248859202e679531dcf3a560eb32",
+      "source": "placeholder wordmark"
+    },
+    {
+      "path": "assets/logos/caee.svg",
+      "sha256": "998f9b2b9a6292b359da2060970743f1e47b277a504abb566e88c293a1e3bd9d",
+      "source": "placeholder wordmark"
+    },
+    {
+      "path": "assets/logos/cal.svg",
+      "sha256": "6507cc95b90328e08943c944faf690eb214f718dc3cf2b359841a75292fc104e",
+      "source": "placeholder wordmark"
+    },
+    {
+      "path": "assets/logos/gemstar.svg",
+      "sha256": "0319b1df0bd8de3550a82e779d648eee903ec5013693fbdfe87403b0a493a036",
+      "source": "placeholder wordmark"
+    },
+    {
+      "path": "assets/logos/ssl.svg",
+      "sha256": "fdf09816093175477bc930599289b321f2b3d4e8127136e2cbef22fd4f887da0",
+      "source": "placeholder wordmark"
+    },
+    {
+      "path": "assets/nature/coast.jpg",
+      "sha256": "4d7c61e2e5c0a194bdf82b097a1070b0e45329fc2220c56e60c01eaa046545a4",
+      "source": "stock photograph"
+    },
+    {
+      "path": "assets/nature/forest.jpg",
+      "sha256": "32cbe72af6b29eddcc034e8d50f9c383a1838192a66ced5bf61e07caa4a34bda",
+      "source": "stock photograph"
+    },
+    {
+      "path": "assets/nature/lake.jpg",
+      "sha256": "26524ae08f68d98776ea5f740c9b34fbacfb71fa4254cef448ebe8b46027c8d7",
+      "source": "stock photograph"
+    },
+    {
+      "path": "assets/nature/mountain.jpg",
+      "sha256": "81cb6554c8d753ed2aab8906bcb1ab2b222a43e0a1281d441cb8e7c11c822922",
+      "source": "stock photograph"
+    },
+    {
+      "path": "assets/piano/piano.jpg",
+      "sha256": "c3b54312ce16ba0611cc9f3e85dd2b1b159b2ab0d93ab99f645779a579970f68",
+      "source": "stock photograph"
+    },
+    {
+      "path": "assets/piano/sample-tones.wav",
+      "sha256": "555d50e7da3099397c64d8b3447a7cf4f0355642208d8a8ff56fed31d01f80ab",
+      "source": "original sample media"
+    },
+    {
+      "path": "assets/profile/architecture.jpg",
+      "sha256": "9af60554353ad6fab99838aab2a7bba343dc273d3d9d9b48bcad730c34b68af8",
+      "source": "stock photograph"
+    },
+    {
+      "path": "assets/projects/2023/four-bar/cover.svg",
+      "sha256": "0df244144ab6adb2b745e9590be0699c95f99f3d9b6aa93daf5dfecace5c12d3",
+      "source": "original illustration"
+    },
+    {
+      "path": "assets/projects/2023/machined-shaft/cover.svg",
+      "sha256": "59d27a17220f2bd0d9c66a294c696617d8874ed1fc961827e67e0fab5b8fe479",
+      "source": "original illustration"
+    },
+    {
+      "path": "assets/projects/2023/measurement/cover.svg",
+      "sha256": "24aa6e3ebaf650afd0c8037559f3b31e507765bb5e938bba68bf71473b13638b",
+      "source": "original illustration"
+    },
+    {
+      "path": "assets/projects/2023/pendulum/cover.svg",
+      "sha256": "a271d8d28ebad9af9bbad389e1557d955a2ef56fa6bdb3b2c4b5ba13a5f105b1",
+      "source": "original illustration"
+    },
+    {
+      "path": "assets/projects/2024/airfoil-study/cover.svg",
+      "sha256": "b073d3608134fe39d6a845c2a1002ffc0276127a3bfd08730abbf0d29d6fe8e5",
+      "source": "original illustration"
+    },
+    {
+      "path": "assets/projects/2024/sensor-housing/cover.svg",
+      "sha256": "be35b37c48d490eb084bfc5dc7daebeedf1645301f8a8e215df6ed5a83e2f45f",
+      "source": "original illustration"
+    },
+    {
+      "path": "assets/projects/2024/suspension/cover.svg",
+      "sha256": "4f18b773198fa57fafe8f7afc8b85fb863d4660a1cfd7296f31ba4c69c7ed6fd",
+      "source": "original illustration"
+    },
+    {
+      "path": "assets/projects/2024/truss-structure/cover.svg",
+      "sha256": "58310197b04079cd38ffe958698e023f53531b81529b4909fc4c10af7bfcfc74",
+      "source": "original illustration"
+    },
+    {
+      "path": "assets/projects/2025/gear-reduction/cover.svg",
+      "sha256": "3d1261b77afd31c1c7a338278e13a29b59a2c5f15daa17753c0d366042e336e4",
+      "source": "original illustration"
+    },
+    {
+      "path": "assets/projects/2025/parallel-gripper/cover.svg",
+      "sha256": "e37f85e7d6db8dab03a29bb1be9ff4844eec22cbb8627c31284f22a7d6d3487e",
+      "source": "original illustration"
+    },
+    {
+      "path": "assets/projects/2025/test-fixture/cover.svg",
+      "sha256": "4426b86612a97106c64eac597aa692dc266a846335979bac8ba616616da843c7",
+      "source": "original illustration"
+    },
+    {
+      "path": "assets/projects/2025/turbine-study/cover.svg",
+      "sha256": "d88a74115ec5eab2883173944a3f5a1e4bbbaa6377566b06d727322df29fc087",
+      "source": "original illustration"
+    },
+    {
+      "path": "assets/projects/2026/heat-exchanger/cover.svg",
+      "sha256": "10b325e9c063429c5e61b38823b9677b172387932ce406bf0644262a718bf608",
+      "source": "original illustration"
+    },
+    {
+      "path": "assets/projects/2026/robotic-bartender/cover.svg",
+      "sha256": "0a31996d2e0768d0a073d418816e95f6cb0f1502a37602d052ce42564444223f",
+      "source": "original illustration"
+    },
+    {
+      "path": "assets/projects/2026/sdr-enclosure/cover.svg",
+      "sha256": "a2b895d7e5f9ff27ae288da41c8b5fdc8effdbb9a70750d173de6ce0831e529f",
+      "source": "original illustration"
+    },
+    {
+      "path": "assets/projects/2026/spherical-wrist/cover.svg",
+      "sha256": "b56f431e173898dca208ee71073a618f05b9abe2cf15f68a52dded8b74956743",
+      "source": "original illustration"
+    },
+    {
+      "path": "assets/projects/2026/spherical-wrist/sample-motion.mp4",
+      "sha256": "3598549f6e50b8a343b92d5111e8a1b4f0eadedc475e15c37cabcfdfe42b925a",
+      "source": "original sample media"
+    },
+    {
+      "path": "assets/resume/sample-resume.pdf",
+      "sha256": "cc9ec60ac7dc4447ade8e0af44c803bd8a983f393ee7adeb9a06f66eef0fa78f",
+      "source": "original sample document"
+    },
+    {
+      "path": "assets/resume/sample-resume.png",
+      "sha256": "0ffb761db1c06d0cc19c1406c23583d03d269967a0d34be643ccd45e6121217b",
+      "source": "original sample document"
+    },
+    {
+      "path": "assets/veterans-history/archive.jpg",
+      "sha256": "d991f80796c75f5c300fe6ff36f5cf125975d7f5dbd8745e5ef6644c492269e6",
+      "source": "stock photograph"
+    }
+  ]
+}

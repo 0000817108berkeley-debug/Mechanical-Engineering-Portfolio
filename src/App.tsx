@@ -1,108 +1,1092 @@
-import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Check, ChevronLeft, ChevronRight, Code2, Copy, Download, Expand, FileText, LockKeyhole, MapPin, Menu, Pencil, Plus, X } from 'lucide-react';
-import initialData from './content/portfolio.json';
-import type { Course, Gallery, Photo, PortfolioData, Project, Resource, Work } from './types';
-import { asset, readable, visible } from './lib';
-import { Modal } from './components/Modal';
-import { BrandIcon } from './components/BrandIcon';
-import ProjectDetails from './components/ProjectDetails';
+import { UiText } from "./text/Typography";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  ArrowUp,
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  Code2,
+  LockKeyhole,
+  Menu,
+  Pencil,
+  X,
+} from "lucide-react";
+import initialData from "./content/portfolio.json";
+import type { Photo, PortfolioData, Resource } from "./types";
+import { readable, visible } from "./lib";
+import { Modal } from "./components/Modal";
+import { Lightbox } from "./components/Lightbox";
+import { ResourceList } from "./components/ResourceList";
+import { MediaPlayer } from "./components/MediaPlayer";
+import { MetadataSeparator } from "./components/MetadataSeparator";
+import { AdministratorFields } from "./components/AdministratorFields";
+import { DocumentViewerFrame } from "./components/DocumentViewerFrame";
+import { AsyncPanel } from "./components/AsyncPanel";
+import { HostedPortfolioData } from "./components/HostedPortfolioData";
+import { SummarySection } from "./sections/SummarySection";
+import { WorkHistorySection } from "./sections/WorkHistorySection";
+import { ProjectsSection } from "./sections/ProjectsSection";
+import {
+  CourseworkSection,
+  CourseCategoryLabels,
+  CourseGradeLabel,
+} from "./sections/CourseworkSection";
+import { FunFactsSection } from "./sections/FunFactsSection";
+import { ContactSection } from "./sections/ContactSection";
+import { usePortfolioData } from "./hooks/usePortfolioData";
+import { useNavigationFit } from "./hooks/useNavigationFit";
+import { TypographyProvider, FieldText } from "./text/Typography";
+import type { CopyKey } from "./text/copy";
+import {
+  withDefaultCustomSections,
+  customSectionAnchor,
+} from "./content/custom-sections";
+import { CustomSectionsSection } from "./sections/CustomSectionsSection";
+import { HOSTED_EDITOR } from "./editor/hosted-config";
+import { authRequest, type HostedSession } from "./editor/hosted-auth";
+import { OWNER_EDITOR_URL, PAGES_PUBLIC } from "./public-config";
+import { sourceIndex } from "./content/sourceIndex";
+import {
+  selectDocument,
+  resolveDocument,
+  selectGallery,
+  resolveGallery,
+  type GallerySelection,
+} from "./content/mediaSelection";
 
-const DocumentViewer = lazy(() => import('./components/DocumentViewer'));
-const Editor = import.meta.env.DEV ? lazy(() => import('./editor/Editor')) : null;
-const sections = [['summary', 'Summary'], ['work-history', 'Work History'], ['university-projects', 'University Projects'], ['coursework', 'Coursework'], ['fun-facts', 'Fun Facts'], ['contact', 'Contact']];
-type Detail = { type: 'project'; id: string } | { type: 'course'; course: Course; semester: string } | { type: 'work'; work: Work } | { type: 'veterans' } | { type: 'piano' } | { type: 'admin' };
+const loadProjectDetails = () => import("./components/ProjectDetails");
+const loadCustomEntryDetails = () => import("./components/CustomEntryDetails");
+const loadHostedLogin = HOSTED_EDITOR
+  ? () => import("./editor/HostedLogin")
+  : null;
+const loadOwnerSecurity = HOSTED_EDITOR
+  ? () => import("./editor/OwnerSecurity")
+  : null;
+const loadEditor = HOSTED_EDITOR
+  ? () => import("./editor/HostedEditor")
+  : import.meta.env.DEV
+    ? () => import("./editor/Editor")
+    : null;
+const primarySections = [
+  ["summary", "Summary"],
+  ["work-history", "Work History"],
+  ["university-projects", "University Projects"],
+  ["coursework", "Coursework"],
+  ["fun-facts", "Fun Facts"],
+];
+const sectionCopy: Record<string, CopyKey> = {
+  summary: "summary",
+  "work-history": "workHistory",
+  "university-projects": "universityProjects",
+  coursework: "coursework",
+  "fun-facts": "funFacts",
+  contact: "contact",
+};
+type Detail =
+  | { type: "project"; id: string }
+  | { type: "course"; courseId: string; semesterId: string }
+  | { type: "work"; workId: string }
+  | { type: "veterans" }
+  | { type: "piano" }
+  | { type: "custom"; sectionId: string; entryId: string }
+  | { type: "security" }
+  | { type: "admin" };
 
 export default function App() {
-  const [data, setData] = useState<PortfolioData>(initialData as PortfolioData);
-  const [active, setActive] = useState('summary');
+  return HOSTED_EDITOR || PAGES_PUBLIC ? (
+    <HostedPortfolioData>
+      {(source, preserveDraft) => (
+        <PortfolioApp source={source} onDraftChange={preserveDraft} />
+      )}
+    </HostedPortfolioData>
+  ) : (
+    <PortfolioApp source={initialData as PortfolioData} />
+  );
+}
+
+function PortfolioApp({
+  source,
+  onDraftChange,
+}: {
+  source: PortfolioData;
+  onDraftChange?: (data: PortfolioData) => void;
+}) {
+  const sourceData = useMemo(() => withDefaultCustomSections(source), [source]);
+  const {
+    data,
+    savedData,
+    setData: changeData,
+    acceptSaved,
+    conflict,
+  } = usePortfolioData(sourceData);
+  const setData = useCallback(
+    (next: PortfolioData) => {
+      // Capture the attempted edit before a later rendering failure can unmount it.
+      onDraftChange?.(next);
+      changeData(next);
+    },
+    [changeData, onDraftChange],
+  );
+  const [active, setActive] = useState("summary");
+  const navigationTarget = useRef<string | null>(null);
+  const initialNavigation = useRef(true);
   const [menu, setMenu] = useState(false);
   const [detail, setDetail] = useState<Detail | null>(null);
-  const [document, setDocument] = useState<Resource | null>(null);
-  const [lightbox, setLightbox] = useState<{ photos: Photo[]; index: number } | null>(null);
-  const [external, setExternal] = useState<{ name: string; url: string } | null>(null);
+  const [document, setDocument] = useState<string | null>(null);
+  const [lightbox, setLightbox] = useState<GallerySelection | null>(null);
+  const [external, setExternal] = useState<{
+    name: string;
+    url: string;
+  } | null>(null);
   const [editing, setEditing] = useState(false);
   const [editorOpen, setEditorOpen] = useState(false);
-  const [editorSection, setEditorSection] = useState('profile');
+  const [editorSection, setEditorSection] = useState("profile");
   const [previewing, setPreviewing] = useState(false);
+  const [ownerSession, setOwnerSession] = useState<HostedSession>({
+    authenticated: false,
+    hasPasskeys: false,
+  });
+  const ownerSessionRef = useRef(ownerSession);
+  const autoEditStarted = useRef(false);
+  ownerSessionRef.current = ownerSession;
   const samples = data.settings.showPlaceholders;
-  const projects = visible(data.projects, samples);
-  const showPhoto = !data.profile.photo.hidden && (samples || !data.profile.photo.sample);
-  const showResume = !data.profile.resume.hidden && (samples || !data.profile.resume.sample);
+  const customSections = useMemo(
+    () => visible(data.customSections ?? [], samples),
+    [data.customSections, samples],
+  );
+  const sections = useMemo(
+    () => [
+      ...primarySections,
+      ...customSections.map((section) => [
+        customSectionAnchor(section),
+        section.title,
+      ]),
+      ["contact", "Contact"],
+    ],
+    [customSections],
+  );
+  const navigationContent = useMemo(
+    () => ({
+      sections,
+      copy: data.copy,
+      textStyles: data.textStyles,
+      name: data.profile.name,
+    }),
+    [sections, data.copy, data.textStyles, data.profile.name],
+  );
+  const { headerRef, compact: compactNavigation } =
+    useNavigationFit(navigationContent);
+  const currentCustomSection =
+    detail?.type === "custom"
+      ? customSections.find((section) => section.id === detail.sectionId)
+      : undefined;
+  const currentCustomEntry =
+    detail?.type === "custom" && currentCustomSection
+      ? visible(currentCustomSection.entries, samples).find(
+          (entry) => entry.id === detail.entryId && !entry.doNotExpand,
+        )
+      : undefined;
+  const contentIndex = useMemo(() => sourceIndex(data), [data]);
+  const activeDocument = resolveDocument(data, contentIndex, document, samples);
+  const activeGallery = resolveGallery(contentIndex, lightbox, samples);
+  useEffect(() => {
+    if (document && !activeDocument) setDocument(null);
+    if (lightbox && !activeGallery) setLightbox(null);
+    else if (
+      lightbox &&
+      activeGallery &&
+      (lightbox.selected !== activeGallery.selection.selected ||
+        lightbox.index !== activeGallery.index)
+    )
+      setLightbox(activeGallery.selection);
+  }, [document, activeDocument, lightbox, activeGallery]);
+  // Match modal navigation to the visible, year-grouped grid. Sort is stable,
+  // so the editor's ordering within a year is preserved.
+  const projects = visible(data.projects, samples).sort(
+    (a, b) => b.year - a.year,
+  );
+  const expandableProjects = projects.filter((project) => !project.doNotExpand);
+  const currentSemester =
+    detail?.type === "course"
+      ? visible(data.semesters, samples).find(
+          (semester) => semester.id === detail.semesterId,
+        )
+      : undefined;
+  const currentCourse =
+    detail?.type === "course" && currentSemester
+      ? visible(currentSemester.courses, samples).find(
+          (course) => course.id === detail.courseId && !course.doNotExpand,
+        )
+      : undefined;
+  const currentWork =
+    detail?.type === "work"
+      ? visible(data.work, samples).find(
+          (work) => work.id === detail.workId && !work.doNotExpand,
+        )
+      : undefined;
+  const currentProject =
+    detail?.type === "project"
+      ? expandableProjects.find((project) => project.id === detail.id)
+      : undefined;
+  const showVeterans =
+    !data.veterans.hidden &&
+    !data.veterans.doNotExpand &&
+    (samples || !data.veterans.sample);
+  useEffect(() => {
+    const removed =
+      (detail?.type === "veterans" && !showVeterans) ||
+      (detail?.type === "course" && !currentCourse) ||
+      (detail?.type === "work" && !currentWork) ||
+      (detail?.type === "project" && !currentProject) ||
+      (detail?.type === "custom" && !currentCustomEntry);
+    if (removed) setDetail(null);
+  }, [
+    detail?.type,
+    showVeterans,
+    currentCourse,
+    currentWork,
+    currentProject,
+    currentCustomEntry,
+  ]);
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      // A short section near the bottom cannot reach the usual activation line.
+      // Keep an explicitly chosen destination active until the user scrolls.
+      if (
+        navigationTarget.current &&
+        sections.some(([id]) => id === navigationTarget.current)
+      ) {
+        setActive(navigationTarget.current);
+        return;
+      }
+      const line = window.innerHeight * 0.28;
+      let current = "summary";
+      for (const [id] of sections) {
+        const top =
+          window.document.getElementById(id)?.getBoundingClientRect().top ??
+          Infinity;
+        if (top > line) break;
+        current = id;
+      }
+      if (
+        window.innerHeight + window.scrollY >=
+        window.document.documentElement.scrollHeight - 8
+      )
+        current = "contact";
+      setActive(current);
+    };
+    const scroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    const scrollIntent = (event: Event) => {
+      if (event.target instanceof Element && event.target.closest("dialog"))
+        return;
+      if (
+        event instanceof KeyboardEvent &&
+        ![
+          "ArrowUp",
+          "ArrowDown",
+          "PageUp",
+          "PageDown",
+          "Home",
+          "End",
+          " ",
+        ].includes(event.key)
+      )
+        return;
+      navigationTarget.current = null;
+      scroll();
+    };
+    const hashChanged = () => {
+      const target = window.location.hash.slice(1);
+      navigationTarget.current = sections.some(([id]) => id === target)
+        ? target
+        : null;
+      scroll();
+    };
+    const scrollbarIntent = (event: PointerEvent) => {
+      if (event.clientX >= window.document.documentElement.clientWidth)
+        scrollIntent(event);
+    };
+    window.addEventListener("scroll", scroll, { passive: true });
+    window.addEventListener("wheel", scrollIntent, { passive: true });
+    window.addEventListener("touchstart", scrollIntent, { passive: true });
+    window.addEventListener("keydown", scrollIntent);
+    window.addEventListener("hashchange", hashChanged);
+    window.addEventListener("pointerdown", scrollbarIntent, { passive: true });
+    if (initialNavigation.current) {
+      initialNavigation.current = false;
+      const target = window.location.hash.slice(1);
+      if (sections.some(([id]) => id === target)) {
+        navigationTarget.current = target;
+        window.document
+          .getElementById(target)
+          ?.scrollIntoView({ behavior: "instant" });
+      }
+    }
+    update();
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", scroll);
+      window.removeEventListener("wheel", scrollIntent);
+      window.removeEventListener("touchstart", scrollIntent);
+      window.removeEventListener("keydown", scrollIntent);
+      window.removeEventListener("hashchange", hashChanged);
+      window.removeEventListener("pointerdown", scrollbarIntent);
+    };
+  }, [sections]);
 
   useEffect(() => {
-    let ticking = false;
-    const update = () => {
-      const line = window.innerHeight * .28;
-      let current = 'summary';
-      for (const [id] of sections) if ((window.document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= line) current = id;
-      if (window.innerHeight + window.scrollY >= window.document.documentElement.scrollHeight - 8) current = 'contact';
-      setActive(current); ticking = false;
+    if (!menu) return;
+    const closeMenu = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenu(false);
+        window.document
+          .querySelector<HTMLButtonElement>(".mobile-toggle")
+          ?.focus();
+      }
     };
-    const scroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
-    window.addEventListener('scroll', scroll, { passive: true }); update();
-    return () => window.removeEventListener('scroll', scroll);
+    const clickOutside = (event: PointerEvent) => {
+      if (!(event.target as HTMLElement).closest(".site-header"))
+        setMenu(false);
+    };
+    window.addEventListener("keydown", closeMenu);
+    window.addEventListener("pointerdown", clickOutside);
+    return () => {
+      window.removeEventListener("keydown", closeMenu);
+      window.removeEventListener("pointerdown", clickOutside);
+    };
+  }, [menu]);
+
+  const edit = (section: string) => {
+    if (HOSTED_EDITOR && !ownerSession.authenticated) {
+      setDetail({ type: "admin" });
+      return;
+    }
+    setEditorSection(section);
+    setEditing(true);
+    setPreviewing(false);
+    setEditorOpen(true);
+  };
+  const enterDeveloperMode = async () => {
+    if (!HOSTED_EDITOR) {
+      if (PAGES_PUBLIC) {
+        window.location.assign(OWNER_EDITOR_URL);
+        return;
+      }
+      if (import.meta.env.DEV) edit("profile");
+      else setDetail({ type: "admin" });
+      return;
+    }
+    try {
+      const session = await authRequest<HostedSession>("session");
+      setOwnerSession(session);
+      if (session.authenticated) {
+        setEditorSection("profile");
+        setEditing(true);
+        setPreviewing(false);
+        setEditorOpen(true);
+      } else setDetail({ type: "admin" });
+    } catch {
+      setDetail({ type: "admin" });
+    }
+  };
+  useEffect(() => {
+    if (
+      HOSTED_EDITOR &&
+      !autoEditStarted.current &&
+      new URLSearchParams(window.location.search).get("edit") === "1"
+    ) {
+      autoEditStarted.current = true;
+      void enterDeveloperMode();
+    }
   }, []);
+  const editButton = (section: string) =>
+    editing && !previewing ? (
+      <button className="edit-button" onClick={() => edit(section)}>
+        <Pencil size={13} /> <UiText name="edit" keepAccessible />
+      </button>
+    ) : null;
+  const openExternal = (name: string, url: string) => {
+    if (url) setExternal({ name, url });
+  };
+  const openPhotos = (photos: Photo[], index = 0) =>
+    setLightbox(selectGallery(contentIndex, photos, index));
+  const openDocument = (resource: Resource) =>
+    setDocument(selectDocument(contentIndex, resource));
+  const projectIndex = expandableProjects.findIndex(
+    (p) => p.id === currentProject?.id,
+  );
+  const jumpProject = (delta: number) =>
+    setDetail({
+      type: "project",
+      id: expandableProjects[
+        (projectIndex + delta + expandableProjects.length) %
+          expandableProjects.length
+      ].id,
+    });
 
-  const edit = (section: string) => { setEditorSection(section); setEditing(true); setPreviewing(false); setEditorOpen(true); };
-  const editButton = (section: string) => editing && !previewing ? <button className="edit-button" onClick={() => edit(section)}><Pencil size={13}/> Edit</button> : null;
-  const openExternal = (name: string, url: string) => { if (url) setExternal({ name, url }); };
-  const openPhotos = (photos: Photo[], index = 0) => setLightbox({ photos, index });
-  const currentProject = detail?.type === 'project' ? projects.find(p => p.id === detail.id) : undefined;
-  const projectIndex = projects.findIndex(p => p.id === currentProject?.id);
-  const jumpProject = (delta: number) => setDetail({ type: 'project', id: projects[(projectIndex + delta + projects.length) % projects.length].id });
-
-  return <>
-    <a className="skip-link" href="#summary">Skip to main content</a>
-    <header className="site-header"><div className="header-inner"><a href="#summary" className="wordmark" onClick={() => setMenu(false)}>{data.profile.name}<span className="wordmark-dot">.</span></a>
-      <button className="icon-button mobile-toggle" aria-expanded={menu} aria-controls="primary-navigation" aria-label={menu ? 'Close navigation' : 'Open navigation'} onClick={() => setMenu(!menu)}>{menu ? <X/> : <Menu/>}</button>
-      <nav id="primary-navigation" aria-label="Main navigation" className={menu ? 'navigation is-open' : 'navigation'}>{sections.map(([id, name]) => <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined} onClick={() => { setActive(id); setMenu(false); }}>{name}</a>)}</nav></div></header>
-    <main className="container">
-      <div className="utility-row">{editing && <span className="editing-indicator"><span/>{previewing ? 'Previewing public view' : 'Local editing active'}</span>}<button className="developer-button" onClick={() => import.meta.env.DEV ? edit('profile') : setDetail({ type: 'admin' })}><Code2 size={14}/>{previewing ? 'Return to editing' : 'Developer Mode'}</button></div>
-      <section id="summary" className="summary section">
-        <div className="section-kicker"><span className="section-number">01</span><span>SUMMARY</span>{editButton('profile')}</div>
-        <div className="intro-grid"><div className="introduction"><div className="intro-title"><h1>{data.profile.name}<span>.</span></h1><p className="discipline">{data.profile.discipline}</p></div><div className="education"><p>{data.profile.university}</p><p className="mono">Expected graduation · {data.profile.graduation}</p></div><p className="intro-description">{data.profile.introduction}</p>
-          <div className="intro-links"><img className="cal-logo" src={asset(data.profile.universityLogo)} alt="Cal Berkeley — sample wordmark"/><span className="intro-links-divider"/><button className="social-link" aria-label="View LinkedIn link" onClick={() => openExternal('LinkedIn', data.profile.linkedin)}><BrandIcon brand="linkedin"/></button><button className="social-link" aria-label="View GitHub link" onClick={() => openExternal('GitHub', data.profile.github)}><BrandIcon brand="github"/></button><span className="location"><MapPin size={12}/>{data.profile.location}</span></div>
+  return (
+    <TypographyProvider
+      data={data}
+      editing={editing && !previewing}
+      onChange={setData}
+    >
+      <a className="skip-link" href="#summary">
+        <UiText name="skipToMainContent" keepAccessible />
+      </a>
+      <header
+        ref={headerRef}
+        className={`site-header${compactNavigation ? " is-compact" : ""}`}
+      >
+        <div className="header-inner">
+          <a
+            href="#summary"
+            className="wordmark"
+            onClick={() => {
+              navigationTarget.current = "summary";
+              setActive("summary");
+              setMenu(false);
+            }}
+          >
+            <UiText name="headerName" keepAccessible />
+            <span className="wordmark-dot">
+              <UiText name="nameSuffix" />
+            </span>
+          </a>
+          <button
+            className="icon-button mobile-toggle"
+            aria-expanded={menu}
+            aria-controls="primary-navigation"
+            aria-label={menu ? "Close navigation" : "Open navigation"}
+            onClick={() => setMenu(!menu)}
+          >
+            {menu ? <X /> : <Menu />}
+          </button>
+          <nav
+            id="primary-navigation"
+            aria-label="Main navigation"
+            className={menu ? "navigation is-open" : "navigation"}
+          >
+            {sections.map(([id]) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                aria-current={active === id ? "location" : undefined}
+                onClick={() => {
+                  navigationTarget.current = id;
+                  setActive(id);
+                  setMenu(false);
+                }}
+              >
+                {sectionCopy[id] ? (
+                  <UiText name={sectionCopy[id]} keepAccessible />
+                ) : (
+                  <FieldText
+                    object={customSections.find(
+                      (section) => customSectionAnchor(section) === id,
+                    )!}
+                    field="title"
+                    keepAccessible
+                    accessibleFallback={`Custom section ${customSections.findIndex((section) => customSectionAnchor(section) === id) + 1}`}
+                  />
+                )}
+              </a>
+            ))}
+          </nav>
         </div>
-        <div className="intro-media">{showResume ? <button className="resume-preview" onClick={() => setDocument(data.profile.resume)} aria-label="Open resume"><img src={asset(data.profile.resumePreview)} alt="Preview of sample resume for Kevin Yi" fetchPriority="high"/><span className="media-expand"><Expand size={16}/></span></button> : <div className="unavailable-preview"><FileText/><span>Resume coming soon</span></div>}<div className="media-caption"><span>Résumé</span><span className="mono">{showResume && data.profile.resume.sample ? 'SAMPLE · PDF' : 'PDF'}<ArrowUpRight size={13}/></span></div></div>
-        <div className="intro-media">{showPhoto ? <button className="portrait-preview" onClick={() => openPhotos([data.profile.photo])} aria-label="Expand profile placeholder photograph"><img src={asset(data.profile.photo.src)} alt={data.profile.photo.alt} style={{ objectPosition: data.profile.photo.position || 'center' }} fetchPriority="high"/>{data.profile.photo.sample && <span className="photo-sample">PLACEHOLDER PHOTOGRAPH</span>}<span className="media-expand"><Expand size={16}/></span></button> : <div className="unavailable-preview"><MapPin/><span>Photograph coming soon</span></div>}<div className="media-caption"><span>{data.profile.photo.location || 'A different perspective'}</span><span className="mono">{data.profile.photo.sample ? 'SAMPLE' : ''}<ArrowUpRight size={13}/></span></div></div></div>
-        <div className="awards-row"><div><h3>Certifications & Awards</h3>{editButton('certifications')}</div><ul>{visible(data.certifications, samples).map(award => <li key={award.id}><span>{award.name}{award.sample && <span className="sample-label">Sample</span>}</span><span className="award-meta">{award.organization} <span className="mono">/ {award.date}</span>{award.resource && <button className="icon-button" aria-label={`View ${award.name} document`} onClick={() => setDocument(award.resource!)}><ArrowUpRight size={13}/></button>}{award.url && <button className="icon-button" aria-label={`Open ${award.name} link`} onClick={() => openExternal(award.name, award.url!)}><ArrowUpRight size={13}/></button>}</span></li>)}</ul>{!visible(data.certifications, samples).length && <p className="muted">Details to be added.</p>}</div>
-      </section>
+      </header>
+      <main className="container">
+        <div className="utility-row">
+          {editing && (
+            <span className="editing-indicator">
+              <span />
+              <UiText
+                name={
+                  previewing ? "previewingPublicView" : "localEditingActive"
+                }
+              />
+            </span>
+          )}
+          <button
+            className="developer-button"
+            onClick={() => void enterDeveloperMode()}
+          >
+            <Code2 size={14} />
+            <UiText
+              name={previewing ? "returnToEditing" : "developerMode"}
+              keepAccessible
+            />
+          </button>
+          {HOSTED_EDITOR && ownerSession.authenticated && (
+            <button
+              className="developer-button"
+              onClick={() => setDetail({ type: "security" })}
+            >
+              <LockKeyhole size={14} />
+              <UiText name="accountSecurity" keepAccessible />
+            </button>
+          )}
+        </div>
+        {conflict && (
+          <div className="content-sync-notice" role="status">
+            <p>
+              <UiText name="portfolioFilesChangedWhileYouHadUnsavedEdits" />
+            </p>
+            <button className="text-link" onClick={() => edit(editorSection)}>
+              <UiText name="reviewDraft" keepAccessible /> <Pencil size={13} />
+            </button>
+          </div>
+        )}
+        <SummarySection
+          data={data}
+          samples={samples}
+          editButton={editButton}
+          onDocument={openDocument}
+          onPhotos={openPhotos}
+          onExternal={openExternal}
+        />
 
-      <section id="work-history" className="section"><SectionHeading number="02" title="Work History" description="From fundamentals to real-world engineering." edit={editButton('work')}/><div className="work-table">{visible(data.work, samples).map(work => <article key={work.id} className="work-row"><div className="work-logo"><img loading="lazy" src={asset(work.logo)} alt={`${work.organization} — representative wordmark`}/></div><div className="work-content"><div className="work-topline"><h3>{work.organization}</h3><span className="mono">{work.dates}</span></div><div className="work-role"><span>{work.role}</span><span><MapPin size={12}/>{work.location}</span></div>{readable(work.description, samples) && <p>{work.description}</p>}<ul>{work.bullets.filter(text => readable(text, samples)).map((bullet, i) => <li key={i}>{bullet}</li>)}</ul>{visible(work.resources, samples).length > 0 && <button className="text-link" onClick={() => setDetail({ type: 'work', work })}>Supporting materials <ArrowUpRight size={14}/></button>}</div></article>)}</div></section>
+        <WorkHistorySection
+          data={data}
+          samples={samples}
+          editButton={editButton}
+          onWork={(work) => setDetail({ type: "work", workId: work.id })}
+        />
 
-      <section id="university-projects" className="section"><SectionHeading number="03" title="University Projects" description="Design. Build. Test. Iterate." edit={editButton('projects')}/><div className="section-note"><span>Selected explorations in mechanical engineering</span><span className="mono"><Expand size={12}/> SELECT A PROJECT TO EXPLORE</span></div>{[...new Set([2026,2025,2024,2023, ...projects.map(p => p.year)])].sort((a,b) => b-a).map(year => <div className="project-year" key={year}><div className="year-heading"><h3>{year}</h3><span/><span className="mono">{String(projects.filter(p => p.year === year).length).padStart(2,'0')} PROJECTS</span></div><div className="project-grid">{projects.filter(p => p.year === year).map(project => <button className="project-tile" key={project.id} onClick={() => setDetail({ type: 'project', id: project.id })}><div className="project-thumbnail"><img src={asset(project.cover)} alt={`${project.title} — illustrative engineering drawing`} loading="lazy"/><span className="tile-expand"><Expand size={17}/></span><span className="thumbnail-label">{project.sample ? 'SAMPLE PROJECT' : 'ILLUSTRATIVE PREVIEW'}</span></div><div className="project-caption"><div><h4>{project.title}</h4><p className="mono">{project.category}</p></div><ArrowUpRight size={17}/></div></button>)}</div>{projects.filter(p => p.year === year).length === 0 && <p className="muted">Projects to be added.</p>}</div>)}</section>
+        <ProjectsSection
+          projects={projects}
+          associationData={data}
+          samples={samples}
+          editButton={editButton}
+          onProject={(id) => setDetail({ type: "project", id })}
+        />
 
-      <section id="coursework" className="section"><SectionHeading number="04" title="Coursework" description="An evolving foundation in engineering." edit={editButton('semesters')}/><div className="coursework-legend"><span><i className="status-dot completed"/>Completed</span><span><i className="status-dot in-progress"/>In progress</span><span><i className="status-dot planned"/>Planned</span></div><div className="semester-list">{visible(data.semesters, samples).map(semester => <div className="semester-row" key={semester.id}><div className="semester-label"><h3>{semester.label}</h3><span className="mono">{semester.level}</span></div><div className="course-row">{visible(semester.courses, samples).map(course => <button className="course-block" key={course.id} onClick={() => setDetail({ type: 'course', course, semester: semester.label })}><span className="course-code mono">{course.code}<i className={`status-dot ${course.status.replace(' ', '-')}`} aria-label={course.status}/></span><span className="course-title">{course.title}</span><span className="course-bottom">{course.sample ? 'SAMPLE COURSE' : course.status.toUpperCase()}{visible(course.resources, samples).length > 0 && <FileText size={12} aria-label="Materials available"/>}</span></button>)}</div></div>)}</div></section>
+        <CourseworkSection
+          data={data}
+          samples={samples}
+          editButton={editButton}
+          onCourse={(course, semester) =>
+            setDetail({
+              type: "course",
+              courseId: course.id,
+              semesterId: semester.id,
+            })
+          }
+        />
 
-      <section id="fun-facts" className="section"><SectionHeading number="05" title="Fun Facts" description="A little beyond engineering." edit={editButton('afrotc')}/><PhotoGallery gallery={data.afrotc} samples={samples} onOpen={openPhotos} edit={editButton('afrotc')}/><PhotoGallery gallery={data.nature} samples={samples} onOpen={openPhotos} edit={editButton('nature')}/><div className="feature-grid"><Feature title="Veterans History Project" subtitle="Eagle Scout Service Project" cover={data.veterans.cover} onClick={() => setDetail({ type: 'veterans' })}/><Feature title="Piano Portfolio" subtitle="Selected Performances" cover={data.piano.cover} onClick={() => setDetail({ type: 'piano' })}/></div>{editing && !previewing && <div className="feature-editors">{editButton('veterans')}{editButton('piano')}</div>}</section>
+        <FunFactsSection
+          data={data}
+          samples={samples}
+          editButton={editButton}
+          showEditing={editing && !previewing}
+          onPhotos={openPhotos}
+          onVeterans={() => setDetail({ type: "veterans" })}
+          onPiano={() => setDetail({ type: "piano" })}
+        />
 
-      <section id="contact" className="section contact"><SectionHeading number="06" title="Contact" edit={editButton('contact')}/>{(!data.contact.sample || samples) ? <><ul className="contact-list"><li><span>Email</span><a href={`mailto:${data.contact.email}`}>{data.contact.email}</a><CopyButton value={data.contact.email} name="email"/></li><li><span>Phone</span><a href={`tel:${data.contact.phone.replace(/[^+0-9]/g,'')}`}>{data.contact.phone}</a><CopyButton value={data.contact.phone} name="phone number"/></li>{data.contact.linkedin && <li><span>LinkedIn</span><button onClick={() => openExternal('LinkedIn', data.contact.linkedin)}>View profile <ArrowUpRight size={14}/></button></li>}{data.contact.youtube && <li><span>YouTube</span><button onClick={() => openExternal('YouTube', data.contact.youtube)}>View channel <ArrowUpRight size={14}/></button></li>}</ul>{data.contact.sample && <p className="sample-contact mono">SAMPLE CONTACT DETAILS · REPLACE BEFORE SHARING</p>}</> : <p className="muted">Contact details coming soon.</p>}</section>
-      <footer className="site-footer"><span>© {new Date().getFullYear()} {data.profile.name}</span><span className="footer-center mono">THOUGHTFULLY DESIGNED. CONTINUALLY REFINED.</span><a href="#summary" className="back-top">Back to top <ArrowUp size={15}/></a></footer>
-    </main>
+        <CustomSectionsSection
+          sections={customSections}
+          samples={samples}
+          editButton={editButton}
+          onEntry={(section, entry) =>
+            setDetail({
+              type: "custom",
+              sectionId: section.id,
+              entryId: entry.id,
+            })
+          }
+        />
 
-    {currentProject && <Modal title={currentProject.title} onClose={() => setDetail(null)} tools={<div className="project-nav"><span className="mono">{projectIndex + 1} / {projects.length}</span><button className="icon-button" aria-label="Previous project" onClick={() => jumpProject(-1)}><ChevronLeft size={20}/></button><button className="icon-button" aria-label="Next project" onClick={() => jumpProject(1)}><ChevronRight size={20}/></button></div>}><ProjectDetails key={currentProject.id} project={currentProject} samples={samples} onDocument={setDocument} onPhotos={openPhotos} onExternal={openExternal}/></Modal>}
-    {detail?.type === 'veterans' && <Modal title="Veterans History Project" onClose={() => setDetail(null)}><ProjectDetails project={data.veterans} samples={samples} onDocument={setDocument} onPhotos={openPhotos} onExternal={openExternal}/></Modal>}
-    {detail?.type === 'course' && <Modal title={`${detail.course.code} · ${detail.course.title}`} size="medium" onClose={() => setDetail(null)}><div className="course-detail"><div className="detail-meta"><span>{detail.semester}</span><span>{detail.course.status}</span>{detail.course.sample && <span className="sample-label">Sample course</span>}</div><p>{readable(detail.course.description, samples)}</p>{detail.course.instructor && <p className="muted">Instructor · {detail.course.instructor}</p>}<h3>Documents & Resources</h3><ResourceList resources={visible(detail.course.resources, samples)} onOpen={setDocument}/></div></Modal>}
-    {detail?.type === 'work' && <Modal title={detail.work.organization} size="medium" onClose={() => setDetail(null)}><div className="course-detail"><p>{detail.work.role}</p><ResourceList resources={visible(detail.work.resources, samples)} onOpen={setDocument}/></div></Modal>}
-    {detail?.type === 'piano' && <Modal title="Piano Portfolio" onClose={() => setDetail(null)}><div className="piano-detail"><p className="eyebrow">SELECTED PERFORMANCES</p><p>{readable(data.piano.description, samples)}</p>{visible(data.piano.performances, samples).map((piece, index) => <article className="performance" key={piece.id}><span className="mono performance-number">{String(index+1).padStart(2,'0')}</span><div><h3>{piece.title}{piece.sample && <span className="sample-label">Sample</span>}</h3><p className="muted">{piece.composer} · {piece.date}</p><p>{piece.description}</p>{piece.audio && <audio controls preload="none" src={asset(piece.audio)} aria-label={`${piece.title} audio`}/ >}{piece.video && <video controls preload="none" src={asset(piece.video)} aria-label={`${piece.title} video`}/>}</div></article>)}{!visible(data.piano.performances, samples).length && <p className="muted">Performances coming soon.</p>}</div></Modal>}
-    {detail?.type === 'admin' && <Modal title="Administrator access" size="small" onClose={() => setDetail(null)}><div className="admin-panel"><LockKeyhole size={28}/><h3>Online editing is not configured.</h3><p>Visitors can explore the portfolio freely. Secure administrator access will be available once an authentication and storage backend is connected.</p><label>Email<input type="email" placeholder="Administrator email" disabled/></label><label>Password<input type="password" placeholder="Password" disabled/></label><button className="button" disabled>Sign in unavailable</button><p className="muted">To edit now, run the website locally and open Developer Mode.</p></div></Modal>}
-    {document && <Modal title={document.title} className="document-modal" onClose={() => setDocument(null)}><Suspense fallback={<div className="empty-state">Loading viewer…</div>}><DocumentViewer resource={document}/></Suspense></Modal>}
-    {lightbox && <Lightbox photos={lightbox.photos} index={lightbox.index} onIndex={index => setLightbox({ ...lightbox, index })} onClose={() => setLightbox(null)}/>}
-    {external && <Modal title={`Visit ${external.name}`} size="small" onClose={() => setExternal(null)}><div className="external-preview"><ArrowUpRight size={30}/><p>This link opens an external website in a new tab.</p><p className="external-url mono">{external.url}</p>{/example|placeholder|your-/i.test(external.url) && <p className="sample-label">Sample link — replace with your profile.</p>}<a className="button" href={external.url} target="_blank" rel="noopener noreferrer" onClick={() => setExternal(null)}>Open {external.name}<ArrowUpRight size={16}/></a></div></Modal>}
-    {editorOpen && Editor && <Modal title="Portfolio editor" onClose={() => setEditorOpen(false)}><Suspense fallback={<div className="empty-state">Opening local editor…</div>}><Editor data={data} onChange={setData} section={editorSection} onPreview={() => { setEditorOpen(false); setPreviewing(true); }} onExit={() => { setEditorOpen(false); setEditing(false); setPreviewing(false); }}/></Suspense></Modal>}
-  </>;
-}
+        <ContactSection
+          data={data}
+          number={String(6 + customSections.length).padStart(2, "0")}
+          samples={samples}
+          editButton={editButton}
+          onExternal={openExternal}
+        />
+        <footer className="site-footer">
+          <span>
+            <UiText
+              name="footerCopyright"
+              values={{ year: new Date().getFullYear() }}
+            />
+          </span>
+          <span className="footer-center mono">
+            <UiText name="footerNote" />
+          </span>
+          <a
+            href="#summary"
+            className="back-top"
+            onClick={() => {
+              navigationTarget.current = "summary";
+              setActive("summary");
+            }}
+          >
+            <UiText name="backToTop" keepAccessible /> <ArrowUp size={15} />
+          </a>
+        </footer>
+      </main>
 
-function SectionHeading({ number, title, description, edit }: { number: string; title: string; description?: string; edit?: ReactNode }) { return <div className="section-heading"><div><span className="section-number mono">{number}</span><h2>{title}</h2>{edit}</div>{description && <p>{description}</p>}</div>; }
-function PhotoGallery({ gallery, samples, onOpen, edit }: { gallery: Gallery; samples: boolean; onOpen: (photos: Photo[], index: number) => void; edit?: ReactNode }) {
-  const photos = visible(gallery.photos, samples);
-  return <div className="photo-subsection"><div className="subsection-heading"><h3>{gallery.title}</h3>{edit}</div><p>{readable(gallery.description, samples)}</p><div className="photo-grid">{photos.map((photo, index) => <button className="gallery-photo" key={photo.id} onClick={() => onOpen(photos, index)} aria-label={`Expand ${photo.alt}`}><img loading="lazy" src={asset(photo.src)} alt={photo.alt} style={{ objectPosition: photo.position || 'center' }}/><span className="tile-expand"><Expand size={17}/></span>{photo.sample && <span className="thumbnail-label">SAMPLE PHOTOGRAPH</span>}</button>)}</div></div>;
-}
-function Feature({ title, subtitle, cover, onClick }: { title: string; subtitle: string; cover: string; onClick: () => void }) { return <button className="feature-tile" onClick={onClick}><img loading="lazy" src={asset(cover)} alt={`${title} — sample cover`}/><span className="feature-caption"><span className="mono">{subtitle}</span><strong>{title}</strong></span><span className="feature-expand"><Expand size={18}/></span></button>; }
-export function ResourceList({ resources, onOpen }: { resources: Resource[]; onOpen: (resource: Resource) => void }) { return <div className="resource-list">{resources.length ? resources.map(resource => <button key={resource.id} className="resource-row" onClick={() => onOpen(resource)}><FileText size={22}/><span><strong>{resource.title}</strong><span className="mono">{resource.category} · {resource.kind.toUpperCase()}{resource.sample ? ' · SAMPLE' : ''}</span></span><ArrowUpRight size={18}/></button>) : <p className="muted">Materials will be added here.</p>}</div>; }
-function CopyButton({ value, name }: { value: string; name: string }) { const [status, setStatus] = useState(''); return <><button className="icon-button" aria-label={`Copy ${name}`} onClick={async () => { try { await navigator.clipboard.writeText(value); setStatus('Copied'); } catch { setStatus('Select the text to copy'); } setTimeout(() => setStatus(''), 2200); }}>{status === 'Copied' ? <Check size={14}/> : <Copy size={14}/>}</button><span className="copy-status" aria-live="polite">{status}</span></>; }
-function Lightbox({ photos, index, onIndex, onClose }: { photos: Photo[]; index: number; onIndex: (index: number) => void; onClose: () => void }) {
-  const photo = photos[index];
-  useEffect(() => { const key = (event: KeyboardEvent) => { if (event.key === 'ArrowLeft') onIndex((index - 1 + photos.length) % photos.length); if (event.key === 'ArrowRight') onIndex((index + 1) % photos.length); }; window.addEventListener('keydown', key); return () => window.removeEventListener('keydown', key); }, [index, photos.length, onIndex]);
-  return <Modal title={photo.caption || 'Photograph'} size="full" className="lightbox" onClose={onClose}><div className="lightbox-stage"><img src={asset(photo.src)} alt={photo.alt}/>{photos.length > 1 && <><button className="lightbox-arrow lightbox-arrow--left icon-button" aria-label="Previous photograph" onClick={() => onIndex((index-1+photos.length)%photos.length)}><ChevronLeft/></button><button className="lightbox-arrow lightbox-arrow--right icon-button" aria-label="Next photograph" onClick={() => onIndex((index+1)%photos.length)}><ChevronRight/></button></>}</div><div className="lightbox-caption"><div><p>{photo.caption}</p><span className="mono">{[photo.location,photo.date,photo.sample ? 'SAMPLE PHOTOGRAPH · NOT PERSONAL DOCUMENTATION' : ''].filter(Boolean).join(' / ')}</span></div><span className="mono">{index+1} / {photos.length}</span></div></Modal>;
+      {currentProject && (
+        <Modal
+          title={<FieldText object={currentProject} field="title" />}
+          accessibleLabel={currentProject.title.trim() || "Project details"}
+          onClose={() => setDetail(null)}
+          tools={
+            <div className="project-nav">
+              <span className="mono">
+                <UiText
+                  name="projectPosition"
+                  values={{
+                    current: projectIndex + 1,
+                    total: expandableProjects.length,
+                  }}
+                />
+              </span>
+              <button
+                className="icon-button"
+                aria-label="Previous project"
+                onClick={() => jumpProject(-1)}
+              >
+                <ChevronLeft size={20} />
+              </button>
+              <button
+                className="icon-button"
+                aria-label="Next project"
+                onClick={() => jumpProject(1)}
+              >
+                <ChevronRight size={20} />
+              </button>
+            </div>
+          }
+        >
+          <AsyncPanel
+            load={loadProjectDetails}
+            resetKey={currentProject.id}
+            loading={
+              <div className="empty-state" role="status">
+                <UiText name="loadingProject" />
+              </div>
+            }
+            componentProps={{
+              project: currentProject,
+              associationData: data,
+              samples,
+              onDocument: openDocument,
+              onPhotos: openPhotos,
+              onExternal: openExternal,
+            }}
+          />
+        </Modal>
+      )}
+      {detail?.type === "veterans" && showVeterans && (
+        <Modal
+          title={<FieldText object={data.veterans} field="title" />}
+          accessibleLabel={data.veterans.title.trim() || "Experience details"}
+          onClose={() => setDetail(null)}
+        >
+          <AsyncPanel
+            load={loadProjectDetails}
+            resetKey={data.veterans.id}
+            loading={
+              <div className="empty-state" role="status">
+                <UiText name="loadingProject" />
+              </div>
+            }
+            componentProps={{
+              project: data.veterans,
+              associationData: data,
+              samples,
+              onDocument: openDocument,
+              onPhotos: openPhotos,
+              onExternal: openExternal,
+            }}
+          />
+        </Modal>
+      )}
+      {currentCustomEntry && (
+        <Modal
+          title={<FieldText object={currentCustomEntry} field="title" />}
+          accessibleLabel={currentCustomEntry.title.trim() || "Entry details"}
+          onClose={() => setDetail(null)}
+        >
+          <AsyncPanel
+            load={loadCustomEntryDetails}
+            resetKey={currentCustomEntry.id}
+            loading={
+              <div className="empty-state">
+                <UiText name="loadingProject" />
+              </div>
+            }
+            componentProps={{
+              entry: currentCustomEntry,
+              samples,
+              onDocument: openDocument,
+              onPhotos: openPhotos,
+              onExternal: openExternal,
+            }}
+          />
+        </Modal>
+      )}
+      {currentCourse && currentSemester && (
+        <Modal
+          accessibleLabel={
+            [currentCourse.code, currentCourse.title]
+              .filter((value) => value.trim())
+              .join(" — ") || "Course details"
+          }
+          title={
+            <>
+              <FieldText object={currentCourse} field="code" />
+              <MetadataSeparator />
+              <FieldText object={currentCourse} field="title" />
+            </>
+          }
+          size="medium"
+          onClose={() => setDetail(null)}
+        >
+          <div className="course-detail">
+            <div className="detail-meta">
+              <span>
+                <FieldText object={currentSemester} field="label" />
+              </span>
+              <span>
+                <FieldText object={currentCourse} field="status">
+                  <UiText
+                    name={
+                      currentCourse.status === "completed"
+                        ? "courseCompleted"
+                        : currentCourse.status === "planned"
+                          ? "coursePlanned"
+                          : "courseInProgress"
+                    }
+                  />
+                </FieldText>
+              </span>
+              {currentCourse.sample && (
+                <span className="sample-label">
+                  <UiText name="sampleCourse2" />
+                </span>
+              )}
+            </div>
+            <div className="course-classification">
+              <CourseCategoryLabels categories={currentCourse.categories} />
+              <CourseGradeLabel
+                grade={currentCourse.grade}
+                hideGrade={currentCourse.hideGrade}
+                course={currentCourse}
+              />
+            </div>
+            <p>
+              <FieldText object={currentCourse} field="description">
+                {readable(currentCourse.description, samples)}
+              </FieldText>
+            </p>
+            {readable(currentCourse.instructor || "", samples) && (
+              <p className="muted">
+                <UiText name="instructor" />{" "}
+                <FieldText object={currentCourse} field="instructor" />
+              </p>
+            )}
+            <h3>
+              <UiText name="documentsResources" />
+            </h3>
+            <ResourceList
+              resources={visible(currentCourse.resources, samples)}
+              onOpen={openDocument}
+            />
+          </div>
+        </Modal>
+      )}
+      {currentWork && (
+        <Modal
+          title={<FieldText object={currentWork} field="organization" />}
+          accessibleLabel={currentWork.organization.trim() || "Work details"}
+          size="medium"
+          onClose={() => setDetail(null)}
+        >
+          <div className="course-detail">
+            <p>
+              <FieldText object={currentWork} field="role" />
+            </p>
+            <div className="detail-meta">
+              <span>
+                <FieldText object={currentWork} field="location" />
+              </span>
+              <span>
+                <FieldText object={currentWork} field="dates" />
+              </span>
+            </div>
+            {readable(currentWork.description, samples) && (
+              <p>
+                <FieldText object={currentWork} field="description">
+                  {readable(currentWork.description, samples)}
+                </FieldText>
+              </p>
+            )}
+            <ul>
+              {currentWork.bullets.map(
+                (bullet, index) =>
+                  readable(bullet, samples) && (
+                    <li key={index}>
+                      <FieldText
+                        object={currentWork}
+                        field={["bullets", index]}
+                      >
+                        {bullet}
+                      </FieldText>
+                    </li>
+                  ),
+              )}
+            </ul>
+            <ResourceList
+              resources={visible(currentWork.resources, samples)}
+              onOpen={openDocument}
+            />
+          </div>
+        </Modal>
+      )}
+      {detail?.type === "piano" && (
+        <Modal
+          title={<UiText name="pianoTitle" />}
+          onClose={() => setDetail(null)}
+        >
+          <div className="piano-detail">
+            <p className="eyebrow">
+              <UiText name="selectedPerformances" />
+            </p>
+            <p>
+              <FieldText object={data.piano} field="description">
+                {readable(data.piano.description, samples)}
+              </FieldText>
+            </p>
+            {visible(data.piano.performances, samples).map((piece, index) => (
+              <article className="performance" key={piece.id}>
+                <span className="mono performance-number">
+                  <UiText
+                    name="performanceNumber"
+                    values={{ number: String(index + 1).padStart(2, "0") }}
+                  />
+                </span>
+                <div>
+                  <h3>
+                    <FieldText object={piece} field="title" />
+                    {piece.sample && (
+                      <span className="sample-label">
+                        <UiText name="sample" />
+                      </span>
+                    )}
+                  </h3>
+                  <p className="muted">
+                    <FieldText object={piece} field="composer" />
+                    <MetadataSeparator />
+                    <FieldText object={piece} field="date" />
+                  </p>
+                  <p>
+                    <FieldText object={piece} field="description" />
+                  </p>
+                  {piece.audio && (
+                    <MediaPlayer
+                      kind="audio"
+                      src={piece.audio}
+                      title={`${piece.title} audio`}
+                      transcript={piece.transcript}
+                      textSource={piece}
+                    />
+                  )}
+                  {piece.video && (
+                    <MediaPlayer
+                      kind="video"
+                      src={piece.video}
+                      title={`${piece.title} video`}
+                      captions={piece.captions}
+                      transcript={piece.transcript}
+                      textSource={piece}
+                    />
+                  )}
+                </div>
+              </article>
+            ))}
+            {!visible(data.piano.performances, samples).length && (
+              <p className="muted">
+                <UiText name="performancesComingSoon" />
+              </p>
+            )}
+          </div>
+        </Modal>
+      )}
+      {detail?.type === "admin" && (
+        <Modal
+          title={<UiText name="administratorAccess" />}
+          size="small"
+          onClose={() => setDetail(null)}
+        >
+          {loadHostedLogin ? (
+            <AsyncPanel
+              load={loadHostedLogin}
+              loading={
+                <div className="empty-state">
+                  <UiText name="openingLocalEditor" />
+                </div>
+              }
+              componentProps={{
+                onAuthenticated: (session) => {
+                  setOwnerSession(session);
+                  setDetail(null);
+                  setEditorSection("profile");
+                  setEditing(true);
+                  setPreviewing(false);
+                  setEditorOpen(true);
+                },
+              }}
+            />
+          ) : (
+            <div className="admin-panel">
+              <LockKeyhole size={28} />
+              <h3>
+                <UiText name="onlineEditingIsNotConfigured" />
+              </h3>
+              <p>
+                <UiText name="visitorsCanExploreThePortfolioFreelySecureAdministrator" />
+              </p>
+              <AdministratorFields />
+              <button className="button" disabled>
+                <UiText name="signInUnavailable" keepAccessible />
+              </button>
+              <p className="muted">
+                <UiText name="toEditNowRunTheWebsiteLocallyAnd" />
+              </p>
+            </div>
+          )}
+        </Modal>
+      )}
+      {detail?.type === "security" && loadOwnerSecurity && (
+        <Modal
+          title={<UiText name="accountSecurity" />}
+          size="small"
+          onClose={() => setDetail(null)}
+        >
+          <AsyncPanel
+            load={loadOwnerSecurity}
+            loading={
+              <div className="empty-state">
+                <UiText name="openingLocalEditor" />
+              </div>
+            }
+            componentProps={{
+              session: ownerSession,
+              onSessionChange: setOwnerSession,
+              onSignedOut: (signedOut: HostedSession) => {
+                if (ownerSessionRef.current.csrfToken !== signedOut.csrfToken)
+                  return;
+                setOwnerSession({ authenticated: false, hasPasskeys: false });
+                setEditing(false);
+                setEditorOpen(false);
+                setPreviewing(false);
+                setDetail(null);
+              },
+            }}
+          />
+        </Modal>
+      )}
+      {activeDocument && (
+        <Modal
+          title={<FieldText object={activeDocument} field="title" />}
+          accessibleLabel={activeDocument.title.trim() || "Document preview"}
+          className="document-modal"
+          onClose={() => setDocument(null)}
+        >
+          <DocumentViewerFrame resource={activeDocument} />
+        </Modal>
+      )}
+      {activeGallery && (
+        <Lightbox
+          photos={activeGallery.photos}
+          index={activeGallery.index}
+          onIndex={(index) => setLightbox(activeGallery.select(index))}
+          onClose={() => setLightbox(null)}
+        />
+      )}
+      {external && (
+        <Modal
+          title={
+            <UiText name="visitExternal" values={{ name: external.name }} />
+          }
+          size="small"
+          onClose={() => setExternal(null)}
+        >
+          <div className="external-preview">
+            <ArrowUpRight size={30} />
+            <p>
+              <UiText name="thisLinkOpensAnExternalWebsiteInA" />
+            </p>
+            <p className="external-url mono">
+              <UiText name="externalAddress" values={{ url: external.url }} />
+            </p>
+            {(/example|placeholder|your-/i.test(external.url) ||
+              /^https:\/\/(www\.)?(linkedin|github|youtube)\.com\/?$/i.test(
+                external.url,
+              )) && (
+              <p className="sample-label">
+                <UiText name="sampleLinkReplaceWithYourProfile" />
+              </p>
+            )}
+            <a
+              className="button"
+              href={external.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setExternal(null)}
+            >
+              <UiText
+                name="openExternal"
+                values={{ name: external.name }}
+                keepAccessible
+              />
+              <ArrowUpRight size={16} />
+            </a>
+          </div>
+        </Modal>
+      )}
+      {editorOpen && loadEditor && (
+        <Modal
+          title={<UiText name="portfolioEditor" />}
+          onClose={() => setEditorOpen(false)}
+        >
+          <AsyncPanel
+            load={loadEditor}
+            loading={
+              <div className="empty-state">
+                <UiText name="openingLocalEditor" />
+              </div>
+            }
+            componentProps={{
+              data,
+              onChange: setData,
+              onSaved: acceptSaved,
+              savedData,
+              section: editorSection,
+              onPreview: () => {
+                setEditorOpen(false);
+                setPreviewing(true);
+              },
+              onInlineEdit: () => {
+                setEditorOpen(false);
+                setEditing(true);
+                setPreviewing(false);
+              },
+              onExit: () => {
+                setEditorOpen(false);
+                setEditing(false);
+                setPreviewing(false);
+              },
+            }}
+          />
+        </Modal>
+      )}
+    </TypographyProvider>
+  );
 }

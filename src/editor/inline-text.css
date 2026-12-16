@@ -1,0 +1,146 @@
+.inline-text-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+}
+.inline-text-layer--page {
+  position: fixed;
+  z-index: 100;
+}
+.inline-text-pencil {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: var(--surface-raised, #19212b);
+  color: var(--accent, #8acbff);
+  box-shadow: 0 1px 5px #0008;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.inline-text-pencil:hover,
+.inline-text-pencil:focus-visible {
+  background: var(--accent);
+  color: var(--bg);
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+.inline-text-dialog {
+  box-sizing: border-box;
+  width: min(520px, calc(100vw - 24px));
+  max-height: min(86dvh, 760px);
+  margin: auto;
+  padding: 24px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface, #121820);
+  color: var(--text, #e5eaf0);
+  font: 14px/1.55 var(--font-sans, sans-serif);
+}
+.inline-text-dialog::backdrop {
+  background: #0009;
+}
+.inline-text-dialog header,
+.inline-text-dialog footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+}
+.inline-text-dialog header {
+  margin-bottom: 20px;
+}
+.inline-text-dialog h2 {
+  font-size: 19px;
+  margin: 3px 0 0;
+}
+.inline-text-dialog small,
+.inline-text-help {
+  color: var(--muted);
+}
+.inline-text-dialog label {
+  display: grid;
+  gap: 7px;
+}
+.inline-text-dialog textarea,
+.inline-text-dialog input[type="number"] {
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text);
+  padding: 10px;
+  font: inherit;
+  min-width: 0;
+  width: 100%;
+}
+.inline-text-dialog textarea {
+  resize: vertical;
+}
+.inline-text-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  margin-block: 16px;
+}
+.inline-text-options label:first-child {
+  display: flex;
+  align-items: center;
+}
+.inline-text-options input[type="number"] {
+  width: 100px;
+}
+.inline-text-dialog button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+.inline-text-dialog .inline-text-close {
+  padding: 8px;
+}
+.inline-text-dialog .inline-text-apply {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+}
+.inline-text-dialog .inline-text-delete {
+  color: #ffb4b4;
+  margin-right: auto;
+}
+.inline-text-dialog button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.inline-text-dialog footer {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.inline-text-dialog :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (max-width: 480px) {
+  .inline-text-dialog {
+    padding: 18px;
+  }
+  .inline-text-dialog footer button {
+    flex: 1 1 auto;
+  }
+}

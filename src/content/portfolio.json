@@ -5,7 +5,7 @@
   },
   "profile": {
     "name": "Kevin Yi",
-    "discipline": "Mechanical Engineering",
+    "discipline": "B.S. Mechanical Engineering",
     "university": "University of California, Berkeley",
     "graduation": "May 2027",
     "location": "Berkeley, California",
@@ -26,10 +26,12 @@
       "src": "assets/resume/sample-resume.pdf",
       "sample": true
     },
-    "resumePreview": "assets/resume/sample-resume.png",
+    "resumePreview": "assets/uploads/23c54620eedc987d04e98c58.pdf",
     "universityLogo": "assets/logos/cal.svg",
     "linkedin": "https://www.linkedin.com/",
-    "github": "https://github.com/"
+    "github": "https://github.com/",
+    "universityLogoSample": true,
+    "linksSample": true
   },
   "certifications": [
     {
@@ -77,7 +79,8 @@
           "src": "assets/coursework/sample-report.pdf",
           "sample": true
         }
-      ]
+      ],
+      "logoSample": true
     },
     {
       "id": "ssl",
@@ -101,7 +104,8 @@
           "src": "assets/coursework/sample-report.pdf",
           "sample": true
         }
-      ]
+      ],
+      "logoSample": true
     },
     {
       "id": "caee",
@@ -125,7 +129,8 @@
           "src": "assets/coursework/sample-report.pdf",
           "sample": true
         }
-      ]
+      ],
+      "logoSample": true
     },
     {
       "id": "gemstar",
@@ -149,7 +154,8 @@
           "src": "assets/coursework/sample-report.pdf",
           "sample": true
         }
-      ]
+      ],
+      "logoSample": true
     }
   ],
   "projects": [
@@ -158,9 +164,9 @@
       "title": "Spherical Wrist Robot",
       "year": 2026,
       "category": "Robotics",
-      "date": "2026 · date to add",
+      "date": "Placeholder: 2026 · date to add",
       "sample": false,
-      "course": "Course to add",
+      "course": "Placeholder: Course to add",
       "team": "Placeholder: add team members.",
       "contributions": "Placeholder: describe your specific contribution and distinguish it from the team’s work.",
       "cover": "assets/projects/2026/spherical-wrist/cover.svg",
@@ -308,16 +314,17 @@
           "sample": true,
           "text": "Reserved for a future 3D model or simulation. Add a dedicated lazy-loaded viewer when the model is ready."
         }
-      ]
+      ],
+      "coverSample": true
     },
     {
       "id": "robotic-bartender",
       "title": "ROS2 Robotic Bartender",
       "year": 2026,
       "category": "Robotics & controls",
-      "date": "2026 · date to add",
+      "date": "Placeholder: 2026 · date to add",
       "sample": false,
-      "course": "Course to add",
+      "course": "Placeholder: Course to add",
       "team": "Placeholder: add team members.",
       "contributions": "Placeholder: describe your specific contribution and distinguish it from the team’s work.",
       "cover": "assets/projects/2026/robotic-bartender/cover.svg",
@@ -330,16 +337,17 @@
           "text": "Placeholder: describe the problem, your design approach, and the evidence you collected. Add only the content blocks that help tell this project’s story.",
           "sample": true
         }
-      ]
+      ],
+      "coverSample": true
     },
     {
       "id": "sdr-enclosure",
       "title": "Weatherproof SDR Enclosure",
       "year": 2026,
       "category": "Mechanical design",
-      "date": "2026 · date to add",
+      "date": "Placeholder: 2026 · date to add",
       "sample": false,
-      "course": "Course to add",
+      "course": "Placeholder: Course to add",
       "team": "Placeholder: add team members.",
       "contributions": "Placeholder: describe your specific contribution and distinguish it from the team’s work.",
       "cover": "assets/projects/2026/sdr-enclosure/cover.svg",
@@ -352,16 +360,17 @@
           "text": "Placeholder: describe the problem, your design approach, and the evidence you collected. Add only the content blocks that help tell this project’s story.",
           "sample": true
         }
-      ]
+      ],
+      "coverSample": true
     },
     {
       "id": "heat-exchanger",
       "title": "Sample: Compact Heat Exchanger",
       "year": 2026,
       "category": "Thermal systems",
-      "date": "2026 · date to add",
+      "date": "Placeholder: 2026 · date to add",
       "sample": true,
-      "course": "Course to add",
+      "course": "Placeholder: Course to add",
       "team": "Placeholder: add team members.",
       "contributions": "Placeholder: describe your specific contribution and distinguish it from the team’s work.",
       "cover": "assets/projects/2026/heat-exchanger/cover.svg",
@@ -374,16 +383,17 @@
           "text": "Placeholder: describe the problem, your design approach, and the evidence you collected. Add only the content blocks that help tell this project’s story.",
           "sample": true
         }
-      ]
+      ],
+      "coverSample": true
     },
     {
       "id": "parallel-gripper",
       "title": "Sample: Parallel Gripper",
       "year": 2025,
       "category": "Mechanism design",
-      "date": "2025 · date to add",
+      "date": "Placeholder: 2025 · date to add",
       "sample": true,
-      "course": "Course to add",
+      "course": "Placeholder: Course to add",
       "team": "Placeholder: add team members.",
       "contributions": "Placeholder: describe your specific contribution and distinguish it from the team’s work.",
       "cover": "assets/projects/2025/parallel-gripper/cover.svg",
@@ -396,16 +406,17 @@
           "text": "Placeholder: describe the problem, your design approach, and the evidence you collected. Add only the content blocks that help tell this project’s story.",
           "sample": true
         }
-      ]
+      ],
+      "coverSample": true
     },
     {
       "id": "turbine-study",
       "title": "Sample: Turbine Study",
       "year": 2025,
       "category": "Fluid mechanics",
-      "date": "2025 · date to add",
+      "date": "Placeholder: 2025 · date to add",
       "sample": true,
-      "course": "Course to add",
+      "course": "Placeholder: Course to add",
       "team": "Placeholder: add team members.",
       "contributions": "Placeholder: describe your specific contribution and distinguish it from the team’s work.",
       "cover": "assets/projects/2025/turbine-study/cover.svg",
@@ -418,16 +429,17 @@
           "text": "Placeholder: describe the problem, your design approach, and the evidence you collected. Add only the content blocks that help tell this project’s story.",
           "sample": true
         }
-      ]
+      ],
+      "coverSample": true
     },
     {
       "id": "test-fixture",
       "title": "Sample: Materials Test Fixture",
       "year": 2025,
       "category": "Testing & validation",
-      "date": "2025 · date to add",
+      "date": "Placeholder: 2025 · date to add",
       "sample": true,
-      "course": "Course to add",
+      "course": "Placeholder: Course to add",
       "team": "Placeholder: add team members.",
       "contributions": "Placeholder: describe your specific contribution and distinguish it from the team’s work.",
       "cover": "assets/projects/2025/test-fixture/cover.svg",
@@ -440,16 +452,17 @@
           "text": "Placeholder: describe the problem, your design approach, and the evidence you collected. Add only the content blocks that help tell this project’s story.",
           "sample": true
         }
-      ]
+      ],
+      "coverSample": true
     },
     {
       "id": "gear-reduction",
       "title": "Sample: Gear Reduction",
       "year": 2025,
       "category": "Machine design",
-      "date": "2025 · date to add",
+      "date": "Placeholder: 2025 · date to add",
       "sample": true,
-      "course": "Course to add",
+      "course": "Placeholder: Course to add",
       "team": "Placeholder: add team members.",
       "contributions": "Placeholder: describe your specific contribution and distinguish it from the team’s work.",
       "cover": "assets/projects/2025/gear-reduction/cover.svg",
@@ -462,16 +475,17 @@
           "text": "Placeholder: describe the problem, your design approach, and the evidence you collected. Add only the content blocks that help tell this project’s story.",
           "sample": true
         }
-      ]
+      ],
+      "coverSample": true
     },
     {
       "id": "truss-structure",
       "title": "Sample: Truss Structure",
       "year": 2024,
       "category": "Structural analysis",
-      "date": "2024 · date to add",
+      "date": "Placeholder: 2024 · date to add",
       "sample": true,
-      "course": "Course to add",
+      "course": "Placeholder: Course to add",
       "team": "Placeholder: add team members.",
       "contributions": "Placeholder: describe your specific contribution and distinguish it from the team’s work.",
       "cover": "assets/projects/2024/truss-structure/cover.svg",
@@ -484,16 +498,17 @@
           "text": "Placeholder: describe the problem, your design approach, and the evidence you collected. Add only the content blocks that help tell this project’s story.",
           "sample": true
         }
-      ]
+      ],
+      "coverSample": true
     },
     {
       "id": "sensor-housing",
       "title": "Sample: Sensor Housing",
       "year": 2024,
       "category": "Design & electronics",
-      "date": "2024 · date to add",
+      "date": "Placeholder: 2024 · date to add",
       "sample": true,
-      "course": "Course to add",
+      "course": "Placeholder: Course to add",
       "team": "Placeholder: add team members.",
       "contributions": "Placeholder: describe your specific contribution and distinguish it from the team’s work.",
       "cover": "assets/projects/2024/sensor-housing/cover.svg",
@@ -506,16 +521,17 @@
           "text": "Placeholder: describe the problem, your design approach, and the evidence you collected. Add only the content blocks that help tell this project’s story.",
           "sample": true
         }
-      ]
+      ],
+      "coverSample": true
     },
     {
       "id": "airfoil-study",
       "title": "Sample: Airfoil Study",
       "year": 2024,
       "category": "Aerodynamics",
-      "date": "2024 · date to add",
+      "date": "Placeholder: 2024 · date to add",
       "sample": true,
-      "course": "Course to add",
+      "course": "Placeholder: Course to add",
       "team": "Placeholder: add team members.",
       "contributions": "Placeholder: describe your specific contribution and distinguish it from the team’s work.",
       "cover": "assets/projects/2024/airfoil-study/cover.svg",
@@ -528,16 +544,17 @@
           "text": "Placeholder: describe the problem, your design approach, and the evidence you collected. Add only the content blocks that help tell this project’s story.",
           "sample": true
         }
-      ]
+      ],
+      "coverSample": true
     },
     {
       "id": "suspension",
       "title": "Sample: Suspension Assembly",
       "year": 2024,
       "category": "Dynamics",
-      "date": "2024 · date to add",
+      "date": "Placeholder: 2024 · date to add",
       "sample": true,
-      "course": "Course to add",
+      "course": "Placeholder: Course to add",
       "team": "Placeholder: add team members.",
       "contributions": "Placeholder: describe your specific contribution and distinguish it from the team’s work.",
       "cover": "assets/projects/2024/suspension/cover.svg",
@@ -550,16 +567,17 @@
           "text": "Placeholder: describe the problem, your design approach, and the evidence you collected. Add only the content blocks that help tell this project’s story.",
           "sample": true
         }
-      ]
+      ],
+      "coverSample": true
     },
     {
       "id": "measurement",
       "title": "Sample: Precision Measurement",
       "year": 2023,
       "category": "Engineering fundamentals",
-      "date": "2023 · date to add",
+      "date": "Placeholder: 2023 · date to add",
       "sample": true,
-      "course": "Course to add",
+      "course": "Placeholder: Course to add",
       "team": "Placeholder: add team members.",
       "contributions": "Placeholder: describe your specific contribution and distinguish it from the team’s work.",
       "cover": "assets/projects/2023/measurement/cover.svg",
@@ -572,16 +590,17 @@
           "text": "Placeholder: describe the problem, your design approach, and the evidence you collected. Add only the content blocks that help tell this project’s story.",
           "sample": true
         }
-      ]
+      ],
+      "coverSample": true
     },
     {
       "id": "four-bar",
       "title": "Sample: Four-bar Linkage",
       "year": 2023,
       "category": "Kinematics",
-      "date": "2023 · date to add",
+      "date": "Placeholder: 2023 · date to add",
       "sample": true,
-      "course": "Course to add",
+      "course": "Placeholder: Course to add",
       "team": "Placeholder: add team members.",
       "contributions": "Placeholder: describe your specific contribution and distinguish it from the team’s work.",
       "cover": "assets/projects/2023/four-bar/cover.svg",
@@ -594,16 +613,17 @@
           "text": "Placeholder: describe the problem, your design approach, and the evidence you collected. Add only the content blocks that help tell this project’s story.",
           "sample": true
         }
-      ]
+      ],
+      "coverSample": true
     },
     {
       "id": "machined-shaft",
       "title": "Sample: Machined Shaft",
       "year": 2023,
       "category": "Manufacturing",
-      "date": "2023 · date to add",
+      "date": "Placeholder: 2023 · date to add",
       "sample": true,
-      "course": "Course to add",
+      "course": "Placeholder: Course to add",
       "team": "Placeholder: add team members.",
       "contributions": "Placeholder: describe your specific contribution and distinguish it from the team’s work.",
       "cover": "assets/projects/2023/machined-shaft/cover.svg",
@@ -616,16 +636,17 @@
           "text": "Placeholder: describe the problem, your design approach, and the evidence you collected. Add only the content blocks that help tell this project’s story.",
           "sample": true
         }
-      ]
+      ],
+      "coverSample": true
     },
     {
       "id": "pendulum",
       "title": "Sample: Pendulum Experiment",
       "year": 2023,
       "category": "Dynamics",
-      "date": "2023 · date to add",
+      "date": "Placeholder: 2023 · date to add",
       "sample": true,
-      "course": "Course to add",
+      "course": "Placeholder: Course to add",
       "team": "Placeholder: add team members.",
       "contributions": "Placeholder: describe your specific contribution and distinguish it from the team’s work.",
       "cover": "assets/projects/2023/pendulum/cover.svg",
@@ -638,7 +659,8 @@
           "text": "Placeholder: describe the problem, your design approach, and the evidence you collected. Add only the content blocks that help tell this project’s story.",
           "sample": true
         }
-      ]
+      ],
+      "coverSample": true
     }
   ],
   "semesters": [
@@ -689,7 +711,12 @@
               "src": "assets/coursework/sample-report.pdf",
               "sample": true
             }
-          ]
+          ],
+          "categories": {
+            "technicalElective": true
+          },
+          "grade": "A",
+          "hideGrade": false
         },
         {
           "id": "spring-2027-course-2",
@@ -1780,7 +1807,7 @@
     "title": "Veterans History Project",
     "year": 2026,
     "category": "Eagle Scout Service Project",
-    "date": "Date to add",
+    "date": "Placeholder: Date to add",
     "course": "",
     "team": "Placeholder: add collaborators and interview participants with permission.",
     "contributions": "Placeholder: describe your individual role and project scope.",
@@ -1824,7 +1851,8 @@
         "text": "Synthetic motion graphic only. Replace with a project video.",
         "sample": true
       }
-    ]
+    ],
+    "coverSample": true
   },
   "piano": {
     "cover": "assets/piano/piano.jpg",
@@ -1840,7 +1868,8 @@
         "video": "assets/projects/2026/spherical-wrist/sample-motion.mp4",
         "sample": true
       }
-    ]
+    ],
+    "coverSample": true
   },
   "contact": {
     "email": "kevin.yi@example.com",
@@ -1848,5 +1877,167 @@
     "linkedin": "https://www.linkedin.com/",
     "youtube": "https://www.youtube.com/",
     "sample": true
+  },
+  "copy": {
+    "summaryNumber": "01",
+    "performanceNumber": "{number}",
+    "gradeValue": "{grade}",
+    "externalAddress": "{url}",
+    "developerMode": "Developer Mode",
+    "returnToEditing": "Return to editing",
+    "previewingPublicView": "Previewing public view",
+    "localEditingActive": "Local editing active",
+    "summary": "Summary",
+    "workHistory": "Work History",
+    "universityProjects": "University Projects",
+    "coursework": "Coursework",
+    "funFacts": "Fun Facts",
+    "contact": "Contact",
+    "workNote": "From fundamentals to real-world engineering.",
+    "projectsNote": "Design. Build. Test. Iterate.",
+    "projectsIntro": "Selected explorations in mechanical engineering",
+    "projectsHint": "SELECT A PROJECT TO EXPLORE",
+    "courseworkNote": "An evolving foundation in engineering.",
+    "funFactsNote": "A little beyond engineering.",
+    "headerName": "{name}",
+    "nameSuffix": ".",
+    "graduation": "Expected graduation · {graduation}",
+    "footerCopyright": "© {year} {name}",
+    "footerNote": "THOUGHTFULLY DESIGNED. CONTINUALLY REFINED.",
+    "modalEyebrow": "{name} / PORTFOLIO",
+    "projectYear": "{year}",
+    "projectCount": "{count} PROJECTS",
+    "projectPosition": "{current} / {total}",
+    "photoPosition": "{current} / {total}",
+    "courseCompleted": "Completed",
+    "courseInProgress": "In progress",
+    "coursePlanned": "Planned",
+    "humanities": "Humanities",
+    "coreTechnical": "Core Technical",
+    "technicalElective": "Technical Elective",
+    "pianoTitle": "Piano Portfolio",
+    "pianoSubtitle": "Selected Performances",
+    "sampleDocument": "SAMPLE DOCUMENT",
+    "documentPage": "Page {page}",
+    "documentPageCount": "Page {page} of {count}",
+    "resumeFormat": "PDF",
+    "resumeSampleFormat": "SAMPLE · PDF",
+    "sampleProject": "SAMPLE PROJECT",
+    "illustrativePreview": "ILLUSTRATIVE PREVIEW",
+    "sampleCourse": "SAMPLE COURSE",
+    "samplePhoto": "SAMPLE PHOTOGRAPH",
+    "samplePhotoDetail": "SAMPLE PHOTOGRAPH · NOT PERSONAL DOCUMENTATION",
+    "sampleCover": "SAMPLE COVER",
+    "photoFallbackCaption": "A different perspective",
+    "unavailablePhotoCaption": "Photograph",
+    "photoTitle": "Photograph",
+    "visitExternal": "Visit {name}",
+    "openExternal": "Open {name}",
+    "copied": "Copied",
+    "copyFailure": "Select the text to copy",
+    "mediaTranscript": "Read transcript",
+    "mediaFailure": "This recording could not be played here.",
+    "downloadRecording": "Download recording",
+    "pdfFailure": "This document could not be displayed. Use Download above to open the original in your preferred reader.",
+    "imageFailure": "This image could not be displayed. Use Download to open the original file.",
+    "pdfPageFailure": "Page {page} could not be rendered. Download the original document to view it.",
+    "edit": "Edit",
+    "skipToMainContent": "Skip to main content",
+    "portfolioFilesChangedWhileYouHadUnsavedEdits": "Portfolio files changed while you had unsaved edits. Your draft is preserved; review it before saving.",
+    "reviewDraft": "Review draft",
+    "backToTop": "Back to top",
+    "loadingProject": "Loading project…",
+    "sampleCourse2": "Sample course",
+    "instructor": "Instructor ·",
+    "documentsResources": "Documents & Resources",
+    "selectedPerformances": "SELECTED PERFORMANCES",
+    "sample": "Sample",
+    "performancesComingSoon": "Performances coming soon.",
+    "administratorAccess": "Administrator access",
+    "onlineEditingIsNotConfigured": "Online editing is not configured.",
+    "visitorsCanExploreThePortfolioFreelySecureAdministrator": "Visitors can explore the portfolio freely. Secure administrator access will be available once an authentication and storage backend is connected.",
+    "email": "Email",
+    "password": "Password",
+    "signInUnavailable": "Sign in unavailable",
+    "toEditNowRunTheWebsiteLocallyAnd": "To edit now, run the website locally and open Developer Mode.",
+    "loadingViewer": "Loading viewer…",
+    "thisLinkOpensAnExternalWebsiteInA": "This link opens an external website in a new tab.",
+    "sampleLinkReplaceWithYourProfile": "Sample link — replace with your profile.",
+    "portfolioEditor": "Portfolio editor",
+    "openingLocalEditor": "Opening local editor…",
+    "summary2": "SUMMARY",
+    "expectedGraduation": "Expected graduation ·",
+    "resumeComingSoon": "Resume coming soon",
+    "rSum": "Résumé",
+    "placeholderPhotograph": "PLACEHOLDER PHOTOGRAPH",
+    "photographComingSoon": "Photograph coming soon",
+    "certificationsAwards": "Certifications & Awards",
+    "detailsToBeAdded": "Details to be added.",
+    "number05": "05",
+    "number06": "06",
+    "phone": "Phone",
+    "linkedin": "LinkedIn",
+    "viewProfile": "View profile",
+    "youtube": "YouTube",
+    "viewChannel": "View channel",
+    "sampleContactDetailsReplaceBeforeSharing": "SAMPLE CONTACT DETAILS · REPLACE BEFORE SHARING",
+    "contactDetailsComingSoon": "Contact details coming soon.",
+    "documentPage2": "Document page",
+    "page": "Page",
+    "download": "Download",
+    "originalFile": "Original file",
+    "loadingDocument": "Loading document…",
+    "illustrativeContentProjectDocumentationWillBeAdded": "Illustrative content · project documentation will be added.",
+    "team": "Team",
+    "myContribution": "My contribution",
+    "viewRepository": "View repository",
+    "projectDocumentationComingSoon": "Project documentation coming soon",
+    "interactiveModelSpace": "Interactive model space",
+    "readyForAFuture3dModelOrEngineering": "Ready for a future 3D model or engineering simulation.",
+    "downloadModel": "Download model",
+    "returnToTop": "Return to top",
+    "materialsWillBeAddedHere": "Materials will be added here.",
+    "toBeAdded": "To be added",
+    "blockNumber": "{number}",
+    "sampleResource": "SAMPLE",
+    "documentPagesOne": "{count} PAGE",
+    "documentPagesMany": "{count} PAGES",
+    "documentZoom": "{zoom}%",
+    "previousDocumentPage": "Previous document page",
+    "nextDocumentPage": "Next document page",
+    "zoomOut": "Zoom out",
+    "zoomIn": "Zoom in",
+    "fitDocumentToWidth": "Fit document to width",
+    "fitToWidth": "Fit to width",
+    "scrollableDocument": "{title} scrollable document",
+    "previousPhotograph": "Previous photograph",
+    "nextPhotograph": "Next photograph",
+    "expandPhotograph": "Expand {description}",
+    "copyField": "Copy {name}",
+    "closeDialog": "Close dialog",
+    "transcriptFor": "Read transcript for {title}",
+    "captionsEnglish": "English",
+    "githubRepository": "GitHub repository",
+    "projectCoverAlt": "{title} cover",
+    "illustrativeProjectCoverAlt": "{title} illustrative cover",
+    "featureCoverAlt": "{title} cover",
+    "sampleFeatureCoverAlt": "{title} — sample cover",
+    "resumePreviewAlt": "Preview of {title}",
+    "sampleResumePreviewAlt": "Preview of sample {title}",
+    "resumePreviewUnavailableAlt": "{label} unavailable. Open the resume to view or download it.",
+    "resumePreviewUnavailable": "Preview unavailable",
+    "loadingResumePreview": "Loading preview…",
+    "openResumePreview": "Open resume to view or download",
+    "number02": "02",
+    "viewExperience": "View experience",
+    "supportingMaterials": "Supporting materials",
+    "number03": "03",
+    "projects": "PROJECTS",
+    "documentationComingSoon": "Documentation coming soon",
+    "projectsToBeAdded": "Projects to be added.",
+    "number04": "04"
+  },
+  "appearance": {
+    "introIconScale": 1.7
   }
 }

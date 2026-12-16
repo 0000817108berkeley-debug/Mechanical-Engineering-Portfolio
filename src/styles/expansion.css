@@ -1,0 +1,32 @@
+.project-tile.is-static,
+.course-block.is-static,
+.work-row.is-static {
+  cursor: default;
+}
+
+.project-tile.is-static:hover .project-thumbnail {
+  border-color: var(--border-subtle);
+}
+
+.project-tile.is-static:hover img {
+  transform: none;
+}
+
+.project-tile.is-static:hover h4 {
+  color: inherit;
+}
+
+.course-block.is-static:hover {
+  background: var(--surface);
+  border-color: var(--border-subtle);
+}
+
+.work-row.is-static .work-content {
+  padding-bottom: 0;
+}
+.feature-tile.is-static {
+  cursor: default;
+}
+.feature-tile.is-static:hover img {
+  transform: none;
+}

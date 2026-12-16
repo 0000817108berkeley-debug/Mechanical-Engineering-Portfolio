@@ -1,0 +1,23 @@
+.project-association {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.project-association--compact {
+  margin-top: 5px;
+  font-size: 9px;
+}
+.association-label {
+  color: var(--faint);
+}
+.association-value {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.project-association:not(:has(.association-value .portfolio-text:not(:empty))) {
+  display: none;
+}

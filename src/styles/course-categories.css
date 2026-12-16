@@ -1,0 +1,109 @@
+.course-classification {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+}
+
+.course-classification:empty {
+  display: none;
+}
+
+.course-category:not(:has(.portfolio-text:not(:empty))),
+.course-grade:not(:has(.portfolio-text:not(:empty))),
+.course-category-labels:not(:has(.portfolio-text:not(:empty))),
+.course-classification:not(:has(.portfolio-text:not(:empty))) {
+  display: none;
+}
+
+.course-grade {
+  display: inline-block;
+  min-width: 26px;
+  border: 1px solid;
+  border-radius: 3px;
+  padding: 2px 6px;
+  font: 500 10px/1.4 var(--font-mono);
+  text-align: center;
+}
+
+.course-grade--a {
+  color: #73d79a;
+  background: #123021;
+  border-color: #296e44;
+}
+.course-grade--b {
+  color: #c3dfc6;
+  background: #27362b;
+  border-color: #526957;
+}
+.course-grade--c {
+  color: #c6d0d9;
+  background: #29313a;
+  border-color: #4c5864;
+}
+.course-grade--d {
+  color: #ddc69c;
+  background: #362f20;
+  border-color: #695936;
+}
+.course-grade--fail {
+  color: #efb1b5;
+  background: #40252a;
+  border-color: #75434b;
+}
+.course-grade--pass {
+  color: #acdcd3;
+  background: #203833;
+  border-color: #41665c;
+}
+
+.course-category-labels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.course-category {
+  display: inline-block;
+  max-width: 100%;
+  border: 1px solid;
+  border-radius: 3px;
+  padding: 2px 6px;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.course-category.humanities {
+  color: #dfc5e9;
+  background: #302438;
+  border-color: #594164;
+}
+
+.course-category.core-technical {
+  color: #add9ee;
+  background: #172f3b;
+  border-color: #315464;
+}
+
+.course-category.technical-elective {
+  color: #b9dfc5;
+  background: #1e3228;
+  border-color: #3c5a47;
+}
+
+.course-detail > .course-category-labels,
+.course-detail > .course-classification {
+  margin: 12px 0 18px;
+}
+
+@media (min-width: 601px) and (max-width: 850px) {
+  .course-row > .course-block:nth-child(4) .course-classification {
+    grid-column: 2;
+  }
+}

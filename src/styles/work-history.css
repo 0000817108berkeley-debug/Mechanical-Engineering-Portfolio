@@ -1,0 +1,64 @@
+.work-row {
+  position: relative;
+  border-radius: 4px;
+  box-shadow: inset 2px 0 0 transparent;
+  transition:
+    background var(--duration),
+    box-shadow var(--duration);
+}
+
+.work-row:not(.is-static):hover,
+.work-row:not(.is-static):focus-within {
+  background: #121b26;
+  box-shadow: inset 2px 0 0 var(--accent-primary);
+}
+
+.work-row .work-content {
+  padding-bottom: 24px;
+}
+
+.work-expand-button {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.work-expand-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.work-expand-indicator {
+  position: absolute;
+  right: 9px;
+  bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.4;
+  transition: color var(--duration);
+}
+
+.work-row:hover .work-expand-indicator,
+.work-row:focus-within .work-expand-indicator {
+  color: var(--accent);
+}
+
+/* Keep independent actions and text-editing controls above the row target. */
+.work-content button,
+.work-content a,
+.work-row [contenteditable="true"] {
+  position: relative;
+  z-index: 2;
+}
+.work-content > .text-link {
+  min-height: 32px;
+  padding-block: 6px;
+}

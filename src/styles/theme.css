@@ -11,8 +11,8 @@
   --faint: #7e8d9e;
   --accent: #8acbff;
   --accent-primary: #64b5f6;
-  --font-sans: 'Inter', system-ui, sans-serif;
-  --font-mono: 'IBM Plex Mono', monospace;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
   --radius: 5px;
   --content-width: 1240px;
   --grid-gap: 24px;

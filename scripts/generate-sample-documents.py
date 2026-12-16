@@ -7,7 +7,8 @@ from pathlib import Path
 from reportlab.pdfgen import canvas
 from reportlab.lib.colors import HexColor
 from reportlab.lib.utils import simpleSplit
-import fitz, math
+import pymupdf as fitz
+import math
 from PIL import Image, ImageDraw, ImageFont
 from pptx import Presentation
 from pptx.util import Inches, Pt
@@ -18,6 +19,16 @@ import imageio.v2 as imageio
 ROOT=Path(__file__).resolve().parents[1]
 A=ROOT/'public/assets'
 INK='#182f40'; MUTED='#5a6a76'; BLUE='#356a8c'; LINE='#d4dce2'
+
+def illustration_font(size, handwritten=False):
+    """Prefer platform fonts; Pillow's bundled face keeps regeneration portable."""
+    candidates = ([Path('C:/Windows/Fonts/segoepr.ttf')] if handwritten else []) + [
+        Path('C:/Windows/Fonts/arial.ttf'),
+        Path('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'),
+        Path('/System/Library/Fonts/Supplemental/Arial.ttf')]
+    for candidate in candidates:
+        if candidate.exists(): return ImageFont.truetype(str(candidate), size)
+    return ImageFont.load_default(size=size)
 
 def text(c,x,y,s,size=10,font='Helvetica',color=INK):
     c.setFillColor(HexColor(color)); c.setFont(font,size); c.drawString(x,y,s)
@@ -112,9 +123,8 @@ for index,(title,body,note) in enumerate(slides):
 c.save(); presentation.save(str(A/'coursework/sample-presentation.pptx'))
 
 # A readable sample image resource with a handwritten-style system sketch.
-fontpath=Path('C:/Windows/Fonts/segoepr.ttf'); fallback=Path('C:/Windows/Fonts/arial.ttf')
-font=ImageFont.truetype(str(fontpath if fontpath.exists() else fallback),28)
-small=ImageFont.truetype(str(fallback),20)
+font=illustration_font(28, handwritten=True)
+small=illustration_font(20)
 im=Image.new('RGB',(1000,1300),'#f6f4ee'); d=ImageDraw.Draw(im)
 for y in range(160,1210,42):d.line((70,y,930,y),fill='#d8e1e5',width=1)
 d.text((75,55),'Sample notes / model setup',font=font,fill='#243f58'); d.text((75,105),'Illustrative image resource - not actual coursework',font=small,fill='#77776b')
@@ -126,7 +136,7 @@ for j,line in enumerate(['1. Define the coordinate system.','2. Draw the free-bo
 im.save(A/'coursework/sample-handwritten.png',optimize=True)
 
 # Original silent video; no stock footage or claimed project performance.
-font=ImageFont.truetype(str(fallback),20); small=ImageFont.truetype(str(fallback),13)
+font=illustration_font(20); small=illustration_font(13)
 mp4=A/'projects/2026/spherical-wrist/sample-motion.mp4'
 with imageio.get_writer(str(mp4),fps=24,codec='libx264',quality=7,pixelformat='yuv420p',macro_block_size=16) as writer:
     for i in range(96):

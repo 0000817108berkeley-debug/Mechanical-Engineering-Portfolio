@@ -1,0 +1,7 @@
+/* An immediate preceding text node chooses one separator when hidden fields
+   leave adjacent separators. A following text node prevents trailing marks. */
+.metadata-separator:not(.portfolio-text:not(:empty) + .metadata-separator),
+.metadata-separator:not(:has(~ .portfolio-text:not(:empty))),
+.metadata-separator:not(:has(.portfolio-text:not(:empty))) {
+  display: none;
+}

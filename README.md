@@ -1,19 +1,36 @@
 # Kevin Yi — Mechanical Engineering Portfolio
 
-A single-page engineering portfolio built with React, TypeScript, and Vite. The six primary sections are Summary, Work History, University Projects, Coursework, Fun Facts, and Contact. Content lives in structured JSON, media lives in `public/assets`, and local Developer Mode saves back to the repository. Public visitors need no account.
+A single-page engineering portfolio built with React, TypeScript, and Vite. The six primary sections are Summary, Work History, University Projects, Coursework, Fun Facts, and Contact, with editable Skills and additional custom sections. Developer Mode supports forms, inline text pencils, drag ordering, media uploads, and portable backups. Public visitors need no account.
 
-This first iteration contains **clearly labeled sample content**. The provided name, education, work-history entries, and three project titles are retained; illustrative technical descriptions, documents, media, and unspecified entries are placeholders. Nothing has been published.
+The repository includes **clearly labeled sample content** alongside supplied information and replacement assets. Replace or hide the remaining illustrative descriptions, documents, and media before presenting them as personal work.
+
+The public GitHub Pages address is [0000817108berkeley-debug.github.io/Mechanical-Engineering-Portfolio/](https://0000817108berkeley-debug.github.io/Mechanical-Engineering-Portfolio/). The separate [owner editor](https://kevin-yi-engineering-portfolio.jazzy-fox-6850.chatgpt.site/?edit=1) provides sign-in, uploads, and permanent saves. The Pages build reads the saved content and media from that hosted service; visitors need no account. See [the QA record](docs/QA.md) for deployment status and verified behavior.
+
+| Mode                    | Access to editing                              | Where Save changes writes                                            |
+| ----------------------- | ---------------------------------------------- | -------------------------------------------------------------------- |
+| Local development       | Developer Mode on the local server             | `src/content/portfolio.json` and uploaded files in this repository   |
+| Hosted owner editor     | Owner password or registered passkey           | The live website's database and media storage                        |
+| GitHub Pages bridge     | Developer Mode opens the separate owner editor | No writes from Pages; fresh page loads read the hosted saved content |
+| Standalone static build | Public viewing only                            | No online save interface; content is bundled at build time           |
+
+After **Save changes** in the owner editor, refresh the public Pages site to see the saved content. Content edits do not need a code edit, commit, or Pages redeployment. Local repository content and hosted content do not synchronize automatically: use **Export portfolio data** and **Import portfolio data** to transfer or back up content and referenced files. See [hosted editing and passkeys](docs/hosted-editing.md).
+
+For everyday updates, you need only a browser: open the public website → **Developer Mode** → sign in → edit fields or use **Upload replacement** → **Save changes**. Wait for the saved confirmation, then refresh the public website. You do not need VS Code, Codex, or a running local development server. Saved changes survive closing the browser; an unsaved draft does not.
+
+After important updates, save first and choose **Export portfolio data** to keep a dated backup on your own computer. To restore, choose **Import portfolio data**, review the loaded draft, and **Save changes**. The [owner guide](docs/hosted-editing.md#keeping-the-site-available) explains the GitHub and hosted-service dependencies: content is stored persistently, but no provider or URL is guaranteed to remain available forever.
 
 ## Start locally
 
 Install [Node.js](https://nodejs.org/) 22.13+ or 24 LTS, then run from this repository:
 
 ```powershell
-npm install
-npm run dev
+npm.cmd install
+npm.cmd run dev
 ```
 
-Open **http://127.0.0.1:5173/**. Stop the server with `Ctrl+C`; restart it with `npm run dev`.
+Open **http://127.0.0.1:5173/**. Stop the server with `Ctrl+C`; restart it with `npm.cmd run dev`.
+
+The examples use `npm.cmd` so Windows PowerShell does not try to execute a restricted `npm.ps1` script. In macOS/Linux terminals, use `npm` instead. The Node runtime must be on the current terminal's `PATH`.
 
 On this Windows workspace, a portable Node runtime may be present in the ignored `.local` directory. The helper detects it automatically:
 
@@ -21,73 +38,126 @@ On this Windows workspace, a portable Node runtime may be present in the ignored
 powershell -ExecutionPolicy Bypass -File .\scripts\start-dev.ps1
 ```
 
-The helper installs locked dependencies if `node_modules` is missing. Pass `-Install` to reinstall them. The portable runtime is a local convenience and is not committed. After cloning on another computer, install Node normally. For a reproducible dependency installation after the lockfile exists, use `npm ci`.
+If the portfolio is already running, the helper prints its URL and leaves it running. To restart this repository's server in the background without keeping a terminal open:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\start-dev.ps1 -Restart -Background
+```
+
+Use `-Stop` by itself to stop it. The helper verifies the process executable, command line, and recorded identity before stopping a listener on port 5173; it leaves unrelated applications alone. Background output is saved in `.local/dev-server.stdout.log` and `.local/dev-server.stderr.log`. `-WhatIf` previews start/stop actions.
+
+An untracked server started with `npm.cmd run dev` may be refused because its working directory cannot be proven from its process arguments. Stop that foreground server with `Ctrl+C` in its original terminal, then start it with the helper. Sharing this workspace's portable Node executable with another repository does not establish server ownership.
+
+The helper installs locked dependencies if `node_modules` is missing. Pass `-Install` to reinstall them when the server is stopped, or use `-Install -Restart` to reinstall and restart an existing verified portfolio server. The portable runtime is a local convenience and is not committed. After cloning on another computer, install Node normally. For a reproducible dependency installation after the lockfile exists, use `npm.cmd ci`.
+
+To run build or test commands with the bundled runtime in the current PowerShell window:
+
+```powershell
+$portableNode = Get-ChildItem .local -Directory -Filter 'node-*-win-x64' | Select-Object -First 1
+$env:Path = "$($portableNode.FullName);$env:Path"
+```
 
 ## Make your first edit
 
-1. Start the development server and select **Developer Mode**, below the navigation bar.
-2. Choose the relevant content category and edit its fields. For example, open Profile and replace the introduction.
-3. Use **Preview public view** to review your draft without editing controls.
-4. Use **Save changes** to write the validated draft to `src/content/portfolio.json`.
+1. Open **Developer Mode**, below the navigation bar. On GitHub Pages this opens the separate owner editor, where you sign in with your owner account. Locally, start the development server first.
+2. Choose the relevant content category and edit its fields. For example, open **Summary** and replace the introduction.
+3. Use **Edit text on page** for inline pencils, or **Preview public view** to review your draft without controls.
+4. Return to the full editor and choose **Save changes**. Local mode writes the repository; the hosted owner editor updates the live content used by GitHub Pages. Refresh the public page to check it.
 
 The editor supports text fields, file references, upload previews, external links, array insertion/removal/reordering, and individual-item visibility. Expand an array entry to use **Move up**, **Move down**, or **Remove**; choose **Add** to create an entry. **Upload replacement** appears next to file references. Each project has its own ordered list of optional content blocks. **Discard changes**, followed by **Discard unsaved changes**, restores the saved version. **Export portfolio data** and **Import portfolio data** provide a portable JSON archive containing content and referenced local assets; keep exported backups somewhere outside the build output. Import fills the draft: select **Save changes** to make it permanent. A raw `portfolio.json` file can also be imported when its referenced assets are already present.
 
-Saved data and uploaded assets persist on disk across browser and development-server restarts. Unsaved changes are drafts. Uploads are written immediately as staged asset files; discarding a draft does not delete these files. Review `git diff` and commit the content and asset changes when ready. Export/import and saving do not publish the website.
+Saved content and uploads persist across browser sessions. Unsaved changes remain drafts. Uploads are stored immediately as staged files; discarding a draft does not delete them. Local saves can be reviewed with `git diff` and do not deploy the site. Hosted saves update the live content seen on a fresh public page load. Exporting or importing an archive alone does not save or deploy it.
 
-Uploads are restricted to `public/assets/uploads/`, with generated content-based filenames. The local service accepts PNG, JPG, WebP, GIF, PDF, MP3, WAV, OGG, M4A, MP4, WebM, PPTX, GLB, and GLTF after checking filename, size, and basic file signatures. Individual files are limited to 20 MB; portable archives are limited to 60 MB of media and contain the referenced local assets. New SVG uploads are disabled; the original repository SVGs can round-trip in exports. For larger media, maintain files manually or use appropriate HTTPS file references. Export archives retain HTTPS references rather than downloading those external files.
+Editing the JSON file directly updates a clean local preview through Vite's hot reload. If an unsaved visual-editor draft is open when disk content changes, the draft is preserved and a notice asks you to review the newer saved version. Discard then restores that latest saved baseline. Unsaved drafts remain in memory when you close the editor; save or discard them before refreshing or leaving the page.
 
-The public production build has no local save endpoints or local editor. Its administrator interface explains that online editing is not configured.
+Local uploads go to `public/assets/uploads/`; hosted uploads use the same public asset references with files stored in the website's media bucket. Filenames are generated from the file contents. Both modes accept PNG, JPG, WebP, GIF, PDF, MP3, WAV, OGG, M4A, MP4, WebM, PPTX, GLB, GLTF, and WebVTT after checking filename, size, and basic file signatures. Individual files are limited to 20 MB; portable archives are limited to 60 MB of media and contain the referenced local assets. New SVG uploads are disabled; original bundled SVGs can round-trip in exports. For larger media, use appropriate HTTPS file references. Export archives retain HTTPS references rather than downloading those external files.
+
+The static production build excludes editing and local save endpoints. The separate hosted build includes authenticated owner editing; it never exposes the local filesystem service.
+
+### Text, ordering, and entry settings
+
+- **Website text** includes section headings, side notes, viewer labels, and other interface copy. Search for the words you want to change, or clear a field to remove its visible text. Regular content fields and website labels have **Hide text**, **Text size (%)**, and **Reset style** controls. Text inside an uploaded image or PDF is replaced through its source file.
+- **Edit text on page** places pencils beside visible text, including inside detail dialogs. Apply wording, hide/delete, or size changes to the draft. **Text recovery** restores hidden text and display overrides; ordinary cleared content remains in its content form.
+- **Appearance → Cal and social icon scale** controls the Cal, LinkedIn, and GitHub marks together. The default is **1.7**, making them 70% larger than the original template.
+- Use each entry's drag handle to reorder it with a mouse or touch. **Move up/down** remain available for keyboard use. Nested lists reorder independently; project years remain newest first and projects reorder within their year.
+- Work rows open their full details when clicked. **Do Not Expand** keeps a work experience, project, or course visible without opening a viewer; project navigation skips these entries.
+- Each course has independent **Humanities**, **Core Technical**, and **Technical Elective** checkboxes. Choose one grade from **A+ through F, P, or NP**, or keep **Do not indicate grade** checked. Grades start unset; A grades use strong green and B grades lighter green.
+
+See [text and ordering controls](docs/text-and-ordering.md) and [coursework and expansion controls](docs/coursework-and-expansion.md) for details. Preview, save, discard, and export/import include these settings.
 
 ## File organization
 
-| Location | Purpose |
-| --- | --- |
-| `src/content/portfolio.json` | All editable portfolio content, grouped by category |
-| `src/types.ts` | Content types and optional modular block definitions |
-| `src/editor/` | Development-only visual editor and persistence adapter |
-| `server/` | Local Vite middleware for validation and restricted disk writes |
-| `public/assets/profile/` | Portrait placeholder and future profile photographs |
-| `public/assets/logos/` | Replaceable organization/university marks |
-| `public/assets/resume/` | Resume PDF and thumbnail |
-| `public/assets/work/` | Work-history supporting material |
-| `public/assets/projects/<year>/` | Project covers, media, and documentation |
-| `public/assets/coursework/` | Course notes, reports, and presentation previews |
-| `public/assets/afrotc/`, `public/assets/nature/` | Photographic galleries |
-| `public/assets/veterans-history/`, `public/assets/piano/` | Feature-portfolio media |
-| `.github/workflows/deploy-pages.yml` | Manual-only GitHub Pages publishing workflow |
+| Location                                                       | Purpose                                                                                       |
+| -------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `src/content/portfolio.json`                                   | All editable portfolio content, grouped by category                                           |
+| `src/types.ts`                                                 | Content types and optional modular block definitions                                          |
+| [src/sections/](src/sections)                                  | The six primary page sections                                                                 |
+| [src/components/](src/components)                              | Shared viewers, media, galleries, navigation helpers, and display components                  |
+| [src/hooks/usePortfolioData.ts](src/hooks/usePortfolioData.ts) | Saved content, unsaved drafts, and hot-reload synchronization                                 |
+| `src/styles/theme.css`                                         | Centralized visual design variables                                                           |
+| `src/editor/`                                                  | Visual editor, inline text tools, owner access UI, and storage adapters                       |
+| [src/editor/storage.ts](src/editor/storage.ts)                 | Shared storage interface and local implementation                                             |
+| [src/editor/hosted-storage.ts](src/editor/hosted-storage.ts)   | Authenticated live-site content and upload adapter                                            |
+| [server/local-editor.ts](server/local-editor.ts)               | Local Vite middleware for validated repository writes                                         |
+| [server/hosted.ts](server/hosted.ts)                           | Hosted content, media, and public-page Worker                                                 |
+| [server/hosted-auth.ts](server/hosted-auth.ts)                 | Password/passkey sessions and owner authorization                                             |
+| `drizzle/`                                                     | Hosted database schema migrations                                                             |
+| [build/portfolio-head.ts](build/portfolio-head.ts)             | Profile-derived title, description, sharing metadata, and priority image preload hints        |
+| [build/pdf-assets.ts](build/pdf-assets.ts)                     | Serves and emits installed PDF.js rendering resources without bundling them into the homepage |
+| `public/assets/profile/`                                       | Portrait placeholder and future profile photographs                                           |
+| `public/assets/logos/`                                         | Replaceable organization/university marks                                                     |
+| `public/assets/resume/`                                        | Resume PDF and optional preview image                                                         |
+| `public/assets/work/`                                          | Work-history supporting material                                                              |
+| `public/assets/projects/<year>/`                               | Project covers, media, and documentation                                                      |
+| `public/assets/coursework/`                                    | Course notes, reports, and presentation previews                                              |
+| `public/assets/afrotc/`, `public/assets/nature/`               | Photographic galleries                                                                        |
+| `public/assets/veterans-history/`, `public/assets/piano/`      | Feature-portfolio media                                                                       |
+| `.github/workflows/deploy-pages.yml`                           | Manual-only GitHub Pages publishing workflow                                                  |
 
 Use stable, unique `id` values when editing JSON directly. Store asset references as `assets/projects/2026/my-project/cover.jpg`, relative to `public/`, without a leading slash. This is essential for repository-based GitHub Pages URLs. Public assets are public files, so only include material you intend to share.
 
 ## Replace the resume and portrait
 
-In Profile, replace `resume.src` with the uploaded PDF or a relative path to your one-page PDF. Replace `resumePreview` with a matching portrait preview image. The preview should use US Letter proportions (8.5:11). Update the resource title and set `sample` to `false` once the document is yours.
+In **Summary**, expand the Resume fields and replace the resume file with your uploaded PDF or its relative path (`profile.resume.src` in JSON). Changing this PDF also updates **Resume preview (PDF or image)** (`profile.resumePreview`) automatically. Selecting a PDF in the preview field also sets it as the full resume document. The homepage renders its first page, preserves the page's proportions, and opens the full document when clicked. No separate image is required. You can still choose a custom preview image, or leave the preview blank to use the resume PDF. Update the resource title and turn off Placeholder content (`sample: false`) once the document is yours.
 
-For a manual replacement, put both files in `public/assets/resume/`, then update their references in `profile`. For the portrait, update `profile.photo.src`, its alt text, and optional caption. `position` accepts a CSS object-position such as `50% 35%` to adjust the crop without distorting the source. The expanded lightbox preserves the full photograph's aspect ratio.
+For a manual replacement, put the PDF in `public/assets/resume/`, set `profile.resume.src` to its relative path, and either set `profile.resumePreview` to that same path or clear it. For the portrait, update `profile.photo.src`, its alt text, and optional caption. `position` accepts a CSS object-position such as `50% 35%` to adjust the crop without distorting the source. The expanded lightbox preserves the full photograph's aspect ratio.
 
 ## Add a university project
 
-In Developer Mode, open Projects, add an entry, and set its title, year, category, date, cover, overview, and optional course/team/contributions. Give manually authored entries a stable ID such as `thermal-fixture-2026`. Project order within each year follows the content order; years display newest first.
+In Developer Mode, open **University Projects**, add an entry, and set its title, year, category, date, cover, overview, and optional course/team/contributions. Give manually authored entries a stable ID such as `thermal-fixture-2026`. Project order within each year follows the content order; years display newest first in both the grid and previous/next modal navigation.
+
+Under **Project association**, choose a work experience, a semester/course entry, or a manual description for **Done in / for**. Linked choices use stable IDs, so renaming a role or class updates the displayed association. A removed or hidden linked item is not shown publicly; choose another entry or use manual text when needed.
 
 Add only the content blocks you need:
 
-| Block type | Contents |
-| --- | --- |
-| `text` | A heading and prose: overview, analysis, manufacturing, results, lessons |
-| `list` | Requirements, contributions, test plans, or other bullet lists |
-| `image` | One diagram, rendering, or photograph |
-| `gallery` | Multiple photos with captions and optional location/date |
-| `document` | PDF, image, or presentation resource |
-| `equation` | A displayed engineering equation |
-| `video` / `audio` | Native browser media with playback controls |
-| `model` | A reserved integration block for a future interactive model/simulation |
+| Block type        | Contents                                                                 |
+| ----------------- | ------------------------------------------------------------------------ |
+| `text`            | A heading and prose: overview, analysis, manufacturing, results, lessons |
+| `list`            | Requirements, contributions, test plans, or other bullet lists           |
+| `image`           | One diagram, rendering, or photograph                                    |
+| `gallery`         | Multiple photos with captions and optional location/date                 |
+| `document`        | PDF, image, or presentation resource                                     |
+| `equation`        | A displayed engineering equation                                         |
+| `video` / `audio` | Native browser media with playback controls                              |
+| `model`           | A reserved integration block for a future interactive model/simulation   |
 
 Duplicate the structure of the complete illustrative Spherical Wrist Robot example if useful, then replace every sample claim and reference with your own work. The data format does not require every subsection. Use `github` for an optional repository link; visitors see an external-link confirmation before leaving.
+
+## Skills and custom sections
+
+Open **Skills & custom sections** in Developer Mode. The initial Skills section is empty so it makes no claims about proficiency. Add an entry with a title, square thumbnail, description, and **How it was acquired / learned**. Add images, supporting documents, or optional content blocks for evidence and examples. Entries open into their own detail views unless **Do Not Expand** is checked.
+
+Use the **Add** control below the section list to create another topic with the same flexible entry structure. Rename, hide, remove, or reorder sections and their entries; visible sections also appear in the main navigation. Empty image fields show a neutral placeholder. See [skills and custom sections](docs/skills-and-custom-sections.md) for the complete workflow.
 
 ## Add coursework and documents
 
 Each semester contains an ordered `courses` array. A course has a number, title, description, `planned` / `in progress` / `completed` status, optional instructor, and multiple resources. Add resources with a title, category, kind, and file path.
 
 PDFs open in the integrated viewer with zoom and download controls. PNG/JPG documents open as images. Use categories such as Handwritten cheat sheets, Typed cheat sheets, Presentations, Project reports, Personal notes, and Reference sheets.
+
+PDF text is selectable, landscape slides retain their original proportions, and multipage files have previous/next page controls and a page selector. Use **Fit to width** to reset zoom. The scrollable document region is keyboard accessible.
+
+PDF.js character maps, standard fonts, image decoders, and color profiles are served locally during development and emitted under `dist/assets/pdfjs/` at build time. The browser downloads them only when a document needs them. They come from the locked PDF.js dependency; no external CDN or manual asset copying is required. The viewer does not execute embedded PDF scripts.
 
 For PowerPoint, export a PDF preview and set the resource's `kind` to `pdf`, `src` to the PDF, and `original` to the `.pptx` file. Browsers cannot reliably display PowerPoint directly. A document preview opens above the course modal; closing it returns to the course and preserves its place.
 
@@ -97,43 +167,96 @@ Edit the AFROTC and Nature galleries to add, remove, hide, or reorder photos. Us
 
 The Veterans History Project uses the same optional blocks as engineering projects, including interview audio/video and scanned documents. Piano performances support title, composer, date, description, and audio/video file references. Use broadly supported media such as MP3/WAV audio and MP4 (H.264) or WebM video. Controls are native browser playback controls; closing a modal unmounts its media and stops playback.
 
+Video resources, project media blocks, and piano performances support an optional `captions` path to an English WebVTT (`.vtt`) file. An optional `transcript` field provides plain readable text beneath the media player for video or audio. Add these when replacing the synthetic demonstration recordings with spoken interviews or narrated demonstrations. Captions and transcripts are supplied by you; the site does not automatically transcribe recordings.
+
+Local files under `public/assets/` are the most reliable choice for PDFs and captions. HTTPS-hosted PDFs and caption files must permit cross-origin browser requests (CORS); ordinary external website links open through the link-preview modal instead of being embedded.
+
 Keep covers and gallery thumbnails reasonably sized (typically 1200–1800 pixels on the long edge); use optimized JPEG/WebP files for photographs. Large recordings should be compressed before inclusion. Avoid adding confidential interview material or personal contact details without reviewing them.
 
 ## Theme and placeholder controls
 
-The main stylesheet centralizes the theme variables at `:root`: backgrounds, text, accents, font families, borders/radius, content width, grid spacing, and animation duration. Change these variables first instead of overriding individual components. The design uses locally bundled Inter and IBM Plex Mono fonts, Lucide interface icons, and restrained transitions that respect reduced-motion preferences.
+`src/styles/theme.css` centralizes the theme variables at `:root`: backgrounds, text, accents, font families, borders/radius, content width, grid spacing, and animation duration. Change these variables first instead of overriding individual components. The design uses locally bundled Inter and IBM Plex Mono fonts, Lucide interface icons, and restrained transitions that respect reduced-motion preferences.
 
 Set `settings.showPlaceholders` to `false` in the editor or JSON to suppress entries marked `sample: true`. The `hidden` flag suppresses a single item independently. After replacing a sample, remove its sample flag or set it to `false`. Review the remaining descriptions, links, contact information, asset paths, and logos before publishing; the toggle is a visibility control, not a tool for removing unused files from `public/assets`.
+
+Some entries preserve a real title while their assets are still samples. After replacing those assets, also turn off the relevant **Cover image is a placeholder** (`coverSample`), **Organization logo is a placeholder** (`logoSample`), **University logo is a placeholder** (`universityLogoSample`), or **Social links are placeholders** (`linksSample`) switch. Otherwise the replacement stays hidden when placeholder display is disabled.
 
 ## Build and preview production
 
 ```powershell
-npm run typecheck
-npm test
-npm run build
-npm run preview
+npm.cmd run typecheck
+npm.cmd test
+npm.cmd run build
+npm.cmd run preview
 ```
 
-The production output is `dist/`. Preview normally runs at http://127.0.0.1:4173/. It intentionally does not offer local editing. Vite's relative `base: './'` keeps generated script, font, worker, and media URLs compatible with a GitHub repository subpath. See the [Vite deployment guide](https://vite.dev/guide/static-deploy.html) for hosting details.
+The static production output is `dist/`. Preview normally runs at http://127.0.0.1:4173/. It offers public viewing without online editing. Vite's relative `base: './'` keeps generated script, font, worker, and media URLs compatible with a GitHub repository subpath. See the [Vite deployment guide](https://vite.dev/guide/static-deploy.html) for static hosting details.
 
-`npm test` exercises local API validation, restricted writes, and persistence across a real server restart. With the development server running and Google Chrome installed, `npm run test:browser` exercises browser interactions and the five requested viewport widths. Screenshots and failure traces are written under ignored `test-results/`. You can override the browser-test URL with the `PORTFOLIO_TEST_URL` environment variable. Install Chrome or change the Playwright channel setting if you use a different browser for development.
+`npm.cmd run build:hosted` produces `dist/client` and `dist/server` plus the hosting manifest and database migrations. It enables authenticated owner editing and requires the database, media bucket, site origin, and owner settings described in [hosted editing and deployment](docs/hosted-editing.md). Building these files does not publish them.
 
-## Publish to GitHub Pages when ready
+The page title, description, and Open Graph title/description are generated from the saved profile when Vite serves the HTML or builds the site. Priority image hints use the current resume-thumbnail and portrait references and honor their hidden/sample flags. The Pages workflow refreshes this static HTML metadata from the hosted saved profile during each deployment. Visible content updates on a fresh visit after an owner save; social-link previews and other crawlers that read only static HTML need another manual Pages deployment to receive newer metadata.
 
-The included workflow runs **only when manually requested**, never on push. Nothing in local editing, saving, exporting, or building deploys the portfolio.
+`npm.cmd test` exercises local API validation, restricted writes, and persistence across a real server restart. With the development server running and Google Chrome installed, `npm.cmd run test:browser` exercises browser interactions and the five requested viewport widths. Screenshots and failure traces are written under ignored `test-results/`. You can override the browser-test URL with the `PORTFOLIO_TEST_URL` environment variable. Install Chrome or change the Playwright channel setting if you use a different browser for development.
+
+Additional focused checks:
+
+```powershell
+npm.cmd run test:a11y
+npm.cmd run test:production
+npm.cmd run test:engines
+npm.cmd run check:content
+npm.cmd run test:content
+npm.cmd run test:sync
+npm.cmd run test:workflow
+npm.cmd run test:editing
+npm.cmd run test:resume
+npm.cmd run test:sections
+npm.cmd run test:inline
+npm.cmd run test:media
+npm.cmd run test:hosted
+npm.cmd run test:pages
+```
+
+The accessibility suite checks the homepage and every viewer at desktop/mobile sizes using axe-core; automated checks supplement keyboard and visual review. The production suite builds the site and starts an ephemeral, loopback-only static host under `/Mechanical-Engineering-Portfolio/`. It verifies relative image/font/PDF-worker paths, the disabled administrator interface, and the absence of local editing code and endpoints. It stops this test host automatically. Content checks validate references and file confinement; the development server remains separate and available during testing.
+
+The optional engine smoke suite checks Firefox and WebKit in addition to the default Chrome suite: install its browser binaries once with `npx.cmd playwright install firefox webkit`, then run `npm.cmd run test:engines` while the development server is running. It covers desktop/mobile navigation, native nested dialogs and focus restoration, PDF canvas/selectable text, local draft editing, and native media playback. WebKit tests approximate Safari's rendering engine; they are not a substitute for checking the final site on a physical iPhone.
+
+`npm.cmd run test:sync` verifies clean-preview hot reload and preservation of unsaved drafts using an isolated temporary project. The browser suite also checks narrow 320-CSS-pixel reflow, keyboard confinement inside nested dialogs, and long PDFs with mixed page sizes; synthetic PDFs are generated in memory without changing your portfolio.
+
+`npm.cmd run test:workflow` uses isolated browser fixtures for upload/Save/restart/archive recovery, delayed operations that preserve newer drafts, lazy-panel recovery, saved-baseline synchronization, and text-style storage. `test:inline` checks on-page pencils and text inside document/gallery viewers. These temporary projects and loopback servers do not alter the portfolio you are currently editing.
+
+For a longer production check, `npm.cmd run test:stress:production` exercises owner imports, saves/discards, concurrent PDF previews, temporary worker failures, and media navigation for about 25 minutes in an isolated fixture. See [the endurance-test options and measurement limits](scripts/README.md#optional-production-endurance-check) before running it.
+
+## GitHub Pages and permanent content edits
+
+The included workflow runs **only when manually requested**, never on push. It publishes the public viewer at [the repository's Pages address](https://0000817108berkeley-debug.github.io/Mechanical-Engineering-Portfolio/). **Developer Mode** opens the [separate authenticated owner editor](https://kevin-yi-engineering-portfolio.jazzy-fox-6850.chatgpt.site/?edit=1). Save there to persist content and uploads; refreshed Pages visitors receive that saved version without a source-code change or another workflow run.
+
+The workflow sets `VITE_PUBLIC_PORTFOLIO_ORIGIN` to the hosted service origin and `VITE_OWNER_EDITOR_URL` to its `/?edit=1` address. These are public URLs, not secrets. Pages fetches public content without credentials and uses the service's read-only media endpoint for uploaded files, PDFs, and downloads. Owner cookies, passwords, passkeys, uploads, and saves remain on the owner website. The hosted service must remain available; an unavailable content request shows a retry state rather than silently displaying old bundled content.
+
+Before publishing a finished portfolio, run `npm.cmd run check:publish`. This read-only check requires placeholder display to be disabled and validates assets and placeholder labels. It deliberately fails in the initial sample-filled state. It does not delete sample files or fetch external assets; review those separately.
 
 1. Review and replace/hide placeholders, run the checks above, then commit and push the desired files to GitHub.
 2. In the GitHub repository, open **Settings → Pages** and choose **GitHub Actions** as the source.
 3. Open **Actions → Deploy portfolio to GitHub Pages → Run workflow** and select the intended branch.
 4. After the workflow completes, use the URL reported by the deployment. For this repository the expected URL is `https://0000817108berkeley-debug.github.io/Mechanical-Engineering-Portfolio/`.
 
-The workflow installs locked dependencies, checks TypeScript, builds the static site, and uploads only `dist/`. Use `npm run preview` to check the public build before manually triggering deployment. No accounts, paid services, or backend infrastructure are required for public viewing.
+The workflow installs locked dependencies, runs local-server/content tests and content validation, checks TypeScript, builds the Pages bridge, and uploads only `dist/`. It then fetches the saved public profile to update HTML metadata without changing repository content. A failed metadata fetch stops deployment. The generated scripts and styles retain Vite's relative `./` base for this repository subpath. See [GitHub's custom Pages workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) for the deployment permissions and environment.
 
-## Future authenticated online editing
+Source, layout, or functionality changes still require a commit, push, and manual workflow run. A plain `npm.cmd run build` without the bridge variables creates the standalone static viewer instead. To create the same Pages output locally in PowerShell:
 
-The local persistence adapter is the boundary for a later secure service. To add Supabase or another backend, replace that adapter with authenticated content/storage calls, enforce ownership on the server (for example, row-level security), validate both data and uploads server-side, and publish approved content through a trusted build process.
+```powershell
+$env:VITE_PUBLIC_PORTFOLIO_ORIGIN = 'https://kevin-yi-engineering-portfolio.jazzy-fox-6850.chatgpt.site'
+$env:VITE_OWNER_EDITOR_URL = 'https://kevin-yi-engineering-portfolio.jazzy-fox-6850.chatgpt.site/?edit=1'
+npm.cmd run build
+```
 
-Do not enable the local filesystem middleware on a public host. Do not substitute a frontend password check for authentication or place service-role keys in browser code. The production administrator form remains disabled until a real authentication/storage adapter is configured. No credentials are included in this project.
+Remove these environment variables before returning to an ordinary local or standalone build. Production CORS permits the exact Pages origin, so opening this bridge build at an unrelated loopback address cannot read the production API. Use `npm.cmd run test:pages` for a functional bridge check with disposable HTTPS origins and storage. Ordinary local development works independently using the repository content.
+
+## Hosted owner access
+
+The [hosted owner editor](https://kevin-yi-engineering-portfolio.jazzy-fox-6850.chatgpt.site/?edit=1) uses server-validated sessions for content writes and uploads. Select **Developer Mode**, sign in, and save edits to the live portfolio. **Account security → Add passkey** starts your device's fingerprint, face, PIN, or security-key prompt. Registration requires your action on the hosted owner address; a local virtual-authenticator test does not enroll your device.
+
+After adding a passkey, use **Sign in with passkey** on that same website. Password sign-in remains available. **Account security → Sign out** ends the current session. Passwords, passkey private keys, and session credentials are not included in portfolio exports or repository content. See [hosted editing and passkeys](docs/hosted-editing.md) for backups, setup, and recovery guidance.
 
 ## Materials to provide next
 
@@ -145,4 +268,8 @@ Do not enable the local filesystem middleware on a public host. Do not substitut
 - Certifications/awards with dates, issuers, and supporting documents.
 - AFROTC and nature photographs with captions; Veterans History Project materials and piano recordings.
 
-The sample assets are replaceable layout demonstrations, not evidence of completed work. This repository remains the permanent content source until a future backend is configured.
+The sample assets are replaceable layout demonstrations, not evidence of completed work. The repository is the source for local edits and initial builds; after online editing begins, the hosted database and media bucket hold the live saved content. Export regular archives and import them locally when you want the repository to match the live site.
+
+For asset provenance, see [the asset inventory](public/assets/ASSETS.md). The optional Python tools that regenerate sample artwork/documents are documented in [scripts/README.md](scripts/README.md); ordinary editing and site development do not require Python. Regeneration requires an explicit reset flag because it replaces sample content.
+
+Runtime library and font licenses are preserved in the [third-party notice inventory](public/assets/licenses/THIRD-PARTY-NOTICES.txt). Authentication and Worker runtime dependencies are covered by the [hosted notice inventory](public/assets/licenses/HOSTED-THIRD-PARTY-NOTICES.txt). Both are included in public build assets.

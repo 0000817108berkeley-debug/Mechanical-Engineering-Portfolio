@@ -1,0 +1,123 @@
+HOSTED AUTHENTICATION RUNTIME DEPENDENCIES
+
+The files below are verbatim copies from the installed production dependency
+tree rooted at @simplewebauthn/browser, @simplewebauthn/server, and bcryptjs.
+This includes their installed runtime dependencies used by the hosted Worker.
+The full installed runtime dependency closure is included so that tree-shaking
+does not remove a required notice. Versions reflect package-lock.json.
+
+@hexagon/base64 1.1.28
+  Source: node_modules/@hexagon/base64/LICENSE
+  Copy: hosted/@hexagon/base64/1.1.28/LICENSE
+
+@levischuck/tiny-cbor 0.2.13
+  Source: node_modules/@levischuck/tiny-cbor/LICENSE
+  Copy: hosted/@levischuck/tiny-cbor/0.2.13/LICENSE
+
+@peculiar/asn1-android 2.11.1
+  Source: node_modules/@peculiar/asn1-android/LICENSE
+  Copy: hosted/@peculiar/asn1-android/2.11.1/LICENSE
+
+@peculiar/asn1-asym-key 2.11.1
+  Source: node_modules/@peculiar/asn1-asym-key/LICENSE
+  Copy: hosted/@peculiar/asn1-asym-key/2.11.1/LICENSE
+
+@peculiar/asn1-cms 2.11.1
+  Source: node_modules/@peculiar/asn1-cms/LICENSE
+  Copy: hosted/@peculiar/asn1-cms/2.11.1/LICENSE
+
+@peculiar/asn1-csr 2.11.1
+  Source: node_modules/@peculiar/asn1-csr/LICENSE
+  Copy: hosted/@peculiar/asn1-csr/2.11.1/LICENSE
+
+@peculiar/asn1-ecc 2.11.1
+  Source: node_modules/@peculiar/asn1-ecc/LICENSE
+  Copy: hosted/@peculiar/asn1-ecc/2.11.1/LICENSE
+
+@peculiar/asn1-pfx 2.11.1
+  Source: node_modules/@peculiar/asn1-pfx/LICENSE
+  Copy: hosted/@peculiar/asn1-pfx/2.11.1/LICENSE
+
+@peculiar/asn1-pkcs8 2.11.1
+  Source: node_modules/@peculiar/asn1-pkcs8/LICENSE
+  Copy: hosted/@peculiar/asn1-pkcs8/2.11.1/LICENSE
+
+@peculiar/asn1-pkcs9 2.11.1
+  Source: node_modules/@peculiar/asn1-pkcs9/LICENSE
+  Copy: hosted/@peculiar/asn1-pkcs9/2.11.1/LICENSE
+
+@peculiar/asn1-rsa 2.11.1
+  Source: node_modules/@peculiar/asn1-rsa/LICENSE
+  Copy: hosted/@peculiar/asn1-rsa/2.11.1/LICENSE
+
+@peculiar/asn1-schema 2.11.1
+  Source: node_modules/@peculiar/asn1-schema/LICENSE
+  Copy: hosted/@peculiar/asn1-schema/2.11.1/LICENSE
+
+@peculiar/asn1-x509 2.11.1
+  Source: node_modules/@peculiar/asn1-x509/LICENSE
+  Copy: hosted/@peculiar/asn1-x509/2.11.1/LICENSE
+
+@peculiar/asn1-x509-attr 2.11.1
+  Source: node_modules/@peculiar/asn1-x509-attr/LICENSE
+  Copy: hosted/@peculiar/asn1-x509-attr/2.11.1/LICENSE
+
+@peculiar/asn1-x509-post-quantum 2.11.1
+  Source: node_modules/@peculiar/asn1-x509-post-quantum/LICENSE
+  Copy: hosted/@peculiar/asn1-x509-post-quantum/2.11.1/LICENSE
+
+@peculiar/utils 2.0.3
+  Source: node_modules/@peculiar/utils/LICENSE
+  Copy: hosted/@peculiar/utils/2.0.3/LICENSE
+
+@peculiar/x509 2.2.0
+  Source: node_modules/@peculiar/x509/LICENSE
+  Copy: hosted/@peculiar/x509/2.2.0/LICENSE
+
+@simplewebauthn/browser 14.2.0
+  Source: node_modules/@simplewebauthn/browser/LICENSE.md
+  Copy: hosted/@simplewebauthn/browser/14.2.0/LICENSE.md
+
+@simplewebauthn/server 14.2.1
+  Source: node_modules/@simplewebauthn/server/LICENSE.md
+  Copy: hosted/@simplewebauthn/server/14.2.1/LICENSE.md
+
+asn1js 3.1.0
+  Source: node_modules/asn1js/LICENSE
+  Copy: hosted/asn1js/3.1.0/LICENSE
+
+bcryptjs 3.0.3
+  Source: node_modules/bcryptjs/LICENSE
+  Copy: hosted/bcryptjs/3.0.3/LICENSE
+
+pvtsutils 1.3.6
+  Source: node_modules/pvtsutils/LICENSE
+  Copy: hosted/pvtsutils/1.3.6/LICENSE
+
+pvutils 1.2.0
+  Source: node_modules/pvutils/LICENSE
+  Copy: hosted/pvutils/1.2.0/LICENSE
+
+reflect-metadata 0.2.2
+  Source: node_modules/reflect-metadata/AUTHORS.md
+  Copy: hosted/reflect-metadata/0.2.2/AUTHORS.md
+  Source: node_modules/reflect-metadata/CopyrightNotice.txt
+  Copy: hosted/reflect-metadata/0.2.2/CopyrightNotice.txt
+  Source: node_modules/reflect-metadata/LICENSE
+  Copy: hosted/reflect-metadata/0.2.2/LICENSE
+
+tslib 2.9.1
+  Source: node_modules/tslib/CopyrightNotice.txt
+  Copy: hosted/tslib/2.9.1/CopyrightNotice.txt
+  Source: node_modules/tslib/LICENSE.txt
+  Copy: hosted/tslib/2.9.1/LICENSE.txt
+
+tslib 1.14.1
+  Source: node_modules/tsyringe/node_modules/tslib/CopyrightNotice.txt
+  Copy: hosted/tslib/1.14.1/CopyrightNotice.txt
+  Source: node_modules/tsyringe/node_modules/tslib/LICENSE.txt
+  Copy: hosted/tslib/1.14.1/LICENSE.txt
+
+tsyringe 4.10.0
+  Source: node_modules/tsyringe/LICENSE
+  Copy: hosted/tsyringe/4.10.0/LICENSE

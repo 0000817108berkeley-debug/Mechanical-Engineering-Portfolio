@@ -1,0 +1,62 @@
+THIRD-PARTY LICENSE AND NOTICE INVENTORY
+
+The adjacent files are verbatim copies of license and notice files from the
+installed production packages listed below. Versions reflect package-lock.json.
+React DOM's scheduler dependency and the upstream PDF.js component licenses are
+included. Original authorship and license text are preserved in each copy.
+
+Hosted editing adds SimpleWebAuthn, bcryptjs, and their runtime dependencies.
+Their exact license, copyright, and author files are listed separately in
+HOSTED-THIRD-PARTY-NOTICES.txt and copied under hosted/, with versioned paths.
+Both inventories are included in the public assets of the hosted build.
+
+The installed pdfjs-dist package contains no separate NOTICE file; all of its
+shipped LICENSE files are included here.
+
+react 19.3.1
+  Source: node_modules/react/LICENSE
+  Copy: react/LICENSE
+
+react-dom 19.3.1
+  Source: node_modules/react-dom/LICENSE
+  Copy: react-dom/LICENSE
+
+scheduler 0.28.0
+  Source: node_modules/scheduler/LICENSE
+  Copy: scheduler/LICENSE
+
+lucide-react 0.468.0
+  Source: node_modules/lucide-react/LICENSE
+  Copy: lucide-react/LICENSE
+
+@fontsource/inter 5.3.2
+  Source: node_modules/@fontsource/inter/LICENSE
+  Copy: fonts/inter/OFL.txt
+
+@fontsource/ibm-plex-mono 5.3.2
+  Source: node_modules/@fontsource/ibm-plex-mono/LICENSE
+  Copy: fonts/ibm-plex-mono/OFL.txt
+
+pdfjs-dist 6.2.108
+  Source: node_modules/pdfjs-dist/cmaps/LICENSE
+  Copy: pdfjs-dist/cmaps/LICENSE
+  Source: node_modules/pdfjs-dist/iccs/LICENSE
+  Copy: pdfjs-dist/iccs/LICENSE
+  Source: node_modules/pdfjs-dist/LICENSE
+  Copy: pdfjs-dist/LICENSE
+  Source: node_modules/pdfjs-dist/standard_fonts/LICENSE_FOXIT
+  Copy: pdfjs-dist/standard_fonts/LICENSE_FOXIT
+  Source: node_modules/pdfjs-dist/standard_fonts/LICENSE_LIBERATION
+  Copy: pdfjs-dist/standard_fonts/LICENSE_LIBERATION
+  Source: node_modules/pdfjs-dist/wasm/LICENSE_JBIG2
+  Copy: pdfjs-dist/wasm/LICENSE_JBIG2
+  Source: node_modules/pdfjs-dist/wasm/LICENSE_OPENJPEG
+  Copy: pdfjs-dist/wasm/LICENSE_OPENJPEG
+  Source: node_modules/pdfjs-dist/wasm/LICENSE_PDFJS_JBIG2
+  Copy: pdfjs-dist/wasm/LICENSE_PDFJS_JBIG2
+  Source: node_modules/pdfjs-dist/wasm/LICENSE_PDFJS_OPENJPEG
+  Copy: pdfjs-dist/wasm/LICENSE_PDFJS_OPENJPEG
+  Source: node_modules/pdfjs-dist/wasm/LICENSE_PDFJS_QCMS
+  Copy: pdfjs-dist/wasm/LICENSE_PDFJS_QCMS
+  Source: node_modules/pdfjs-dist/wasm/LICENSE_QCMS
+  Copy: pdfjs-dist/wasm/LICENSE_QCMS

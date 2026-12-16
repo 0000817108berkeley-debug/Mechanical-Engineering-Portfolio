@@ -4,8 +4,13 @@ Run only to reset the demonstration content: this overwrites portfolio.json.
 Photos are downloaded from Unsplash; no image is a photograph of Kevin.
 """
 from pathlib import Path
-import json, math, wave, struct, urllib.request, html
+import argparse, json, math, wave, struct, urllib.request, html
 from concurrent.futures import ThreadPoolExecutor
+
+parser = argparse.ArgumentParser(description='Recreate demo content and original sample assets. This resets portfolio.json; it is not needed for normal development.')
+parser.add_argument('--reset-sample-content', action='store_true', help='Explicitly replace the editable portfolio JSON with the original demo content.')
+if not parser.parse_args().reset_sample_content:
+    parser.error('Pass --reset-sample-content only if you intend to replace portfolio.json. Back up personal edits first.')
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / 'public' / 'assets'
@@ -195,6 +200,18 @@ data={
  'piano':{'cover':'assets/piano/piano.jpg','description':'Placeholder: a collection of selected performances. The cover is a stock photograph. The demonstration recording below contains original synthetic tones, not a performance by Kevin.','performances':[{'id':'sample-performance','title':'Sample: Player demonstration','composer':'Original synthetic demonstration','date':'Performance date to add','description':'A short original tone sequence for testing audio playback. Replace with a piece you performed, its composer, date, and recording.','audio':'assets/piano/sample-tones.wav','video':'assets/projects/2026/spherical-wrist/sample-motion.mp4','sample':True}]},
  'contact':{'email':'kevin.yi@example.com','phone':'+1 (555) 010-2027','linkedin':'https://www.linkedin.com/','youtube':'https://www.youtube.com/','sample':True}
 }
+# Asset-level markers let the public preview keep supplied facts while hiding
+# illustrative visuals. Clear these flags when replacing each sample asset.
+data['profile']['universityLogoSample'] = True
+data['profile']['linksSample'] = True
+data['piano']['coverSample'] = True
+for entry in data['work']:
+    entry['logoSample'] = True
+for entry in data['projects'] + [data['veterans']]:
+    entry['coverSample'] = True
+    for key in ['date', 'course']:
+        if entry.get(key) and not entry[key].startswith('Placeholder:'):
+            entry[key] = 'Placeholder: ' + entry[key]
 (ROOT/'src/content/portfolio.json').write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
 
 # A short original tone sequence, not a performance or copyrighted composition.

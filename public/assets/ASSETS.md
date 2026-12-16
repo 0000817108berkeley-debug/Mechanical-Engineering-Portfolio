@@ -21,3 +21,7 @@ Stock photography is locally stored and used under the [Unsplash License](https:
 | `veterans-history/archive.jpg` | [Unsplash photograph](https://images.unsplash.com/photo-1455390582262-044cdead277a) |
 
 Replace all sample assets before publishing a finished personal portfolio. Files are referenced by relative `assets/…` paths in `src/content/portfolio.json`.
+
+Verbatim upstream license texts for the runtime libraries and self-hosted fonts are listed in the [third-party notice inventory](licenses/THIRD-PARTY-NOTICES.txt).
+
+The [hosted-runtime notice inventory](licenses/HOSTED-THIRD-PARTY-NOTICES.txt) adds the authentication libraries and their installed runtime dependencies, including separate copies when multiple versions are bundled.

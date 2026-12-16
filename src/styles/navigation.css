@@ -1,0 +1,104 @@
+:root {
+  --navigation-gap: 29px;
+  --navigation-font-size: 12px;
+}
+@media (max-width: 1100px) {
+  :root {
+    --navigation-gap: 19px;
+    --navigation-font-size: 11px;
+  }
+}
+.site-header.is-compact .mobile-toggle {
+  display: inline-flex !important;
+}
+.site-header.is-compact .navigation {
+  display: none;
+  position: absolute;
+  inset: calc(100% - 1px) 0 auto;
+  height: auto;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 12px 22px 20px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.site-header.is-compact .navigation.is-open {
+  display: flex;
+}
+.site-header.is-compact .navigation a {
+  height: auto;
+  padding: 12px 8px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--border-subtle);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.site-header.is-compact .navigation a[aria-current]:after {
+  width: 2px;
+  height: auto;
+  top: 12px;
+  bottom: 12px;
+  right: auto;
+  left: 0;
+}
+.site-header .navigation.is-open {
+  max-height: calc(100dvh - var(--sticky-header-height, var(--header-height)));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.site-header[data-tall-header] {
+  position: relative;
+}
+.site-header[data-tall-header] .header-inner {
+  align-items: flex-start;
+}
+.site-header[data-tall-header] .mobile-toggle {
+  margin-top: calc((var(--header-height) - 34px) / 2);
+}
+.site-header[data-tall-header] .navigation.is-open {
+  position: fixed;
+  inset: var(--header-height) 0 auto;
+  max-height: calc(100dvh - var(--header-height));
+}
+.mobile-toggle {
+  flex-shrink: 0;
+}
+.wordmark.wordmark-measure {
+  position: fixed;
+  inset: 0 auto auto -100000px;
+  width: max-content;
+  max-width: none;
+  white-space: nowrap;
+  visibility: hidden;
+  pointer-events: none;
+}
+@media (max-width: 850px) {
+  .site-header .navigation a {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+.site-header .navigation.navigation-measure {
+  display: flex !important;
+  position: fixed;
+  inset: 0 auto auto -100000px;
+  width: max-content;
+  height: var(--header-height);
+  max-height: none;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--navigation-gap);
+  padding: 0;
+  border: 0;
+  visibility: hidden;
+  overflow: visible;
+  pointer-events: none;
+}
+.site-header .navigation.navigation-measure a {
+  height: 100%;
+  padding: 0;
+  font-size: var(--navigation-font-size);
+  border: 0;
+  white-space: nowrap;
+}
