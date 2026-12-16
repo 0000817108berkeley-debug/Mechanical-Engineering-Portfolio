@@ -36,7 +36,7 @@ import { ContactSection } from "./sections/ContactSection";
 import { usePortfolioData } from "./hooks/usePortfolioData";
 import { useNavigationFit } from "./hooks/useNavigationFit";
 import { TypographyProvider, FieldText } from "./text/Typography";
-import type { CopyKey } from "./text/copy";
+import { resolveSectionOrder, sectionCopyKeys } from "./content/section-order";
 import {
   withDefaultCustomSections,
   customSectionAnchor,
@@ -44,7 +44,13 @@ import {
 import { CustomSectionsSection } from "./sections/CustomSectionsSection";
 import { HOSTED_EDITOR } from "./editor/hosted-config";
 import { authRequest, type HostedSession } from "./editor/hosted-auth";
-import { OWNER_EDITOR_URL, PAGES_PUBLIC } from "./public-config";
+import {
+  OWNER_EDITOR_URL,
+  PAGES_PUBLIC,
+  LOCAL_SHARED_VIEW,
+  PUBLIC_SITE_URL,
+  LOCAL_PREVIEW_URL,
+} from "./public-config";
 import { sourceIndex } from "./content/sourceIndex";
 import {
   selectDocument,
@@ -67,21 +73,6 @@ const loadEditor = HOSTED_EDITOR
   : import.meta.env.DEV
     ? () => import("./editor/Editor")
     : null;
-const primarySections = [
-  ["summary", "Summary"],
-  ["work-history", "Work History"],
-  ["university-projects", "University Projects"],
-  ["coursework", "Coursework"],
-  ["fun-facts", "Fun Facts"],
-];
-const sectionCopy: Record<string, CopyKey> = {
-  summary: "summary",
-  "work-history": "workHistory",
-  "university-projects": "universityProjects",
-  coursework: "coursework",
-  "fun-facts": "funFacts",
-  contact: "contact",
-};
 type Detail =
   | { type: "project"; id: string }
   | { type: "course"; courseId: string; semesterId: string }
@@ -155,16 +146,15 @@ function PortfolioApp({
     [data.customSections, samples],
   );
   const sections = useMemo(
-    () => [
-      ...primarySections,
-      ...customSections.map((section) => [
-        customSectionAnchor(section),
-        section.title,
-      ]),
-      ["contact", "Contact"],
-    ],
-    [customSections],
+    () =>
+      resolveSectionOrder(data).filter(
+        (id) =>
+          Object.hasOwn(sectionCopyKeys, id) ||
+          customSections.some((section) => customSectionAnchor(section) === id),
+      ),
+    [data.sectionOrder, data.customSections, customSections],
   );
+  const firstSection = sections[0];
   const navigationContent = useMemo(
     () => ({
       sections,
@@ -256,14 +246,14 @@ function PortfolioApp({
       // Keep an explicitly chosen destination active until the user scrolls.
       if (
         navigationTarget.current &&
-        sections.some(([id]) => id === navigationTarget.current)
+        sections.includes(navigationTarget.current)
       ) {
         setActive(navigationTarget.current);
         return;
       }
       const line = window.innerHeight * 0.28;
-      let current = "summary";
-      for (const [id] of sections) {
+      let current = firstSection;
+      for (const id of sections) {
         const top =
           window.document.getElementById(id)?.getBoundingClientRect().top ??
           Infinity;
@@ -274,7 +264,7 @@ function PortfolioApp({
         window.innerHeight + window.scrollY >=
         window.document.documentElement.scrollHeight - 8
       )
-        current = "contact";
+        current = sections[sections.length - 1];
       setActive(current);
     };
     const scroll = () => {
@@ -301,9 +291,7 @@ function PortfolioApp({
     };
     const hashChanged = () => {
       const target = window.location.hash.slice(1);
-      navigationTarget.current = sections.some(([id]) => id === target)
-        ? target
-        : null;
+      navigationTarget.current = sections.includes(target) ? target : null;
       scroll();
     };
     const scrollbarIntent = (event: PointerEvent) => {
@@ -319,7 +307,7 @@ function PortfolioApp({
     if (initialNavigation.current) {
       initialNavigation.current = false;
       const target = window.location.hash.slice(1);
-      if (sections.some(([id]) => id === target)) {
+      if (sections.includes(target)) {
         navigationTarget.current = target;
         window.document
           .getElementById(target)
@@ -434,7 +422,7 @@ function PortfolioApp({
       editing={editing && !previewing}
       onChange={setData}
     >
-      <a className="skip-link" href="#summary">
+      <a className="skip-link" href={`#${firstSection}`}>
         <UiText name="skipToMainContent" keepAccessible />
       </a>
       <header
@@ -470,7 +458,7 @@ function PortfolioApp({
             aria-label="Main navigation"
             className={menu ? "navigation is-open" : "navigation"}
           >
-            {sections.map(([id]) => (
+            {sections.map((id) => (
               <a
                 key={id}
                 href={`#${id}`}
@@ -481,8 +469,8 @@ function PortfolioApp({
                   setMenu(false);
                 }}
               >
-                {sectionCopy[id] ? (
-                  <UiText name={sectionCopy[id]} keepAccessible />
+                {sectionCopyKeys[id] ? (
+                  <UiText name={sectionCopyKeys[id]} keepAccessible />
                 ) : (
                   <FieldText
                     object={customSections.find(
@@ -510,6 +498,17 @@ function PortfolioApp({
               />
             </span>
           )}
+          {LOCAL_SHARED_VIEW && PUBLIC_SITE_URL && (
+            <a
+              className="developer-button"
+              href={PUBLIC_SITE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <ArrowUpRight size={14} />
+              <UiText name="viewPublishedSite" keepAccessible />
+            </a>
+          )}
           <button
             className="developer-button"
             onClick={() => void enterDeveloperMode()}
@@ -529,6 +528,32 @@ function PortfolioApp({
               <UiText name="accountSecurity" keepAccessible />
             </button>
           )}
+          {HOSTED_EDITOR && ownerSession.authenticated && editing && (
+            <>
+              {PUBLIC_SITE_URL && (
+                <a
+                  className="developer-button"
+                  href={PUBLIC_SITE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <UiText name="publicWebsite" keepAccessible />{" "}
+                  <ArrowUpRight size={14} />
+                </a>
+              )}
+              {LOCAL_PREVIEW_URL && (
+                <a
+                  className="developer-button"
+                  href={LOCAL_PREVIEW_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <UiText name="localPreview" keepAccessible />{" "}
+                  <ArrowUpRight size={14} />
+                </a>
+              )}
+            </>
+          )}
         </div>
         {conflict && (
           <div className="content-sync-notice" role="status">
@@ -540,73 +565,105 @@ function PortfolioApp({
             </button>
           </div>
         )}
-        <SummarySection
-          data={data}
-          samples={samples}
-          editButton={editButton}
-          onDocument={openDocument}
-          onPhotos={openPhotos}
-          onExternal={openExternal}
-        />
-
-        <WorkHistorySection
-          data={data}
-          samples={samples}
-          editButton={editButton}
-          onWork={(work) => setDetail({ type: "work", workId: work.id })}
-        />
-
-        <ProjectsSection
-          projects={projects}
-          associationData={data}
-          samples={samples}
-          editButton={editButton}
-          onProject={(id) => setDetail({ type: "project", id })}
-        />
-
-        <CourseworkSection
-          data={data}
-          samples={samples}
-          editButton={editButton}
-          onCourse={(course, semester) =>
-            setDetail({
-              type: "course",
-              courseId: course.id,
-              semesterId: semester.id,
-            })
+        {sections.map((id, index) => {
+          const presentation = {
+            samples,
+            editButton,
+            number: String(index + 1).padStart(2, "0"),
+          };
+          switch (id) {
+            case "summary":
+              return (
+                <SummarySection
+                  key={id}
+                  {...presentation}
+                  data={data}
+                  onDocument={openDocument}
+                  onPhotos={openPhotos}
+                  onExternal={openExternal}
+                />
+              );
+            case "work-history":
+              return (
+                <WorkHistorySection
+                  key={id}
+                  {...presentation}
+                  data={data}
+                  onWork={(work) =>
+                    setDetail({ type: "work", workId: work.id })
+                  }
+                />
+              );
+            case "university-projects":
+              return (
+                <ProjectsSection
+                  key={id}
+                  {...presentation}
+                  projects={projects}
+                  associationData={data}
+                  onProject={(projectId) =>
+                    setDetail({ type: "project", id: projectId })
+                  }
+                />
+              );
+            case "coursework":
+              return (
+                <CourseworkSection
+                  key={id}
+                  {...presentation}
+                  data={data}
+                  onCourse={(course, semester) =>
+                    setDetail({
+                      type: "course",
+                      courseId: course.id,
+                      semesterId: semester.id,
+                    })
+                  }
+                />
+              );
+            case "fun-facts":
+              return (
+                <FunFactsSection
+                  key={id}
+                  {...presentation}
+                  data={data}
+                  showEditing={editing && !previewing}
+                  onPhotos={openPhotos}
+                  onVeterans={() => setDetail({ type: "veterans" })}
+                  onPiano={() => setDetail({ type: "piano" })}
+                />
+              );
+            case "contact":
+              return (
+                <ContactSection
+                  key={id}
+                  {...presentation}
+                  data={data}
+                  onExternal={openExternal}
+                />
+              );
+            default:
+              return (
+                <CustomSectionsSection
+                  key={id}
+                  {...presentation}
+                  sections={[
+                    customSections.find(
+                      (section) => customSectionAnchor(section) === id,
+                    )!,
+                  ]}
+                  startNumber={index + 1}
+                  onEntry={(section, entry) =>
+                    setDetail({
+                      type: "custom",
+                      sectionId: section.id,
+                      entryId: entry.id,
+                    })
+                  }
+                />
+              );
           }
-        />
-
-        <FunFactsSection
-          data={data}
-          samples={samples}
-          editButton={editButton}
-          showEditing={editing && !previewing}
-          onPhotos={openPhotos}
-          onVeterans={() => setDetail({ type: "veterans" })}
-          onPiano={() => setDetail({ type: "piano" })}
-        />
-
-        <CustomSectionsSection
-          sections={customSections}
-          samples={samples}
-          editButton={editButton}
-          onEntry={(section, entry) =>
-            setDetail({
-              type: "custom",
-              sectionId: section.id,
-              entryId: entry.id,
-            })
-          }
-        />
-
-        <ContactSection
-          data={data}
-          number={String(6 + customSections.length).padStart(2, "0")}
-          samples={samples}
-          editButton={editButton}
-          onExternal={openExternal}
-        />
+        })}
         <footer className="site-footer">
           <span>
             <UiText
@@ -618,11 +675,11 @@ function PortfolioApp({
             <UiText name="footerNote" />
           </span>
           <a
-            href="#summary"
+            href={`#${firstSection}`}
             className="back-top"
             onClick={() => {
-              navigationTarget.current = "summary";
-              setActive("summary");
+              navigationTarget.current = firstSection;
+              setActive(firstSection);
             }}
           >
             <UiText name="backToTop" keepAccessible /> <ArrowUp size={15} />

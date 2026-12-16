@@ -8,8 +8,12 @@ import {
 } from "react";
 import { Download, LoaderCircle, RotateCcw } from "lucide-react";
 import type { PortfolioData } from "../types";
-import { hostedBootstrap, isHostedSnapshot } from "../editor/hosted-config";
-import { UiText } from "../text/Typography";
+import {
+  hostedBootstrap,
+  isHostedSnapshot,
+  type HostedSnapshot,
+} from "../editor/hosted-config";
+import { UiText, TypographyProvider } from "../text/Typography";
 import { RenderBoundary } from "./RenderBoundary";
 import { PAGES_PUBLIC, PUBLIC_PORTFOLIO_ORIGIN } from "../public-config";
 
@@ -27,43 +31,134 @@ export function HostedPortfolioData({
   );
   const [attempt, setAttempt] = useState(0);
   const [failed, setFailed] = useState(false);
+  const snapshotRef = useRef<HostedSnapshot | null>(snapshot);
+  const etag = useRef<string | null>(null);
+  const refreshRef = useRef<(() => void) | null>(null);
   const latestDraft = useRef<PortfolioData | null>(null);
   const preserveDraft = useCallback((draft: PortfolioData) => {
     latestDraft.current = draft;
   }, []);
 
   useEffect(() => {
-    if (snapshot) return;
-    const controller = new AbortController();
-    setFailed(false);
-    (async () => {
-      const response = await fetch(`${PUBLIC_PORTFOLIO_ORIGIN}/api/portfolio`, {
-        credentials: PAGES_PUBLIC ? "omit" : "same-origin",
-        cache: "no-store",
-        signal: controller.signal,
+    // Owner editing has its own revision-checked save/draft lifecycle. Only the
+    // separate, read-only viewers subscribe to changes made on that origin.
+    if (!PAGES_PUBLIC && snapshotRef.current) return;
+    let current: AbortController | null = null;
+    let sequence = 0;
+    let disposed = false;
+    const refresh = async (supersede = false) => {
+      if (disposed || (PAGES_PUBLIC && document.visibilityState === "hidden"))
+        return;
+      if (current && !supersede) return;
+      current?.abort();
+      const controller = new AbortController();
+      current = controller;
+      const request = ++sequence;
+      let timedOut = false;
+      const timeout = setTimeout(() => {
+        timedOut = true;
+        controller.abort();
+        if (current === controller) current = null;
+        if (!disposed && request === sequence) setFailed(true);
+      }, 15_000);
+      controller.signal.addEventListener("abort", () => clearTimeout(timeout), {
+        once: true,
       });
-      if (
-        !response.ok ||
-        !response.headers.get("content-type")?.includes("application/json")
-      )
-        throw new Error("The portfolio response is unavailable.");
-      const value: unknown = await response.json();
-      if (!isHostedSnapshot(value))
-        throw new Error("The portfolio response is invalid.");
-      if (!controller.signal.aborted) setSnapshot(value);
-    })().catch(() => {
-      if (!controller.signal.aborted) setFailed(true);
-    });
-    return () => controller.abort();
-  }, [snapshot, attempt]);
+      try {
+        const response = await fetch(
+          `${PUBLIC_PORTFOLIO_ORIGIN}/api/portfolio`,
+          {
+            credentials: PAGES_PUBLIC ? "omit" : "same-origin",
+            cache: "no-store",
+            headers: etag.current
+              ? { "If-None-Match": etag.current }
+              : undefined,
+            signal: controller.signal,
+          },
+        );
+        if (response.status === 304) {
+          if (!snapshotRef.current)
+            throw new Error("No saved portfolio is available.");
+          if (!disposed && !controller.signal.aborted && request === sequence)
+            setFailed(false);
+          return;
+        }
+        if (
+          !response.ok ||
+          !response.headers.get("content-type")?.includes("application/json")
+        )
+          throw new Error("The portfolio response is unavailable.");
+        const value: unknown = await response.json();
+        if (!isHostedSnapshot(value))
+          throw new Error("The portfolio response is invalid.");
+        if (disposed || controller.signal.aborted || request !== sequence)
+          return;
+        const previous = snapshotRef.current;
+        // A late response or intermediary serving an older revision cannot undo
+        // a newer verified snapshot, including after a focus-triggered refresh.
+        if (previous && value.revision < previous.revision) return;
+        const nextEtag = response.headers.get("etag");
+        const changedTemplate =
+          previous?.revision === 0 &&
+          value.revision === 0 &&
+          nextEtag !== null &&
+          nextEtag !== etag.current;
+        etag.current = nextEtag;
+        if (
+          !previous ||
+          value.revision > previous.revision ||
+          changedTemplate
+        ) {
+          snapshotRef.current = value;
+          setSnapshot(value);
+        }
+        setFailed(false);
+      } catch {
+        if (
+          !disposed &&
+          (!controller.signal.aborted || timedOut) &&
+          request === sequence
+        )
+          setFailed(true);
+      } finally {
+        clearTimeout(timeout);
+        if (current === controller) current = null;
+      }
+    };
+    refreshRef.current = () => void refresh(true);
+    void refresh();
+    const onFocus = () => void refresh(true);
+    const onVisibility = () => {
+      if (document.visibilityState === "hidden") current?.abort();
+      else void refresh(true);
+    };
+    let interval: ReturnType<typeof setInterval> | undefined;
+    if (PAGES_PUBLIC) {
+      interval = setInterval(() => void refresh(), 5000);
+      window.addEventListener("focus", onFocus);
+      window.addEventListener("online", onFocus);
+      document.addEventListener("visibilitychange", onVisibility);
+    }
+    return () => {
+      disposed = true;
+      current?.abort();
+      refreshRef.current = null;
+      if (interval) clearInterval(interval);
+      window.removeEventListener("focus", onFocus);
+      window.removeEventListener("online", onFocus);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [attempt]);
 
   const retry = () => {
+    snapshotRef.current = null;
+    etag.current = null;
     setSnapshot(null);
     setFailed(false);
     setAttempt((value) => value + 1);
   };
   const fallback = <RecoveryState draft={latestDraft} onRetry={retry} />;
-  if (failed) return fallback;
+  if (failed && !snapshot) return fallback;
   if (!snapshot)
     return (
       <main className="container" style={{ paddingTop: "15vh" }}>
@@ -75,6 +170,21 @@ export function HostedPortfolioData({
     );
   return (
     <RenderBoundary key={attempt} fallback={fallback}>
+      {PAGES_PUBLIC && failed && (
+        <TypographyProvider data={snapshot.data}>
+          <div className="container content-sync-notice" role="status">
+            <p>
+              <UiText name="portfolioRefreshUnavailable" />
+            </p>
+            <button
+              className="text-link"
+              onClick={() => refreshRef.current?.()}
+            >
+              <UiText name="refreshPortfolio" keepAccessible />
+            </button>
+          </div>
+        </TypographyProvider>
+      )}
       {children(snapshot.data, preserveDraft)}
     </RenderBoundary>
   );

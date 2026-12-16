@@ -311,17 +311,18 @@ test(
           .locator(`img[src='${ownerOrigin}/api/public-assets/${photoSource}']`)
           .first(),
       ).toBeVisible();
-      assert.deepEqual(
-        await page.evaluate(() =>
-          (
-            window as unknown as {
-              publicFetchCalls: { url: string; credentials?: string }[];
-            }
-          ).publicFetchCalls
-            .filter((call) => call.url.endsWith("/api/portfolio"))
-            .map((call) => call.credentials),
-        ),
-        ["omit"],
+      const publicCredentials = await page.evaluate(() =>
+        (
+          window as unknown as {
+            publicFetchCalls: { url: string; credentials?: string }[];
+          }
+        ).publicFetchCalls
+          .filter((call) => call.url.endsWith("/api/portfolio"))
+          .map((call) => call.credentials),
+      );
+      assert.ok(publicCredentials.length >= 1);
+      assert.ok(
+        publicCredentials.every((credentials) => credentials === "omit"),
       );
       assert.equal(
         requests.some((request) => request.url.includes("/api/auth/")),

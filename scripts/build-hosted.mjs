@@ -18,6 +18,9 @@ if (dirname(output) !== root || basename(output) !== "dist")
   throw new Error("Unexpected build output directory.");
 await rm(output, { recursive: true, force: true });
 process.env.VITE_HOSTED_EDITOR = "true";
+process.env.VITE_PUBLIC_SITE_URL ??=
+  "https://0000817108berkeley-debug.github.io/Mechanical-Engineering-Portfolio/";
+process.env.VITE_LOCAL_PREVIEW_URL ??= "http://127.0.0.1:5173/";
 await viteBuild({
   root,
   mode: "hosted",

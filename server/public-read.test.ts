@@ -7,11 +7,8 @@ const publicOrigin = "https://0000817108berkeley-debug.github.io";
 const publicHeaders = { Origin: publicOrigin };
 const assetRoute = "/api/public-assets/assets/";
 
-function allowsAnonymousRead(response: Response) {
-  assert.equal(
-    response.headers.get("Access-Control-Allow-Origin"),
-    publicOrigin,
-  );
+function allowsAnonymousRead(response: Response, origin = publicOrigin) {
+  assert.equal(response.headers.get("Access-Control-Allow-Origin"), origin);
   assert.equal(response.headers.get("Access-Control-Allow-Credentials"), null);
   assert.equal(response.headers.get("Set-Cookie"), null);
   assert.match(response.headers.get("Vary")!, /(?:^|,\s*)Origin(?:,|$)/);
@@ -154,6 +151,182 @@ test("configured public origin reads JSON without relaxing owner origin, credent
         .count,
       0,
     );
+  } finally {
+    f.close();
+  }
+});
+
+test("explicit loopback previews share conditional public reads without gaining owner or arbitrary-origin access", async () => {
+  const f = await hostedFixture();
+  const previews = ["http://127.0.0.1:5173", "http://localhost:5173"];
+  f.env.PUBLIC_SITE_ORIGIN = publicOrigin;
+  f.env.PUBLIC_PREVIEW_ORIGINS = ` ${previews.join(", ")} `;
+  const preflight = (
+    origin: string,
+    method = "GET",
+    headers = "If-None-Match",
+  ) =>
+    f.request("/api/portfolio", {
+      method: "OPTIONS",
+      headers: {
+        Origin: origin,
+        "Access-Control-Request-Method": method,
+        "Access-Control-Request-Headers": headers,
+      },
+    });
+  try {
+    const initial = await f.request("/api/portfolio", {
+      headers: publicHeaders,
+    });
+    const saved = (await initial.json()) as { revision: number; data: unknown };
+    const etag = initial.headers.get("ETag")!;
+    const signedIn = await f.login();
+    assert.equal(signedIn.response.status, 200);
+    const ownerHeaders = {
+      Cookie: signedIn.cookie,
+      "X-CSRF-Token": signedIn.data.csrfToken,
+    };
+    const filename = "abcdef0123456789abcdef01.pdf";
+    await f.env.BUCKET.put(
+      `uploads/${filename}`,
+      new TextEncoder().encode("%PDF-local").buffer,
+      {
+        httpMetadata: { contentType: "application/pdf" },
+      },
+    );
+    for (const origin of previews) {
+      const options = await preflight(origin);
+      assert.equal(options.status, 204);
+      allowsAnonymousRead(options, origin);
+      assert.match(
+        options.headers.get("Access-Control-Allow-Headers")!,
+        /If-None-Match/,
+      );
+      const read = await f.request("/api/portfolio", {
+        headers: { Origin: origin },
+      });
+      assert.equal(read.status, 200);
+      allowsAnonymousRead(read, origin);
+      assert.deepEqual(await read.json(), saved);
+      for (const method of ["GET", "HEAD"]) {
+        const cached = await f.request("/api/portfolio", {
+          method,
+          headers: { Origin: origin, "If-None-Match": etag },
+        });
+        assert.equal(cached.status, 304);
+        assert.equal(cached.body, null);
+        allowsAnonymousRead(cached, origin);
+      }
+      const media = await f.request(assetRoute + `uploads/${filename}`, {
+        headers: { Origin: origin, Range: "bytes=0-3" },
+      });
+      assert.equal(media.status, 206);
+      assert.equal(await media.text(), "%PDF");
+      allowsAnonymousRead(media, origin);
+      for (const [method, headers] of [
+        ["PUT", "If-None-Match"],
+        ["GET", "X-CSRF-Token"],
+        ["GET", "Authorization"],
+      ])
+        assert.equal((await preflight(origin, method, headers)).status, 403);
+      assert.equal(
+        (await f.send("/api/portfolio", {}, { Origin: origin }, "PUT")).status,
+        401,
+      );
+      assert.equal(
+        (
+          await f.send(
+            "/api/auth/login",
+            { username: f.env.OWNER_USERNAME, password: f.password },
+            { Origin: origin },
+          )
+        ).status,
+        403,
+      );
+      for (const [route, method] of [
+        ["/api/portfolio", "PUT"],
+        ["/api/upload", "POST"],
+        ["/api/auth/logout", "POST"],
+      ]) {
+        const denied = await f.send(
+          route,
+          {},
+          { ...ownerHeaders, Origin: origin },
+          method,
+        );
+        assert.equal(denied.status, 403);
+        assert.equal(denied.headers.get("Access-Control-Allow-Origin"), null);
+      }
+      const auth = await f.request("/api/auth/session", {
+        headers: { Origin: origin, Cookie: signedIn.cookie },
+      });
+      assert.equal(auth.headers.get("Access-Control-Allow-Origin"), null);
+      const wrongHost = await worker.fetch(
+        new Request("https://wrong.test/api/portfolio", {
+          headers: { Origin: origin },
+        }),
+        f.env,
+      );
+      assert.equal(wrongHost.headers.get("Access-Control-Allow-Origin"), null);
+    }
+    // An owner save is immediately reflected at all public origins; the previous
+    // ETag must no longer produce 304 after the revision changes.
+    assert.equal(
+      (await f.send("/api/portfolio", saved, ownerHeaders, "PUT")).status,
+      200,
+    );
+    for (const origin of [...previews, publicOrigin]) {
+      const changed = await f.request("/api/portfolio", {
+        headers: { Origin: origin, "If-None-Match": etag },
+      });
+      assert.equal(changed.status, 200);
+      allowsAnonymousRead(changed, origin);
+      assert.deepEqual(await changed.json(), { ...saved, revision: 1 });
+      assert.notEqual(changed.headers.get("ETag"), etag);
+    }
+
+    for (const origin of [
+      "http://127.0.0.1:5174",
+      "http://localhost:80",
+      "http://localhost.attacker.test:5173",
+      "http://192.168.1.10:5173",
+      "http://127.0.0.2:5173",
+      "https://localhost:5173",
+      "null",
+    ]) {
+      const denied = await f.request("/api/portfolio", {
+        headers: { Origin: origin },
+      });
+      assert.equal(
+        denied.headers.get("Access-Control-Allow-Origin"),
+        null,
+        origin,
+      );
+      assert.equal((await preflight(origin)).status, 403, origin);
+    }
+    // Invalid configured entries must not grant read access, even if explicitly
+    // listed alongside the valid preview. No path, LAN address, alias or wildcard.
+    for (const origin of [
+      "*",
+      "null",
+      "http://192.168.1.10:5173",
+      "http://localhost.attacker.test:5173",
+      "https://localhost:5173",
+      "http://127.1:5173",
+      "http://localhost:5173/",
+      "http://localhost:5173/path",
+      "http://localhost:5173?x=1",
+      "http://localhost:5173#x",
+      "http://user@localhost:5173",
+      "http://[::1]:5173",
+    ]) {
+      f.env.PUBLIC_PREVIEW_ORIGINS = `${previews[0]},${origin}`;
+      assert.equal((await preflight(origin)).status, 403, origin);
+    }
+    f.env.PUBLIC_PREVIEW_ORIGINS = undefined;
+    assert.equal((await preflight(previews[0])).status, 403);
+    const pages = await f.request("/api/portfolio", { headers: publicHeaders });
+    allowsAnonymousRead(pages);
   } finally {
     f.close();
   }

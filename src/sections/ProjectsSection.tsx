@@ -9,6 +9,7 @@ import {
   type AssociationData,
 } from "../components/ProjectAssociation";
 import type { SectionEditingProps } from "./types";
+import { SectionNumber } from "./SectionNumber";
 import "../styles/expansion.css";
 
 interface ProjectsSectionProps extends SectionEditingProps {
@@ -21,13 +22,14 @@ export function ProjectsSection({
   projects,
   samples,
   editButton,
+  number = "03",
   onProject,
   associationData,
 }: ProjectsSectionProps) {
   return (
     <section id="university-projects" className="section">
       <SectionHeading
-        number={<UiText name="number03" />}
+        number={<SectionNumber name="number03" number={number} />}
         title={<UiText name="universityProjects" />}
         description={<UiText name="projectsNote" />}
         edit={editButton("projects")}

@@ -4,17 +4,19 @@ The public portfolio is live at [GitHub Pages](https://0000817108berkeley-debug.
 
 ## Sign in and edit
 
-1. Open **Developer Mode** on the public Pages website, or open the [owner editor](https://kevin-yi-engineering-portfolio.jazzy-fox-6850.chatgpt.site/?edit=1) directly.
+1. Open **Developer Mode** on the public Pages website or configured [local preview](http://127.0.0.1:5173/), or open the [owner editor](https://kevin-yi-engineering-portfolio.jazzy-fox-6850.chatgpt.site/?edit=1) directly. Both viewers use the same authenticated editor and saved content.
 2. Enter the owner username and password, or choose **Sign in with passkey** after registering a passkey.
 3. Edit content in the full forms, choose **Edit text on page** for inline pencils, or use **Upload replacement** beside a file field for a new PDF, image, or recording.
 4. Use **Preview public view** to inspect the draft, then return to editing and select **Save changes**. Wait for the saved confirmation before closing the page.
-5. Refresh the public GitHub Pages page to check the saved result. Visitors need no account.
+5. The public and local viewers pick up the saved result automatically while visible, normally within five seconds, or immediately when returning to the tab. Visitors need no account.
 
-Hosted **Save changes** updates the live portfolio's database. GitHub Pages reads this saved content and its media through public read-only endpoints. A content edit does not require a source-code edit, GitHub push, or Pages deployment. Existing visitors see the saved version when they load or refresh the page. Uploads are stored immediately, but the new file reference becomes part of saved content only after you save the draft.
+Hosted **Save changes** updates the live portfolio's database. GitHub Pages and the configured local preview read this saved content and its media through public read-only endpoints. A content edit does not require a source-code edit, GitHub push, or Pages deployment. Open visible viewers check for changes every five seconds; inactive tabs refresh when you return. Uploads are stored immediately, but the new file reference becomes part of saved content only after you save the draft. Unsaved drafts are not broadcast to the public views.
 
 Routine updates require only your browser and owner sign-in. VS Code, Codex, and the local development server are not needed. Saved content remains available after you close the editor or browser; **Save changes** stores it on the service rather than just in the current page.
 
-Pages is the public viewer; the hosted editor retains owner sign-in, uploads, and saves. Public requests omit credentials, and Pages does not receive owner session cookies. If the content service is unavailable, the viewer offers Retry instead of showing an old bundled portfolio. Keep the hosted service and media storage active even though the public address is on GitHub.
+Pages and the configured local page are viewers; the hosted editor retains owner sign-in, uploads, and saves. Public requests omit credentials, and neither viewer receives owner session cookies. If initial content cannot load, the viewer offers Retry instead of showing an old bundled portfolio. A later refresh failure keeps the last verified saved view and displays a refresh notice; reconnect or retry to get current content. Keep the hosted service and media storage active even though the public address is on GitHub.
+
+The local page's **View published site** link opens GitHub Pages. Inside the signed-in editor, **Public website** and **Local preview** open separate tabs, keeping the editor and its draft open. The local link refers to this computer and requires its local server to be running. The hosted editor itself does not poll over your draft; revision checks prevent another session's save from being silently overwritten.
 
 Closing the editor or entering preview keeps the current in-memory draft. Refreshing or leaving the page can lose unsaved edits. **Discard changes** restores the saved baseline; it does not delete uploaded files that were staged during the draft. If another tab has already saved a newer revision, saving is refused: export your draft first, then reload and review the latest saved content before merging changes.
 
@@ -75,8 +77,12 @@ The manual `.github/workflows/deploy-pages.yml` sets these public build variable
 | ------------------------------ | ---------------------------------------------------------------------------- |
 | `VITE_PUBLIC_PORTFOLIO_ORIGIN` | `https://kevin-yi-engineering-portfolio.jazzy-fox-6850.chatgpt.site`         |
 | `VITE_OWNER_EDITOR_URL`        | `https://kevin-yi-engineering-portfolio.jazzy-fox-6850.chatgpt.site/?edit=1` |
+| `VITE_PUBLIC_SITE_URL`         | `https://0000817108berkeley-debug.github.io/Mechanical-Engineering-Portfolio/` |
+| `VITE_LOCAL_PREVIEW_URL`       | `http://127.0.0.1:5173/` |
 
 The hosted backend sets `PUBLIC_SITE_ORIGIN` to the exact allowed public origin, `https://0000817108berkeley-debug.github.io`. This permits credential-free reads of `/api/portfolio` and `/api/public-assets/assets/...`; it does not permit cross-origin owner sign-in or writes. Media requests support range delivery for PDF/audio/video, and downloads use the read-only endpoint with `?download=1`.
+
+`PUBLIC_PREVIEW_ORIGINS` additionally allows `http://127.0.0.1:5173,http://localhost:5173`, as an exact comma-separated loopback allowlist. It grants only the same anonymous reads, including conditional ETag requests; it does not grant authentication or write access. Copy the public values in `.env.example` to ignored `.env.development.local` to enable the shared local viewer. The hosted build supplies default public/local link addresses, which can be overridden with the two corresponding `VITE_` variables above. These variables must never contain credentials.
 
 Pushes never trigger deployment. After a source or layout change, run **Actions → Deploy portfolio to GitHub Pages → Run workflow** on the intended branch. The workflow fetches the current saved profile to refresh the generated HTML title/description and image hints without modifying `src/content/portfolio.json`. Ordinary content saves appear on a fresh public visit immediately; static HTML metadata used by social previews updates on the next manual Pages deployment.
 

@@ -4,4 +4,5 @@ import type { ReactNode } from "react";
 export interface SectionEditingProps {
   samples: boolean;
   editButton: (section: string) => ReactNode;
+  number?: string;
 }

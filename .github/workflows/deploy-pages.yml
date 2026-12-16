@@ -20,6 +20,8 @@ jobs:
       # Public addresses, not credentials. The Pages client cannot save content.
       VITE_PUBLIC_PORTFOLIO_ORIGIN: https://kevin-yi-engineering-portfolio.jazzy-fox-6850.chatgpt.site
       VITE_OWNER_EDITOR_URL: https://kevin-yi-engineering-portfolio.jazzy-fox-6850.chatgpt.site/?edit=1
+      VITE_PUBLIC_SITE_URL: https://0000817108berkeley-debug.github.io/Mechanical-Engineering-Portfolio/
+      VITE_LOCAL_PREVIEW_URL: http://127.0.0.1:5173/
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0

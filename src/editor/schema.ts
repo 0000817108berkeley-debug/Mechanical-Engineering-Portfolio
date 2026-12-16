@@ -247,6 +247,10 @@ export const customSectionSchema = obj({
 export const portfolioSchema = obj({
   schemaVersion: { kind: "number", default: 1 },
   textStyleVersion: optional({ kind: "number", min: 2, max: 2 }),
+  sectionOrder: optional({
+    ...array(str("Section anchor"), "Section order"),
+    maxItems: 506,
+  }),
   appearance: optional(
     obj(
       {
@@ -611,6 +615,17 @@ export function validatePortfolio(
     }
   };
   check(portfolioSchema, value, "Portfolio");
+  const order = (value as PortfolioData).sectionOrder;
+  if (order) {
+    const safeAnchor =
+      /^(?:summary|work-history|university-projects|coursework|fun-facts|contact|custom-section-[a-zA-Z0-9_-]{1,100})$/;
+    if (order.some((id) => !safeAnchor.test(id)))
+      throw new Error("Portfolio.sectionOrder: use valid section anchors.");
+    if (new Set(order).size !== order.length)
+      throw new Error(
+        "Portfolio.sectionOrder: each section may appear only once.",
+      );
+  }
   if ((value as PortfolioData).schemaVersion !== 1)
     throw new Error(
       "This portfolio format is not supported. Expected schema version 1.",

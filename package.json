@@ -23,10 +23,12 @@
     "test:editing": "node --import tsx --test --test-concurrency=1 server/editor-reorder.test.ts server/editor-typography.test.ts server/course-categories.test.ts server/expansion-settings.test.ts server/work-history.test.ts server/metadata-text.test.ts server/editor-text-ids.test.ts server/text-layout.test.ts",
     "test:resume": "node --import tsx --test server/resume-lifecycle.test.ts server/pdf-worker-recovery.test.ts",
     "test:sections": "node --import tsx --test server/custom-sections.test.ts",
+    "test:section-order": "node --import tsx --test server/section-order.test.ts server/section-order-editor.test.ts",
     "test:inline": "node --import tsx --test server/editor-inline.test.ts server/document-inline.test.ts server/derived-text.test.ts server/inline-clipping.test.ts server/contact-empty.test.ts",
     "test:media": "node --import tsx --test server/media-selection.test.ts server/derived-text.test.ts server/resume-lifecycle.test.ts",
     "test:hosted": "node --import tsx --test server/hosted.test.ts server/public-read.test.ts server/public-read-runtime.test.ts server/hosted-auth-ui.test.ts server/hosted-storage.test.ts server/portfolio-retention.test.ts server/base64-browser.test.ts server/hosted-bootstrap.test.ts server/hosted-draft-recovery.test.ts",
     "test:pages": "node --import tsx --test --test-concurrency=1 server/pages-bridge.test.ts scripts/refresh-pages-metadata.test.ts",
+    "test:live-sync": "node --import tsx --test server/live-sync.test.ts",
     "test:hosted-storage": "node --import tsx --test server/hosted-storage.test.ts server/base64-browser.test.ts",
     "test:stress:media": "node --import tsx scripts/stress-media.ts",
     "test:stress:production": "node --import tsx scripts/stress-production-media.ts"

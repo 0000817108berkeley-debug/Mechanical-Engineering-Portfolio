@@ -6,7 +6,6 @@ import { CopyButton } from "../components/CopyButton";
 import type { SectionEditingProps } from "./types";
 
 interface ContactSectionProps extends SectionEditingProps {
-  number?: string;
   data: Pick<PortfolioData, "contact">;
   onExternal: (name: string, url: string) => void;
 }

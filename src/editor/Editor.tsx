@@ -5,6 +5,7 @@ import {
   Check,
   Download,
   Eye,
+  ExternalLink,
   FileUp,
   ImagePlus,
   GripVertical,
@@ -20,7 +21,11 @@ import { MediaImage } from "../components/MediaImage";
 import { serializePortfolio } from "../hooks/portfolioState";
 import { replaceResumeReference, resolveResume } from "../resume";
 import { normalizeTextStyleIds } from "../text/textIds";
-import { withDefaultCustomSections } from "../content/custom-sections";
+import {
+  customSectionAnchor,
+  withDefaultCustomSections,
+} from "../content/custom-sections";
+import { resolveSectionOrder } from "../content/section-order";
 import {
   assetExtensions,
   blockSchema,
@@ -35,13 +40,19 @@ import {
 import type { AssetKind, Field } from "./schema";
 import { LocalPortfolioStorage, type PortfolioStorage } from "./storage";
 import { usePointerReorder } from "./usePointerReorder";
+import { SectionOrderEditor } from "./SectionOrderEditor";
 import {
   EditorTextProvider,
   TextStyleControls,
   TextRecovery,
   useEditorContent,
 } from "./TextStyleControls";
-import { removeTextStyles, reorderTextStyles } from "../text/Typography";
+import {
+  removeTextStyles,
+  reorderTextStyles,
+  UiText,
+} from "../text/Typography";
+import { PUBLIC_SITE_URL, LOCAL_PREVIEW_URL } from "../public-config";
 import { FILE_LIMIT } from "../assets/validation";
 import "./editor.css";
 
@@ -874,6 +885,23 @@ export default function Editor({
             ? removeTextStyles(data, path, arrayChange.remove)
             : reorderTextStyles(data, path, arrayChange.from, arrayChange.to),
       };
+    if (
+      path.length === 1 &&
+      path[0] === "customSections" &&
+      arrayChange &&
+      "from" in arrayChange
+    ) {
+      const customOrder = (next.customSections ?? []).map(customSectionAnchor);
+      let customIndex = 0;
+      next = {
+        ...next,
+        sectionOrder: resolveSectionOrder(data).map((id) =>
+          id.startsWith("custom-section-")
+            ? (customOrder[customIndex++] ?? id)
+            : id,
+        ),
+      };
+    }
     if (path.join(".") === "profile.resume.src" && typeof value === "string") {
       next = {
         ...next,
@@ -1060,6 +1088,32 @@ export default function Editor({
           <button type="button" onClick={onExit} disabled={busy}>
             <X size={15} /> Exit Developer Mode
           </button>
+          {hosted && (
+            <>
+              {PUBLIC_SITE_URL && (
+                <a
+                  className="editor-toolbar-link"
+                  href={PUBLIC_SITE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <ExternalLink size={15} aria-hidden="true" />
+                  <UiText name="publicWebsite" keepAccessible />
+                </a>
+              )}
+              {LOCAL_PREVIEW_URL && (
+                <a
+                  className="editor-toolbar-link"
+                  href={LOCAL_PREVIEW_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <ExternalLink size={15} aria-hidden="true" />
+                  <UiText name="localPreview" keepAccessible />
+                </a>
+              )}
+            </>
+          )}
           <input
             ref={importInput}
             type="file"
@@ -1141,10 +1195,12 @@ export default function Editor({
             }}
           >
             <legend>{selected.label ?? titleCase(active)}</legend>
-            <p className="editor-help">
-              Changes appear in your preview immediately. Expand an entry to
-              edit its fields, move it, or remove it.
-            </p>
+            {active !== "sectionOrder" && (
+              <p className="editor-help">
+                Changes appear in your preview immediately. Expand an entry to
+                edit its fields, move it, or remove it.
+              </p>
+            )}
             {active === "copy" && (
               <div className="editor-field editor-copy-search">
                 <label htmlFor="editor-copy-search">Find website text</label>
@@ -1160,7 +1216,12 @@ export default function Editor({
                 />
               </div>
             )}
-            {active === "textRecovery" ? (
+            {active === "sectionOrder" ? (
+              <SectionOrderEditor
+                data={data}
+                onChange={(order) => change(["sectionOrder"], order)}
+              />
+            ) : active === "textRecovery" ? (
               <TextRecovery />
             ) : (
               <FormField

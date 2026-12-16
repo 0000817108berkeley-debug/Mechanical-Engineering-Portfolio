@@ -152,6 +152,7 @@ export interface CustomSection extends Item {
 }
 export interface PortfolioData {
   schemaVersion: 1;
+  sectionOrder?: string[];
   copy?: CopyOverrides;
   textStyles?: TextStyle[];
   textStyleVersion?: 2;

@@ -145,12 +145,14 @@ test("piano, project, and course video captions and transcripts load from an uns
     .click();
   await checkPlayer();
   await page.keyboard.press("Escape");
+  await expect(page.locator("dialog[open]")).toHaveCount(0);
   await page
     .getByRole("button", { name: /Spherical Wrist Robot/ })
     .first()
     .click();
   await checkPlayer();
   await page.keyboard.press("Escape");
+  await expect(page.locator("dialog[open]")).toHaveCount(0);
   await page.getByRole("button", { name: /^ME 132 / }).click();
   await page
     .getByRole("dialog")
@@ -158,7 +160,9 @@ test("piano, project, and course video captions and transcripts load from an uns
     .click();
   await checkPlayer();
   await page.keyboard.press("Escape");
+  await expect(page.locator("dialog[open]")).toHaveCount(1);
   await page.keyboard.press("Escape");
+  await expect(page.locator("dialog[open]")).toHaveCount(0);
   await discardDraft(page);
   expect(await readFile("src/content/portfolio.json", "utf8")).toBe(saved);
 });

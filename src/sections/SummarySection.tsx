@@ -8,6 +8,7 @@ import { EmptyImage, MediaImage } from "../components/MediaImage";
 import { ResumePreview } from "../components/ResumePreview";
 import { resolveResume } from "../resume";
 import type { SectionEditingProps } from "./types";
+import { SectionNumber } from "./SectionNumber";
 
 interface SummarySectionProps extends SectionEditingProps {
   data: Pick<PortfolioData, "profile" | "certifications" | "appearance">;
@@ -20,6 +21,7 @@ export function SummarySection({
   data,
   samples,
   editButton,
+  number = "01",
   onDocument,
   onPhotos,
   onExternal,
@@ -34,7 +36,7 @@ export function SummarySection({
     <section id="summary" className="summary section">
       <div className="section-kicker">
         <span className="section-number">
-          <UiText name="summaryNumber" />
+          <SectionNumber name="summaryNumber" number={number} />
         </span>
         <span>
           <UiText name="summary2" />

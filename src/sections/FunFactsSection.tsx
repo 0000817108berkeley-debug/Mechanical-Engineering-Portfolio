@@ -4,6 +4,7 @@ import { SectionHeading } from "../components/SectionHeading";
 import { PhotoGallery } from "../components/PhotoGallery";
 import { Feature } from "../components/Feature";
 import type { SectionEditingProps } from "./types";
+import { SectionNumber } from "./SectionNumber";
 
 interface FunFactsSectionProps extends SectionEditingProps {
   data: Pick<PortfolioData, "afrotc" | "nature" | "veterans" | "piano">;
@@ -17,6 +18,7 @@ export function FunFactsSection({
   data,
   samples,
   editButton,
+  number = "05",
   showEditing,
   onPhotos,
   onVeterans,
@@ -25,7 +27,7 @@ export function FunFactsSection({
   return (
     <section id="fun-facts" className="section">
       <SectionHeading
-        number={<UiText name="number05" />}
+        number={<SectionNumber name="number05" number={number} />}
         title={<UiText name="funFacts" />}
         description={<UiText name="funFactsNote" />}
         edit={editButton("afrotc")}

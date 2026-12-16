@@ -5,6 +5,7 @@ import { asset, readable, visible } from "../lib";
 import { SectionHeading } from "../components/SectionHeading";
 import { MediaImage } from "../components/MediaImage";
 import type { SectionEditingProps } from "./types";
+import { SectionNumber } from "./SectionNumber";
 import "../styles/work-history.css";
 import "../styles/expansion.css";
 
@@ -17,12 +18,13 @@ export function WorkHistorySection({
   data,
   samples,
   editButton,
+  number = "02",
   onWork,
 }: WorkHistorySectionProps) {
   return (
     <section id="work-history" className="section">
       <SectionHeading
-        number={<UiText name="number02" />}
+        number={<SectionNumber name="number02" number={number} />}
         title={<UiText name="workHistory" />}
         description={<UiText name="workNote" />}
         edit={editButton("work")}

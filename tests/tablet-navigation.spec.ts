@@ -10,8 +10,8 @@ test("768px tablet menu keeps all seven destinations legible and closes after sc
     "Work History",
     "University Projects",
     "Coursework",
-    "Fun Facts",
     "Skills",
+    "Fun Facts",
     "Contact",
     "Summary",
   ];

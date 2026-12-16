@@ -40,6 +40,14 @@ The focused layout fixture passed in **Chrome, Firefox, and WebKit** with realis
 
 In **Appearance**, change **Cal and social icon scale**. The default is **1.7**, which makes the Cal, LinkedIn, and GitHub marks 70% larger than their original size. The allowed range is **0.5–3**, in steps of **0.1**. This setting changes those introduction icons, not all icons throughout the site.
 
+## Reorder whole sections
+
+Open **Developer Mode → Section order**. Drag the handle beside any heading to move the entire section, or use **Move up** and **Move down**. The page and its navigation use the same order. This includes Summary, Work History, University Projects, Coursework, Skills, Fun Facts, Contact, and any additional custom sections.
+
+The default is **Coursework → Skills → Fun Facts**. Custom sections appear in the order controls automatically. Hidden custom sections keep their saved positions, and their labels indicate that they are not currently shown publicly. Changing a section's position does not change its entries, text formatting, or media.
+
+Preview the arrangement, then choose **Save changes** to keep it. The order is also included in portable exports and is restored by import/save. **Discard changes** restores the saved arrangement.
+
 ## Reorder entries
 
 Use the drag handle beside an entry with a mouse, pen, or touch. A line shows the proposed insertion point; release to move the entry. Press Escape while dragging to cancel. Dragging near the scroll area's edge scrolls a long list. A drag changes the draft only when you drop the entry.

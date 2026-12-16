@@ -9,7 +9,8 @@
   color: var(--text, #f0f3f6);
   font-size: 14px;
 }
-.portfolio-editor button {
+.portfolio-editor button,
+.portfolio-editor .editor-toolbar-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -27,8 +28,12 @@
     border-color var(--duration) ease,
     background var(--duration) ease;
 }
-.portfolio-editor button:hover:not(:disabled) {
+.portfolio-editor button:hover:not(:disabled),
+.portfolio-editor .editor-toolbar-link:hover {
   border-color: var(--accent);
+}
+.portfolio-editor .editor-toolbar-link {
+  text-decoration: none;
 }
 .portfolio-editor button:disabled {
   opacity: 0.4;
@@ -296,6 +301,43 @@
 .editor-sortable-tail {
   height: 0;
 }
+.editor-section-order-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+  padding: 14px 58px 14px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.editor-section-order-row.is-dragging {
+  border-color: var(--accent);
+  opacity: 0.65;
+}
+.editor-section-order-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.editor-section-order-label small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+}
+.editor-section-order-actions {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.portfolio-editor .editor-section-order-actions button {
+  min-height: 34px;
+  padding: 5px 8px;
+  font-size: 11px;
+}
 .editor-sortable-row.is-dragging > .editor-entry {
   border-color: var(--accent);
   opacity: 0.65;
@@ -499,7 +541,8 @@
   .editor-checkbox {
     grid-column: 1 / -1;
   }
-  .editor-toolbar button {
+  .editor-toolbar button,
+  .editor-toolbar .editor-toolbar-link {
     flex: 1 1 140px;
   }
   .editor-entry-body,

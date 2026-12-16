@@ -214,6 +214,12 @@ export const copyDefaults = {
     "Your latest edits are available below. Export them before reloading saved content.",
   exportRecoveryDraft: "Export latest edits",
   reloadSavedPortfolio: "Reload saved content",
+  publicWebsite: "Public website",
+  localPreview: "Local preview",
+  viewPublishedSite: "View published site",
+  portfolioRefreshUnavailable:
+    "Updates are temporarily unavailable. Showing the last saved version loaded.",
+  refreshPortfolio: "Refresh now",
 } as const;
 
 export type CopyKey = keyof typeof copyDefaults;

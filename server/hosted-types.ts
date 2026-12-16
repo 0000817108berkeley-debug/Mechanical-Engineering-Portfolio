@@ -34,6 +34,8 @@ export interface HostedEnv {
   SITE_ORIGIN: string;
   /** Optional anonymous read origin; never grants owner access or credentials. */
   PUBLIC_SITE_ORIGIN?: string;
+  /** Comma-separated exact HTTP localhost/127.0.0.1 origins for anonymous reads. */
+  PUBLIC_PREVIEW_ORIGINS?: string;
 }
 
 export interface OwnerSession {

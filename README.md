@@ -8,12 +8,13 @@ The public GitHub Pages address is [0000817108berkeley-debug.github.io/Mechanica
 
 | Mode                    | Access to editing                              | Where Save changes writes                                            |
 | ----------------------- | ---------------------------------------------- | -------------------------------------------------------------------- |
-| Local development       | Developer Mode on the local server             | `src/content/portfolio.json` and uploaded files in this repository   |
+| Configured local preview | Developer Mode opens the same owner editor     | Hosted content shared with GitHub Pages                              |
+| Offline/file-based local development | Developer Mode without the bridge configuration | `src/content/portfolio.json` and uploaded files in this repository |
 | Hosted owner editor     | Owner password or registered passkey           | The live website's database and media storage                        |
 | GitHub Pages bridge     | Developer Mode opens the separate owner editor | No writes from Pages; fresh page loads read the hosted saved content |
 | Standalone static build | Public viewing only                            | No online save interface; content is bundled at build time           |
 
-After **Save changes** in the owner editor, refresh the public Pages site to see the saved content. Content edits do not need a code edit, commit, or Pages redeployment. Local repository content and hosted content do not synchronize automatically: use **Export portfolio data** and **Import portfolio data** to transfer or back up content and referenced files. See [hosted editing and passkeys](docs/hosted-editing.md).
+After **Save changes** in the owner editor, the configured local preview and public Pages site read the same saved content. Visible viewers check for updates every five seconds and refresh when you return to the tab. Content edits do not need a code edit, commit, or Pages redeployment. The repository's offline JSON is not rewritten by these saves: use **Export portfolio data** and **Import portfolio data** to transfer or back up content and referenced files. See [hosted editing and passkeys](docs/hosted-editing.md).
 
 For everyday updates, you need only a browser: open the public website → **Developer Mode** → sign in → edit fields or use **Upload replacement** → **Save changes**. Wait for the saved confirmation, then refresh the public website. You do not need VS Code, Codex, or a running local development server. Saved changes survive closing the browser; an unsaved draft does not.
 
@@ -31,6 +32,8 @@ npm.cmd run dev
 ```
 
 Open **http://127.0.0.1:5173/**. Stop the server with `Ctrl+C`; restart it with `npm.cmd run dev`.
+
+This workspace's shared preview uses `.env.development.local` with the public addresses in [.env.example](.env.example). On a fresh checkout, copy that example to `.env.development.local` before starting the server. It contains no credentials. The local page links to the published website; Developer Mode from either view opens the same signed-in owner editor, whose **Public website** and **Local preview** links open new tabs. The local server and an internet connection must be available for that local preview to work. Without this configuration, the development server uses the independent file-based editor described below.
 
 The examples use `npm.cmd` so Windows PowerShell does not try to execute a restricted `npm.ps1` script. In macOS/Linux terminals, use `npm` instead. The Node runtime must be on the current terminal's `PATH`.
 
@@ -82,6 +85,7 @@ The static production build excludes editing and local save endpoints. The separ
 - **Edit text on page** places pencils beside visible text, including inside detail dialogs. Apply wording, hide/delete, or size changes to the draft. **Text recovery** restores hidden text and display overrides; ordinary cleared content remains in its content form.
 - **Appearance → Cal and social icon scale** controls the Cal, LinkedIn, and GitHub marks together. The default is **1.7**, making them 70% larger than the original template.
 - Use each entry's drag handle to reorder it with a mouse or touch. **Move up/down** remain available for keyboard use. Nested lists reorder independently; project years remain newest first and projects reorder within their year.
+- Open **Section order** to drag entire page headings, including all main and custom sections. The page and navigation follow the same saved order. Skills defaults to immediately after Coursework and before Fun Facts.
 - Work rows open their full details when clicked. **Do Not Expand** keeps a work experience, project, or course visible without opening a viewer; project navigation skips these entries.
 - Each course has independent **Humanities**, **Core Technical**, and **Technical Elective** checkboxes. Choose one grade from **A+ through F, P, or NP**, or keep **Do not indicate grade** checked. Grades start unset; A grades use strong green and B grades lighter green.
 
@@ -149,7 +153,7 @@ Duplicate the structure of the complete illustrative Spherical Wrist Robot examp
 
 Open **Skills & custom sections** in Developer Mode. The initial Skills section is empty so it makes no claims about proficiency. Add an entry with a title, square thumbnail, description, and **How it was acquired / learned**. Add images, supporting documents, or optional content blocks for evidence and examples. Entries open into their own detail views unless **Do Not Expand** is checked.
 
-Use the **Add** control below the section list to create another topic with the same flexible entry structure. Rename, hide, remove, or reorder sections and their entries; visible sections also appear in the main navigation. Empty image fields show a neutral placeholder. See [skills and custom sections](docs/skills-and-custom-sections.md) for the complete workflow.
+Use the **Add** control below the section list to create another topic with the same flexible entry structure. Rename, hide, remove, or reorder sections and their entries; visible sections also appear in the main navigation. Use **Section order** to position them among all main page headings. Empty image fields show a neutral placeholder. See [skills and custom sections](docs/skills-and-custom-sections.md) for the complete workflow.
 
 ## Add coursework and documents
 
@@ -214,10 +218,12 @@ npm.cmd run test:workflow
 npm.cmd run test:editing
 npm.cmd run test:resume
 npm.cmd run test:sections
+npm.cmd run test:section-order
 npm.cmd run test:inline
 npm.cmd run test:media
 npm.cmd run test:hosted
 npm.cmd run test:pages
+npm.cmd run test:live-sync
 ```
 
 The accessibility suite checks the homepage and every viewer at desktop/mobile sizes using axe-core; automated checks supplement keyboard and visual review. The production suite builds the site and starts an ephemeral, loopback-only static host under `/Mechanical-Engineering-Portfolio/`. It verifies relative image/font/PDF-worker paths, the disabled administrator interface, and the absence of local editing code and endpoints. It stops this test host automatically. Content checks validate references and file confinement; the development server remains separate and available during testing.

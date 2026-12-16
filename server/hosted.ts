@@ -63,18 +63,25 @@ function publicReadRoute(url: URL) {
 }
 
 function publicReadOrigin(request: Request, env: HostedEnv) {
-  const origin = env.PUBLIC_SITE_ORIGIN;
-  if (
-    !origin ||
-    request.headers.get("Origin") !== origin ||
-    new URL(request.url).origin !== env.SITE_ORIGIN
-  )
+  const origin = request.headers.get("Origin");
+  if (!origin || new URL(request.url).origin !== env.SITE_ORIGIN)
     return undefined;
   try {
     const parsed = new URL(origin);
-    return parsed.protocol === "https:" && parsed.origin === origin
-      ? origin
-      : undefined;
+    // Compare canonical origins exactly. Paths, credentials, aliases and wildcard
+    // configuration cannot turn a local preview into a broader read allowance.
+    if (parsed.origin !== origin) return undefined;
+    if (origin === env.PUBLIC_SITE_ORIGIN && parsed.protocol === "https:")
+      return origin;
+    if (
+      parsed.protocol === "http:" &&
+      (parsed.hostname === "127.0.0.1" || parsed.hostname === "localhost") &&
+      env.PUBLIC_PREVIEW_ORIGINS?.split(",").some(
+        (configured) => configured.trim() === origin,
+      )
+    )
+      return origin;
+    return undefined;
   } catch {
     return undefined;
   }

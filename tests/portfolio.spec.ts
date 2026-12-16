@@ -14,8 +14,8 @@ test("all seven navigation links scroll to a visible section without leaving the
     "Work History",
     "University Projects",
     "Coursework",
-    "Fun Facts",
     "Skills",
+    "Fun Facts",
     "Contact",
   ];
   for (const name of names) {

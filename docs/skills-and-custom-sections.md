@@ -16,7 +16,7 @@ The public section shows square entry tiles. Clicking a tile opens its details, 
 
 Use the **Add** control beneath the section list, then enter a **Section title** and **Section description**. Add entries using the same structure. This supports topics such as technical tools, activities, interests, or other material you choose to present without imposing a fixed set of subsections.
 
-Visible sections appear in the main page and navigation. Drag sections or entries to reorder them, or use their **Move up** and **Move down** controls. Removing a section also removes its entries from the draft; **Discard changes** restores the saved version until you save the removal.
+Visible sections appear in the main page and navigation. Skills defaults to directly after Coursework and before Fun Facts. Open **Section order** to drag any main or custom heading into a new page position, or use its **Move up** and **Move down** controls. Moving custom sections within **Skills & custom sections** changes their relative order while keeping the main headings in place. Entry handles reorder entries within their section. Removing a section also removes its entries from the draft; **Discard changes** restores the saved version until you save the removal.
 
 Titles, descriptions, captions, and other displayed HTML text support the inline pencil and text-style controls. Clearing a title removes its visible wording; it does not delete the underlying entry. Use the full form or **Text recovery** to restore content or display overrides as appropriate.
 

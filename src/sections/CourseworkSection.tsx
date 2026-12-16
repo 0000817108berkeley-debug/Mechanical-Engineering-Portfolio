@@ -4,6 +4,7 @@ import type { Course, PortfolioData, Semester } from "../types";
 import { visible } from "../lib";
 import { SectionHeading } from "../components/SectionHeading";
 import type { SectionEditingProps } from "./types";
+import { SectionNumber } from "./SectionNumber";
 import "../styles/course-categories.css";
 import "../styles/expansion.css";
 
@@ -81,12 +82,13 @@ export function CourseworkSection({
   data,
   samples,
   editButton,
+  number = "04",
   onCourse,
 }: CourseworkSectionProps) {
   return (
     <section id="coursework" className="section">
       <SectionHeading
-        number={<UiText name="number04" />}
+        number={<SectionNumber name="number04" number={number} />}
         title={<UiText name="coursework" />}
         description={<UiText name="courseworkNote" />}
         edit={editButton("semesters")}
