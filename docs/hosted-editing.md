@@ -1,6 +1,6 @@
 # Hosted editing, passkeys, and backups
 
-The public portfolio is live at [GitHub Pages](https://0000817108berkeley-debug.github.io/Mechanical-Engineering-Portfolio/). Editing takes place in the separate [owner editor](https://kevin-yi-engineering-portfolio.jazzy-fox-6850.chatgpt.site/?edit=1). A live save and fresh public-page check confirmed persistent revision 2, preserving the existing content. This guide describes permanent content saves, personal passkey registration, and backups. The [final desktop/mobile verification](QA.md#2026-12-16-version-8-range-fix-and-final-live-recheck) passed with backend version 8, including PDF viewing, range delivery, downloads, and owner-editor handoff. Public visitors need no account.
+The public portfolio is live at [GitHub Pages](https://0000817108berkeley-debug.github.io/Mechanical-Engineering-Portfolio/). Editing takes place in the separate [owner editor](https://kevin-yi-engineering-portfolio.jazzy-fox-6850.chatgpt.site/?edit=1). A live save and fresh public-page check confirmed persistent revision 2, preserving the existing content. This guide describes permanent content saves, personal passkey registration, and backups. See the [current deployment and verification record](QA.md#2026-12-16-shared-preview-release-and-live-verification), including shared local/cloud content, whole-section ordering, and links that retain editor drafts. Earlier live checks also cover PDF viewing, range delivery, downloads, and owner-editor handoff. Public visitors need no account.
 
 ## Sign in and edit
 

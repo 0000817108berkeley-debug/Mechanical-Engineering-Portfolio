@@ -55,6 +55,31 @@ const PUBLIC_READ_HEADERS = new Set([
   "if-modified-since",
 ]);
 
+/** GET/HEAD cache validation uses weak comparison (RFC 9110, section 13.1.2). */
+function matchesIfNoneMatch(value: string | null, etag: string) {
+  if (!value) return false;
+  if (value.trim() === "*") return true;
+  const current = etag.replace(/^W\//, "");
+  // A comma inside an opaque quoted tag is not a list separator. Backslashes
+  // are literal ETag characters, not quoted-string escapes.
+  const tag = /(?:W\/)?("[\x21\x23-\x7e\x80-\xff]*")/y;
+  let position = 0;
+  let matched = false;
+  while (position < value.length) {
+    while (position < value.length && /[ \t,]/.test(value[position]))
+      position++;
+    if (position === value.length) break;
+    tag.lastIndex = position;
+    const entry = tag.exec(value);
+    if (!entry) return false;
+    matched ||= entry[1] === current;
+    position = tag.lastIndex;
+    while (position < value.length && /[ \t]/.test(value[position])) position++;
+    if (position < value.length && value[position] !== ",") return false;
+  }
+  return matched;
+}
+
 function publicReadRoute(url: URL) {
   return (
     url.pathname === "/api/portfolio" ||
@@ -424,7 +449,7 @@ export async function handleRequest(
       const etag = row?.revision
         ? `"portfolio-${row.revision}"`
         : (initialEtag ??= `"portfolio-initial-${await digest(JSON.stringify(initialData))}"`);
-      if (request.headers.get("If-None-Match") === etag)
+      if (matchesIfNoneMatch(request.headers.get("If-None-Match"), etag))
         return new Response(null, {
           status: 304,
           headers: { ETag: etag, "Cache-Control": "no-cache" },
@@ -564,7 +589,12 @@ export async function handleRequest(
         "Cache-Control": "public, max-age=31536000, immutable",
         ETag: object.httpEtag,
       });
-      if (request.headers.get("If-None-Match") === object.httpEtag)
+      if (
+        matchesIfNoneMatch(
+          request.headers.get("If-None-Match"),
+          object.httpEtag,
+        )
+      )
         return new Response(null, { status: 304, headers });
       headers.set("Accept-Ranges", "bytes");
       if (requestedRange) {

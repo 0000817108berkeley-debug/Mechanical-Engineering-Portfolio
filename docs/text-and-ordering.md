@@ -1,8 +1,8 @@
 # Text, appearance, and ordering
 
-Start the local development server and open **Developer Mode**. These controls update your draft immediately. Use **Preview public view** to review the result, then **Return to editing** and **Save changes** to keep it in `src/content/portfolio.json`.
+Open **Developer Mode** from the public website or configured local preview, then sign in to the owner editor. These controls update your draft immediately. Use **Preview public view** to review the result, then **Return to editing** and **Save changes** to keep it in the shared live portfolio. Visible public and configured local views refresh within about five seconds, or when you return to their tabs.
 
-On a hosted installation, sign in to Developer Mode first. Saving keeps changes in the hosted portfolio; the local editor saves repository files.
+The optional filesystem editor, started without the shared preview configuration, instead saves an independent snapshot in `src/content/portfolio.json`. Those local file changes do not update the live site.
 
 ## Edit directly on the page
 
@@ -60,6 +60,6 @@ Text styles stay with entries that have stable IDs. Styles on simple bullet stri
 
 ## Save, discard, and back up
 
-**Save changes** writes content, text styles, appearance settings, and ordering to the repository in local mode, or to the live site's storage in hosted mode. Previewing or closing the editor preserves the in-memory draft but does not save it. **Discard changes**, followed by **Discard unsaved changes**, restores the latest saved content and styles.
+**Save changes** writes content, text styles, appearance settings, and ordering to shared live storage when using the owner editor. This is the editor opened by both Pages and the configured local preview. Only the independent filesystem mode writes repository files. Previewing or closing the editor preserves the in-memory draft but does not save it. **Discard changes**, followed by **Discard unsaved changes**, restores the latest saved content and styles.
 
-**Export portfolio data** includes your current draft and referenced local assets in a portable archive. **Import portfolio data** fills a draft; review it and save to make it permanent. Uploaded files are staged immediately, so discarding a draft does not delete them. Local saves do not deploy a website; hosted saves update the live site's content. See [hosted editing and backups](hosted-editing.md).
+**Export portfolio data** includes your current draft and referenced portfolio assets in a portable archive. **Import portfolio data** fills a draft; review it and save to make it permanent. Uploaded files are staged immediately, so discarding a draft does not delete them. Owner saves refresh the shared viewers automatically; filesystem saves do not deploy or change the live website. See [hosted editing and backups](hosted-editing.md).

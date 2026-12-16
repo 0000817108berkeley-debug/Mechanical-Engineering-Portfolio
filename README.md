@@ -11,12 +11,12 @@ The public GitHub Pages address is [0000817108berkeley-debug.github.io/Mechanica
 | Configured local preview | Developer Mode opens the same owner editor     | Hosted content shared with GitHub Pages                              |
 | Offline/file-based local development | Developer Mode without the bridge configuration | `src/content/portfolio.json` and uploaded files in this repository |
 | Hosted owner editor     | Owner password or registered passkey           | The live website's database and media storage                        |
-| GitHub Pages bridge     | Developer Mode opens the separate owner editor | No writes from Pages; fresh page loads read the hosted saved content |
+| GitHub Pages bridge     | Developer Mode opens the separate owner editor | No writes from Pages; visible pages refresh from hosted saved content |
 | Standalone static build | Public viewing only                            | No online save interface; content is bundled at build time           |
 
 After **Save changes** in the owner editor, the configured local preview and public Pages site read the same saved content. Visible viewers check for updates every five seconds and refresh when you return to the tab. Content edits do not need a code edit, commit, or Pages redeployment. The repository's offline JSON is not rewritten by these saves: use **Export portfolio data** and **Import portfolio data** to transfer or back up content and referenced files. See [hosted editing and passkeys](docs/hosted-editing.md).
 
-For everyday updates, you need only a browser: open the public website → **Developer Mode** → sign in → edit fields or use **Upload replacement** → **Save changes**. Wait for the saved confirmation, then refresh the public website. You do not need VS Code, Codex, or a running local development server. Saved changes survive closing the browser; an unsaved draft does not.
+For everyday updates, you need only a browser: open the public website → **Developer Mode** → sign in → edit fields or use **Upload replacement** → **Save changes**. Wait for the saved confirmation, then use **Public website** to check the result. An open public or configured local view updates within about five seconds, or when you return to its tab. You do not need VS Code, Codex, or a running local development server to update the public site. Saved changes survive closing the browser; an unsaved draft does not.
 
 After important updates, save first and choose **Export portfolio data** to keep a dated backup on your own computer. To restore, choose **Import portfolio data**, review the loaded draft, and **Save changes**. The [owner guide](docs/hosted-editing.md#keeping-the-site-available) explains the GitHub and hosted-service dependencies: content is stored persistently, but no provider or URL is guaranteed to remain available forever.
 
@@ -64,18 +64,18 @@ $env:Path = "$($portableNode.FullName);$env:Path"
 
 ## Make your first edit
 
-1. Open **Developer Mode**, below the navigation bar. On GitHub Pages this opens the separate owner editor, where you sign in with your owner account. Locally, start the development server first.
+1. Open **Developer Mode**, below the navigation bar. GitHub Pages and the configured local preview both open the same owner editor, where you sign in with your owner account.
 2. Choose the relevant content category and edit its fields. For example, open **Summary** and replace the introduction.
 3. Use **Edit text on page** for inline pencils, or **Preview public view** to review your draft without controls.
-4. Return to the full editor and choose **Save changes**. Local mode writes the repository; the hosted owner editor updates the live content used by GitHub Pages. Refresh the public page to check it.
+4. Return to the full editor and choose **Save changes**. The owner editor updates the shared live content. Use **Public website** or **Local preview** to check it; an already-open viewer updates automatically. The local link requires the development server to be running.
 
 The editor supports text fields, file references, upload previews, external links, array insertion/removal/reordering, and individual-item visibility. Expand an array entry to use **Move up**, **Move down**, or **Remove**; choose **Add** to create an entry. **Upload replacement** appears next to file references. Each project has its own ordered list of optional content blocks. **Discard changes**, followed by **Discard unsaved changes**, restores the saved version. **Export portfolio data** and **Import portfolio data** provide a portable JSON archive containing content and referenced local assets; keep exported backups somewhere outside the build output. Import fills the draft: select **Save changes** to make it permanent. A raw `portfolio.json` file can also be imported when its referenced assets are already present.
 
-Saved content and uploads persist across browser sessions. Unsaved changes remain drafts. Uploads are stored immediately as staged files; discarding a draft does not delete them. Local saves can be reviewed with `git diff` and do not deploy the site. Hosted saves update the live content seen on a fresh public page load. Exporting or importing an archive alone does not save or deploy it.
+Saved content and uploads persist across browser sessions. Unsaved changes remain drafts. Uploads are stored immediately as staged files; discarding a draft does not delete them. Exporting or importing an archive alone does not save or deploy it.
 
-Editing the JSON file directly updates a clean local preview through Vite's hot reload. If an unsaved visual-editor draft is open when disk content changes, the draft is preserved and a notice asks you to review the newer saved version. Discard then restores that latest saved baseline. Unsaved drafts remain in memory when you close the editor; save or discard them before refreshing or leaving the page.
+The optional **filesystem mode**, started without the bridge configuration, edits an independent repository snapshot. Its **Save changes** writes `src/content/portfolio.json`; those changes can be reviewed with `git diff` and do not update the live site. Direct JSON edits update a clean filesystem preview through Vite's hot reload. If an unsaved visual-editor draft is open when the file changes, the draft is preserved and a notice asks you to review the newer saved version. Discard restores that latest saved baseline. In either editor, closing the panel keeps the in-memory draft; save or discard before refreshing or leaving the page.
 
-Local uploads go to `public/assets/uploads/`; hosted uploads use the same public asset references with files stored in the website's media bucket. Filenames are generated from the file contents. Both modes accept PNG, JPG, WebP, GIF, PDF, MP3, WAV, OGG, M4A, MP4, WebM, PPTX, GLB, GLTF, and WebVTT after checking filename, size, and basic file signatures. Individual files are limited to 20 MB; portable archives are limited to 60 MB of media and contain the referenced local assets. New SVG uploads are disabled; original bundled SVGs can round-trip in exports. For larger media, use appropriate HTTPS file references. Export archives retain HTTPS references rather than downloading those external files.
+Filesystem-editor uploads go to `public/assets/uploads/`; owner-editor uploads use the same public asset references with files stored in the website's media bucket. Filenames are generated from the file contents. Both modes accept PNG, JPG, WebP, GIF, PDF, MP3, WAV, OGG, M4A, MP4, WebM, PPTX, GLB, GLTF, and WebVTT after checking filename, size, and basic file signatures. Individual files are limited to 20 MB; portable archives are limited to 60 MB of media and contain the referenced local assets. New SVG uploads are disabled; original bundled SVGs can round-trip in exports. For larger media, use appropriate HTTPS file references. Export archives retain HTTPS references rather than downloading those external files.
 
 The static production build excludes editing and local save endpoints. The separate hosted build includes authenticated owner editing; it never exposes the local filesystem service.
 
@@ -95,7 +95,7 @@ See [text and ordering controls](docs/text-and-ordering.md) and [coursework and 
 
 | Location                                                       | Purpose                                                                                       |
 | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| `src/content/portfolio.json`                                   | All editable portfolio content, grouped by category                                           |
+| `src/content/portfolio.json`                                   | Independent filesystem-editor content and standalone build snapshot                          |
 | `src/types.ts`                                                 | Content types and optional modular block definitions                                          |
 | [src/sections/](src/sections)                                  | The six primary page sections                                                                 |
 | [src/components/](src/components)                              | Shared viewers, media, galleries, navigation helpers, and display components                  |
@@ -126,7 +126,7 @@ Use stable, unique `id` values when editing JSON directly. Store asset reference
 
 In **Summary**, expand the Resume fields and replace the resume file with your uploaded PDF or its relative path (`profile.resume.src` in JSON). Changing this PDF also updates **Resume preview (PDF or image)** (`profile.resumePreview`) automatically. Selecting a PDF in the preview field also sets it as the full resume document. The homepage renders its first page, preserves the page's proportions, and opens the full document when clicked. No separate image is required. You can still choose a custom preview image, or leave the preview blank to use the resume PDF. Update the resource title and turn off Placeholder content (`sample: false`) once the document is yours.
 
-For a manual replacement, put the PDF in `public/assets/resume/`, set `profile.resume.src` to its relative path, and either set `profile.resumePreview` to that same path or clear it. For the portrait, update `profile.photo.src`, its alt text, and optional caption. `position` accepts a CSS object-position such as `50% 35%` to adjust the crop without distorting the source. The expanded lightbox preserves the full photograph's aspect ratio.
+For a manual replacement in filesystem mode, put the PDF in `public/assets/resume/`, set `profile.resume.src` to its relative path, and either set `profile.resumePreview` to that same path or clear it. For the portrait, update `profile.photo.src`, its alt text, and optional caption. `position` accepts a CSS object-position such as `50% 35%` to adjust the crop without distorting the source. The expanded lightbox preserves the full photograph's aspect ratio.
 
 ## Add a university project
 
@@ -175,7 +175,7 @@ The Veterans History Project uses the same optional blocks as engineering projec
 
 Video resources, project media blocks, and piano performances support an optional `captions` path to an English WebVTT (`.vtt`) file. An optional `transcript` field provides plain readable text beneath the media player for video or audio. Add these when replacing the synthetic demonstration recordings with spoken interviews or narrated demonstrations. Captions and transcripts are supplied by you; the site does not automatically transcribe recordings.
 
-Local files under `public/assets/` are the most reliable choice for PDFs and captions. HTTPS-hosted PDFs and caption files must permit cross-origin browser requests (CORS); ordinary external website links open through the link-preview modal instead of being embedded.
+Use **Upload replacement** for PDFs and captions in the owner editor; filesystem mode can also use files placed under `public/assets/`. External HTTPS-hosted PDFs and caption files must permit cross-origin browser requests (CORS); ordinary external website links open through the link-preview modal instead of being embedded.
 
 Keep covers and gallery thumbnails reasonably sized (typically 1200–1800 pixels on the long edge); use optimized JPEG/WebP files for photographs. Large recordings should be compressed before inclusion. Avoid adding confidential interview material or personal contact details without reviewing them.
 
@@ -200,9 +200,9 @@ The static production output is `dist/`. Preview normally runs at http://127.0.0
 
 `npm.cmd run build:hosted` produces `dist/client` and `dist/server` plus the hosting manifest and database migrations. It enables authenticated owner editing and requires the database, media bucket, site origin, and owner settings described in [hosted editing and deployment](docs/hosted-editing.md). Building these files does not publish them.
 
-The page title, description, and Open Graph title/description are generated from the saved profile when Vite serves the HTML or builds the site. Priority image hints use the current resume-thumbnail and portrait references and honor their hidden/sample flags. The Pages workflow refreshes this static HTML metadata from the hosted saved profile during each deployment. Visible content updates on a fresh visit after an owner save; social-link previews and other crawlers that read only static HTML need another manual Pages deployment to receive newer metadata.
+The page title, description, and Open Graph title/description are generated from the profile when Vite serves the HTML or builds the site. Priority image hints use the current resume-thumbnail and portrait references and honor their hidden/sample flags. The Pages workflow refreshes this static HTML metadata from the hosted saved profile during each deployment. Visible content refreshes automatically after an owner save; social-link previews and other crawlers that read only static HTML need another manual Pages deployment to receive newer metadata.
 
-`npm.cmd test` exercises local API validation, restricted writes, and persistence across a real server restart. With the development server running and Google Chrome installed, `npm.cmd run test:browser` exercises browser interactions and the five requested viewport widths. Screenshots and failure traces are written under ignored `test-results/`. You can override the browser-test URL with the `PORTFOLIO_TEST_URL` environment variable. Install Chrome or change the Playwright channel setting if you use a different browser for development.
+`npm.cmd test` exercises local API validation, restricted writes, and persistence across a real server restart. With Google Chrome installed, `npm.cmd run test:browser` exercises browser interactions and the five requested viewport widths. Point `PORTFOLIO_TEST_URL` at a separate disposable filesystem-mode development server without the bridge configuration; these editing tests expect repository fixtures, not the shared live preview. Screenshots and failure traces are written under ignored `test-results/`. Install Chrome or change the Playwright channel setting if you use a different browser for development.
 
 Additional focused checks:
 
@@ -228,7 +228,7 @@ npm.cmd run test:live-sync
 
 The accessibility suite checks the homepage and every viewer at desktop/mobile sizes using axe-core; automated checks supplement keyboard and visual review. The production suite builds the site and starts an ephemeral, loopback-only static host under `/Mechanical-Engineering-Portfolio/`. It verifies relative image/font/PDF-worker paths, the disabled administrator interface, and the absence of local editing code and endpoints. It stops this test host automatically. Content checks validate references and file confinement; the development server remains separate and available during testing.
 
-The optional engine smoke suite checks Firefox and WebKit in addition to the default Chrome suite: install its browser binaries once with `npx.cmd playwright install firefox webkit`, then run `npm.cmd run test:engines` while the development server is running. It covers desktop/mobile navigation, native nested dialogs and focus restoration, PDF canvas/selectable text, local draft editing, and native media playback. WebKit tests approximate Safari's rendering engine; they are not a substitute for checking the final site on a physical iPhone.
+The optional engine smoke suite checks Firefox and WebKit in addition to the default Chrome suite: install its browser binaries once with `npx.cmd playwright install firefox webkit`, then run `npm.cmd run test:engines` against the same disposable filesystem-mode server using `PORTFOLIO_TEST_URL`. It covers desktop/mobile navigation, native nested dialogs and focus restoration, PDF canvas/selectable text, local draft editing, and native media playback. WebKit tests approximate Safari's rendering engine; they are not a substitute for checking the final site on a physical iPhone.
 
 `npm.cmd run test:preservation` checks compatibility with a frozen, fictional saved portfolio rather than regenerating the test data from the current template. Both `build` and `build:hosted` run it before producing deployment files. Preserve that fixture when changing the schema; add a lossless migration when needed.
 
@@ -240,9 +240,9 @@ For a longer production check, `npm.cmd run test:stress:production` exercises ow
 
 ## GitHub Pages and permanent content edits
 
-The included workflow runs **only when manually requested**, never on push. It publishes the public viewer at [the repository's Pages address](https://0000817108berkeley-debug.github.io/Mechanical-Engineering-Portfolio/). **Developer Mode** opens the [separate authenticated owner editor](https://kevin-yi-engineering-portfolio.jazzy-fox-6850.chatgpt.site/?edit=1). Save there to persist content and uploads; refreshed Pages visitors receive that saved version without a source-code change or another workflow run.
+The included workflow runs **only when manually requested**, never on push. It publishes the public viewer at [the repository's Pages address](https://0000817108berkeley-debug.github.io/Mechanical-Engineering-Portfolio/). **Developer Mode** opens the [separate authenticated owner editor](https://kevin-yi-engineering-portfolio.jazzy-fox-6850.chatgpt.site/?edit=1). Save there to persist content and uploads; open Pages and configured local viewers refresh automatically without a source-code change or another workflow run.
 
-The workflow sets `VITE_PUBLIC_PORTFOLIO_ORIGIN` to the hosted service origin and `VITE_OWNER_EDITOR_URL` to its `/?edit=1` address. These are public URLs, not secrets. Pages fetches public content without credentials and uses the service's read-only media endpoint for uploaded files, PDFs, and downloads. Owner cookies, passwords, passkeys, uploads, and saves remain on the owner website. The hosted service must remain available; an unavailable content request shows a retry state rather than silently displaying old bundled content.
+The workflow sets `VITE_PUBLIC_PORTFOLIO_ORIGIN` to the hosted service origin and `VITE_OWNER_EDITOR_URL` to its `/?edit=1` address. These are public URLs, not secrets. Pages fetches public content without credentials and uses the service's read-only media endpoint for uploaded files, PDFs, and downloads. Owner cookies, passwords, passkeys, uploads, and saves remain on the owner website. If the first content request fails, the viewer offers a retry. If a later refresh fails, it keeps the last verified snapshot and explains that updates are temporarily unavailable; it never substitutes bundled template content.
 
 Before publishing a finished portfolio, run `npm.cmd run check:publish`. This read-only check requires placeholder display to be disabled and validates assets and placeholder labels. It deliberately fails in the initial sample-filled state. It does not delete sample files or fetch external assets; review those separately.
 
@@ -261,7 +261,7 @@ $env:VITE_OWNER_EDITOR_URL = 'https://kevin-yi-engineering-portfolio.jazzy-fox-6
 npm.cmd run build
 ```
 
-Remove these environment variables before returning to an ordinary local or standalone build. Production CORS permits the exact Pages origin, so opening this bridge build at an unrelated loopback address cannot read the production API. Use `npm.cmd run test:pages` for a functional bridge check with disposable HTTPS origins and storage. Ordinary local development works independently using the repository content.
+Clear these shell variables before making a standalone build. For independent filesystem development, also omit the bridge configuration from `.env.development.local` and restart the server. The production API allows the Pages origin and the configured local preview origins (`http://127.0.0.1:5173` and `http://localhost:5173`); unrelated origins or ports cannot read it. Use `npm.cmd run test:pages` or `npm.cmd run test:live-sync` to check the bridge with disposable fixtures.
 
 ## Hosted owner access
 
@@ -279,7 +279,7 @@ After adding a passkey, use **Sign in with passkey** on that same website. Passw
 - Certifications/awards with dates, issuers, and supporting documents.
 - AFROTC and nature photographs with captions; Veterans History Project materials and piano recordings.
 
-The sample assets are replaceable layout demonstrations, not evidence of completed work. The repository is the source for local edits and initial builds; after online editing begins, the hosted database and media bucket hold the live saved content. Export regular archives and import them locally when you want the repository to match the live site.
+The sample assets are replaceable layout demonstrations, not evidence of completed work. The hosted database and media bucket hold the live saved content shared by Pages and the configured local preview. The repository's filesystem snapshot is independent. Export regular archives; import one into the filesystem editor and save when you want that repository snapshot to match the live content.
 
 For asset provenance, see [the asset inventory](public/assets/ASSETS.md). The optional Python tools that regenerate sample artwork/documents are documented in [scripts/README.md](scripts/README.md); ordinary editing and site development do not require Python. Regeneration requires an explicit reset flag because it replaces sample content.
 

@@ -332,6 +332,125 @@ test("explicit loopback previews share conditional public reads without gaining 
   }
 });
 
+test("conditional portfolio and R2 reads weakly match proxy tags, lists and wildcard without weakening If-Range", async () => {
+  const f = await hostedFixture();
+  f.env.PUBLIC_SITE_ORIGIN = publicOrigin;
+  try {
+    const initial = await f.request("/api/portfolio", {
+      headers: publicHeaders,
+    });
+    const initialTag = initial.headers.get("ETag")!;
+    await initial.body?.cancel();
+    const filename = "fedcba9876543210fedcba98.pdf";
+    const key = `uploads/${filename}`;
+    await f.env.BUCKET.put(
+      key,
+      new TextEncoder().encode("%PDF-etag-test").buffer,
+      {
+        httpMetadata: { contentType: "application/pdf" },
+      },
+    );
+    // Quoted opaque ETags may contain commas; list parsing must preserve them.
+    f.assets.get(key)!.etag = '"asset,revision-1"';
+    const mediaRoute = assetRoute + `uploads/${filename}`;
+    for (const [route, etag] of [
+      ["/api/portfolio", initialTag],
+      [mediaRoute, '"asset,revision-1"'],
+    ]) {
+      for (const method of ["GET", "HEAD"]) {
+        for (const condition of [
+          etag,
+          `W/${etag}`,
+          `"older", W/${etag}, "other"`,
+          `,\tW/${etag}, ,`,
+          "*",
+        ]) {
+          const response = await f.request(route, {
+            method,
+            headers: { ...publicHeaders, "If-None-Match": condition },
+          });
+          assert.equal(response.status, 304, `${method} ${route} ${condition}`);
+          assert.equal(response.body, null);
+          assert.equal(response.headers.get("ETag"), etag);
+          allowsAnonymousRead(response);
+        }
+        for (const condition of [
+          '"stale"',
+          etag.toUpperCase(),
+          `w/${etag}`,
+          `${etag} "other"`,
+          `${etag}, invalid`,
+          `${etag}, *`,
+          `W/ ${etag}`,
+          `${etag.slice(0, -1)}`,
+        ]) {
+          const response = await f.request(route, {
+            method,
+            headers: { ...publicHeaders, "If-None-Match": condition },
+          });
+          assert.equal(response.status, 200, `${method} ${route} ${condition}`);
+          if (method === "HEAD") assert.equal(response.body, null);
+          await response.body?.cancel();
+        }
+      }
+    }
+    // Weak response tags also match a strong request tag for cache validation.
+    f.assets.get(key)!.etag = 'W/"asset,revision-1"';
+    const weakStored = await f.request(mediaRoute, {
+      headers: { ...publicHeaders, "If-None-Match": '"asset,revision-1"' },
+    });
+    assert.equal(weakStored.status, 304);
+    f.assets.get(key)!.etag = '"asset,revision-1"';
+    const strongRange = await f.request(mediaRoute, {
+      headers: {
+        ...publicHeaders,
+        Range: "bytes=0-3",
+        "If-Range": '"asset,revision-1"',
+      },
+    });
+    assert.equal(strongRange.status, 206);
+    assert.equal(await strongRange.text(), "%PDF");
+    const weakRange = await f.request(mediaRoute, {
+      headers: {
+        ...publicHeaders,
+        Range: "bytes=0-3",
+        "If-Range": 'W/"asset,revision-1"',
+      },
+    });
+    assert.equal(weakRange.status, 200);
+    assert.equal(weakRange.headers.get("Content-Range"), null);
+    assert.equal(await weakRange.text(), "%PDF-etag-test");
+    const cachedRange = await f.request(mediaRoute, {
+      headers: {
+        ...publicHeaders,
+        Range: "bytes=0-3",
+        "If-None-Match": 'W/"asset,revision-1"',
+      },
+    });
+    assert.equal(cachedRange.status, 304);
+    assert.equal(cachedRange.body, null);
+    const absent = await f.request(
+      assetRoute + "uploads/000000000000000000000000.pdf",
+      { headers: { ...publicHeaders, "If-None-Match": "*" } },
+    );
+    assert.equal(absent.status, 404);
+    // The wildcard comparison never intercepts or authorizes an owner write.
+    assert.equal(
+      (
+        await f.send(
+          "/api/portfolio",
+          {},
+          { ...publicHeaders, "If-None-Match": "*" },
+          "PUT",
+        )
+      ).status,
+      401,
+    );
+  } finally {
+    f.close();
+  }
+});
+
 test("public R2 media preserves large byte ranges, ETags, HEAD and safe download filenames", async () => {
   const f = await hostedFixture();
   f.env.PUBLIC_SITE_ORIGIN = publicOrigin;
