@@ -1,0 +1,22 @@
+:root {
+  color-scheme: dark;
+  --bg: #0d1117;
+  --surface: #121820;
+  --surface-raised: #19212b;
+  --surface-hover: #202b37;
+  --border: #2a3441;
+  --border-subtle: #202a35;
+  --text: #f0f3f6;
+  --muted: #a6b1bf;
+  --faint: #7e8d9e;
+  --accent: #8acbff;
+  --accent-primary: #64b5f6;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --radius: 5px;
+  --content-width: 1240px;
+  --grid-gap: 24px;
+  --duration: 180ms;
+  --header-height: 76px;
+  --section-space: 84px;
+}

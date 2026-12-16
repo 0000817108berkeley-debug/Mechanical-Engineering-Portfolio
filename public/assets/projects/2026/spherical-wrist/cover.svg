@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img">
+    <defs><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#6b8193" stroke-opacity=".09"/></pattern>
+    <linearGradient id="metal" x2="1" y2="1"><stop stop-color="#8a9eaa"/><stop offset=".45" stop-color="#435662"/><stop offset="1" stop-color="#243542"/></linearGradient>
+    <linearGradient id="dark" x2=".8" y2="1"><stop stop-color="#526575"/><stop offset="1" stop-color="#1c2c38"/></linearGradient></defs>
+    <rect width="600" height="600" fill="#151e28"/><rect width="600" height="600" fill="url(#grid)"/>
+    <g fill="none" stroke="#6b8193" stroke-width="1" opacity=".3"><path d="M36 60V36H60M540 36h24v24M36 540v24h24M540 564h24v-24"/><path d="M300 72v456M72 300h456" stroke-dasharray="3 10"/></g>
+    <g stroke="#91c5df" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="300" cy="443" rx="139" ry="42" fill="#0d141c" stroke="none"/>
+<path d="M192 407v32c0 36 216 36 216 0v-32" fill="url(#dark)"/><ellipse cx="300" cy="407" rx="108" ry="32" fill="url(#metal)"/>
+<path d="M266 396V290h68v106" fill="url(#metal)"/>
+<ellipse cx="300" cy="266" rx="135" ry="125" fill="#172632"/>
+<ellipse cx="300" cy="266" rx="112" ry="102" fill="#111d27"/>
+<g transform="rotate(-32 300 266)"><ellipse cx="300" cy="266" rx="62" ry="121" fill="none" stroke="#7897aa" stroke-width="18"/><ellipse cx="300" cy="266" rx="62" ry="121" fill="none"/></g>
+<ellipse cx="300" cy="266" rx="122" ry="45" fill="none" stroke="#526e82" stroke-width="17"/><ellipse cx="300" cy="266" rx="122" ry="45" fill="none"/>
+<circle cx="300" cy="266" r="24" fill="url(#metal)"/><circle cx="300" cy="266" r="9" fill="#182934"/>
+<path d="M300 266l75-80m-75 80h102m-102 0v-102" stroke-dasharray="6 6" stroke-width="1"/>
+<path d="M150 129v280m-8-280h16m-16 280h16M165 110h270m-270-8v16m270-16v16" stroke="#5c788b" stroke-width="1"/>
+<text x="130" y="290" transform="rotate(-90 130 290)" font-family="monospace" font-size="11" fill="#91c5df" stroke="none">3-AXIS / CONCEPT</text><circle cx="300" cy="147" r="7" fill="#16232e"/><path d="M297 147h6M300 144v6" stroke-width="1"/><circle cx="182" cy="266" r="7" fill="#16232e"/><path d="M179 266h6M182 263v6" stroke-width="1"/><circle cx="418" cy="266" r="7" fill="#16232e"/><path d="M415 266h6M418 263v6" stroke-width="1"/><circle cx="300" cy="385" r="7" fill="#16232e"/><path d="M297 385h6M300 382v6" stroke-width="1"/><circle cx="232" cy="409" r="7" fill="#16232e"/><path d="M229 409h6M232 406v6" stroke-width="1"/><circle cx="368" cy="409" r="7" fill="#16232e"/><path d="M365 409h6M368 406v6" stroke-width="1"/></g>
+    <text x="38" y="548" font-family="monospace" font-size="10" letter-spacing="2" fill="#8a9dab">2026 / SPHERICAL-WRIST</text>
+    <text x="562" y="548" text-anchor="end" font-family="monospace" font-size="10" fill="#7b8c98">ILLUSTRATION</text></svg>

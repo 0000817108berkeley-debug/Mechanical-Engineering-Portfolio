@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img">
+    <defs><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#6b8193" stroke-opacity=".09"/></pattern>
+    <linearGradient id="metal" x2="1" y2="1"><stop stop-color="#8a9eaa"/><stop offset=".45" stop-color="#435662"/><stop offset="1" stop-color="#243542"/></linearGradient>
+    <linearGradient id="dark" x2=".8" y2="1"><stop stop-color="#526575"/><stop offset="1" stop-color="#1c2c38"/></linearGradient></defs>
+    <rect width="600" height="600" fill="#252a2c"/><rect width="600" height="600" fill="url(#grid)"/>
+    <g fill="none" stroke="#6b8193" stroke-width="1" opacity=".3"><path d="M36 60V36H60M540 36h24v24M36 540v24h24M540 564h24v-24"/><path d="M300 72v456M72 300h456" stroke-dasharray="3 10"/></g>
+    <g stroke="#c4baa9" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M173 428l22 -22h238l-22 22Z" fill="#607482"/><path d="M411 428l22 -22v26l-22 22Z" fill="#263e4d"/><rect x="173" y="428" width="238" height="26" rx="3" fill="url(#dark)"/><path d="M217 427V160h152v267" fill="none" stroke="#637d8d" stroke-width="16"/><path d="M295 161l94 185" stroke-width="5"/><circle cx="295" cy="161" r="10" fill="#aec5d2"/><circle cx="389" cy="346" r="32" fill="url(#metal)"/><path d="M295 186v212m-75-14q90 57 180-7" fill="none" stroke-dasharray="4 6"/><path d="M295 238q17 0 37-14" fill="none"/><text x="312" y="265" font-family="serif" font-size="18" stroke="none" fill="#91c5df">θ</text></g>
+    <text x="38" y="548" font-family="monospace" font-size="10" letter-spacing="2" fill="#8a9dab">2023 / PENDULUM</text>
+    <text x="562" y="548" text-anchor="end" font-family="monospace" font-size="10" fill="#7b8c98">ILLUSTRATION</text></svg>

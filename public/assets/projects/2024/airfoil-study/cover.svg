@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img">
+    <defs><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#6b8193" stroke-opacity=".09"/></pattern>
+    <linearGradient id="metal" x2="1" y2="1"><stop stop-color="#8a9eaa"/><stop offset=".45" stop-color="#435662"/><stop offset="1" stop-color="#243542"/></linearGradient>
+    <linearGradient id="dark" x2=".8" y2="1"><stop stop-color="#526575"/><stop offset="1" stop-color="#1c2c38"/></linearGradient></defs>
+    <rect width="600" height="600" fill="#18252b"/><rect width="600" height="600" fill="url(#grid)"/>
+    <g fill="none" stroke="#6b8193" stroke-width="1" opacity=".3"><path d="M36 60V36H60M540 36h24v24M36 540v24h24M540 564h24v-24"/><path d="M300 72v456M72 300h456" stroke-dasharray="3 10"/></g>
+    <g stroke="#a8c6c5" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M110 332Q165 170 474 300Q260 310 110 332Z" fill="url(#metal)"/><path d="M110 332Q220 276 474 300" fill="none"/><path d="M110 332l40 44Q270 355 514 344l-40-44M150 376Q250 326 514 344" fill="url(#dark)"/>
+<path d="M85 222q180-98 410 20M85 189q180-98 410 20M85 411q180 42 410-8" fill="none" stroke="#6a93ac" stroke-dasharray="5 5"/>
+<path d="M200 159l12-7-13-2m158 262 15-2-12-6" fill="none"/></g>
+    <text x="38" y="548" font-family="monospace" font-size="10" letter-spacing="2" fill="#8a9dab">2024 / AIRFOIL-STUDY</text>
+    <text x="562" y="548" text-anchor="end" font-family="monospace" font-size="10" fill="#7b8c98">ILLUSTRATION</text></svg>

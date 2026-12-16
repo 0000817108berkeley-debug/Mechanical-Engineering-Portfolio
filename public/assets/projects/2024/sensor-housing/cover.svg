@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img">
+    <defs><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#6b8193" stroke-opacity=".09"/></pattern>
+    <linearGradient id="metal" x2="1" y2="1"><stop stop-color="#8a9eaa"/><stop offset=".45" stop-color="#435662"/><stop offset="1" stop-color="#243542"/></linearGradient>
+    <linearGradient id="dark" x2=".8" y2="1"><stop stop-color="#526575"/><stop offset="1" stop-color="#1c2c38"/></linearGradient></defs>
+    <rect width="600" height="600" fill="#17212b"/><rect width="600" height="600" fill="url(#grid)"/>
+    <g fill="none" stroke="#6b8193" stroke-width="1" opacity=".3"><path d="M36 60V36H60M540 36h24v24M36 540v24h24M540 564h24v-24"/><path d="M300 72v456M72 300h456" stroke-dasharray="3 10"/></g>
+    <g stroke="#b0c7cf" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M144 222l112-65 220 127-112 65Z" fill="#213d44"/><path d="M144 222v105l220 128V349m0 106 112-65V284" fill="#172e36"/>
+<path d="M200 227l55-32 119 69-55 32Z" fill="#263e4b"/><path d="M236 230l23-14 65 37-24 14Z" fill="#10222c"/>
+<path d="M165 274l53 31 43-25 69 40m-165-20 53 31 43-25 69 40m-165-20 53 31 43-25 69 40" fill="none" stroke="#a4bbaa"/>
+<path d="M383 354v70m20-81v70m20-81v70m20-81v70" stroke-width="5"/><circle cx="179" cy="252" r="6"/><circle cx="315" cy="335" r="6"/></g>
+    <text x="38" y="548" font-family="monospace" font-size="10" letter-spacing="2" fill="#8a9dab">2024 / SENSOR-HOUSING</text>
+    <text x="562" y="548" text-anchor="end" font-family="monospace" font-size="10" fill="#7b8c98">ILLUSTRATION</text></svg>

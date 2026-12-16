@@ -1,0 +1,1852 @@
+{
+  "schemaVersion": 1,
+  "settings": {
+    "showPlaceholders": true
+  },
+  "profile": {
+    "name": "Kevin Yi",
+    "discipline": "Mechanical Engineering",
+    "university": "University of California, Berkeley",
+    "graduation": "May 2027",
+    "location": "Berkeley, California",
+    "introduction": "I am a Mechanical Engineering student at UC Berkeley with interests in mechanical design, robotics, thermal systems, aerospace, and advanced manufacturing. I enjoy applying engineering fundamentals to practical design challenges, developing physical prototypes, and exploring the relationship between analytical modeling and real-world performance.",
+    "photo": {
+      "id": "profile-photo",
+      "src": "assets/profile/architecture.jpg",
+      "alt": "Neutral stock architecture photograph; replace with Kevin’s professional portrait",
+      "caption": "Stock placeholder · your portrait goes here",
+      "sample": true,
+      "position": "50% 50%"
+    },
+    "resume": {
+      "id": "resume",
+      "title": "Kevin Yi — Sample Resume",
+      "category": "Resume",
+      "kind": "pdf",
+      "src": "assets/resume/sample-resume.pdf",
+      "sample": true
+    },
+    "resumePreview": "assets/resume/sample-resume.png",
+    "universityLogo": "assets/logos/cal.svg",
+    "linkedin": "https://www.linkedin.com/",
+    "github": "https://github.com/"
+  },
+  "certifications": [
+    {
+      "id": "award-1",
+      "name": "Sample: Engineering certification",
+      "organization": "Issuing organization to add",
+      "date": "Date to add",
+      "sample": true
+    },
+    {
+      "id": "award-2",
+      "name": "Sample: Academic recognition",
+      "organization": "Issuing organization to add",
+      "date": "Date to add",
+      "sample": true
+    },
+    {
+      "id": "award-3",
+      "name": "Sample: Leadership or service award",
+      "organization": "Issuing organization to add",
+      "date": "Date to add",
+      "sample": true
+    }
+  ],
+  "work": [
+    {
+      "id": "kuiper",
+      "organization": "Amazon — Project Kuiper",
+      "role": "Hardware Engineering Intern",
+      "location": "Kirkland, WA",
+      "dates": "June 2026 – September 2026",
+      "logo": "assets/logos/amazon.svg",
+      "description": "Placeholder: add a concise description of your role in hardware engineering.",
+      "bullets": [
+        "Placeholder: describe a responsibility and your individual contribution.",
+        "Placeholder: explain an engineering method, tool, or process you used.",
+        "Placeholder: add a verified outcome or lesson learned; include numbers only when supported."
+      ],
+      "resources": [
+        {
+          "id": "kuiper-resource",
+          "title": "Sample supporting document",
+          "category": "Work documentation",
+          "kind": "pdf",
+          "src": "assets/coursework/sample-report.pdf",
+          "sample": true
+        }
+      ]
+    },
+    {
+      "id": "ssl",
+      "organization": "UC Berkeley Space Sciences Laboratory",
+      "role": "MAVEN/SEP Research Assistant",
+      "location": "Berkeley, CA",
+      "dates": "September 2025 – Present",
+      "logo": "assets/logos/ssl.svg",
+      "description": "Placeholder: add a concise description of your role in space science research.",
+      "bullets": [
+        "Placeholder: describe a responsibility and your individual contribution.",
+        "Placeholder: explain an engineering method, tool, or process you used.",
+        "Placeholder: add a verified outcome or lesson learned; include numbers only when supported."
+      ],
+      "resources": [
+        {
+          "id": "ssl-resource",
+          "title": "Sample supporting document",
+          "category": "Work documentation",
+          "kind": "pdf",
+          "src": "assets/coursework/sample-report.pdf",
+          "sample": true
+        }
+      ]
+    },
+    {
+      "id": "caee",
+      "organization": "UC Berkeley CAEE",
+      "role": "Engineering Peer Tutor",
+      "location": "Berkeley, CA",
+      "dates": "August 2025 – Present",
+      "logo": "assets/logos/caee.svg",
+      "description": "Placeholder: add a concise description of your role in engineering education.",
+      "bullets": [
+        "Placeholder: describe a responsibility and your individual contribution.",
+        "Placeholder: explain an engineering method, tool, or process you used.",
+        "Placeholder: add a verified outcome or lesson learned; include numbers only when supported."
+      ],
+      "resources": [
+        {
+          "id": "caee-resource",
+          "title": "Sample supporting document",
+          "category": "Work documentation",
+          "kind": "pdf",
+          "src": "assets/coursework/sample-report.pdf",
+          "sample": true
+        }
+      ]
+    },
+    {
+      "id": "gemstar",
+      "organization": "Gemstar Manufacturing",
+      "role": "Engineering Intern",
+      "location": "Minnesota",
+      "dates": "June 2025 – August 2025",
+      "logo": "assets/logos/gemstar.svg",
+      "description": "Placeholder: add a concise description of your role in manufacturing engineering.",
+      "bullets": [
+        "Placeholder: describe a responsibility and your individual contribution.",
+        "Placeholder: explain an engineering method, tool, or process you used.",
+        "Placeholder: add a verified outcome or lesson learned; include numbers only when supported."
+      ],
+      "resources": [
+        {
+          "id": "gemstar-resource",
+          "title": "Sample supporting document",
+          "category": "Work documentation",
+          "kind": "pdf",
+          "src": "assets/coursework/sample-report.pdf",
+          "sample": true
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "spherical-wrist",
+      "title": "Spherical Wrist Robot",
+      "year": 2026,
+      "category": "Robotics",
+      "date": "2026 · date to add",
+      "sample": false,
+      "course": "Course to add",
+      "team": "Placeholder: add team members.",
+      "contributions": "Placeholder: describe your specific contribution and distinguish it from the team’s work.",
+      "cover": "assets/projects/2026/spherical-wrist/cover.svg",
+      "overview": "Sample: this project entry demonstrates the portfolio layout. Replace the illustration and text with your actual project documentation. No design, analysis, or results are claimed.",
+      "blocks": [
+        {
+          "id": "wrist-intro",
+          "type": "text",
+          "title": "Project overview",
+          "sample": true,
+          "text": "Illustrative case study — not a record of completed work. This example explores how a compact three-axis wrist could orient an end effector about a common center. The diagrams, planning notes, and mathematical notation are included to demonstrate the presentation format. Replace this entire narrative with the actual project."
+        },
+        {
+          "id": "wrist-requirements",
+          "type": "list",
+          "title": "Design requirements",
+          "sample": true,
+          "items": [
+            "Example requirement: define the required orientation workspace and payload before selecting actuators.",
+            "Example requirement: provide access for assembly, wiring, and inspection.",
+            "Example requirement: document mechanical stops and pinch points."
+          ]
+        },
+        {
+          "id": "wrist-analysis",
+          "type": "text",
+          "title": "Engineering analysis",
+          "sample": true,
+          "text": "Illustrative approach: establish coordinate frames at the wrist center, express the end-effector orientation with rotation matrices, and check candidate geometry for interference. A real analysis would state assumptions, link dimensions, load cases, and uncertainty."
+        },
+        {
+          "id": "wrist-equation",
+          "type": "equation",
+          "title": "Orientation model · illustrative",
+          "sample": true,
+          "text": "R = Rz(θ₁) Ry(θ₂) Rx(θ₃)\nτ = Jᵀ F\n\nNotation only. No numerical result or validated model is implied."
+        },
+        {
+          "id": "wrist-cad",
+          "type": "image",
+          "title": "CAD concept & assembly",
+          "sample": true,
+          "src": "assets/projects/2026/spherical-wrist/cover.svg",
+          "text": "Original schematic illustration, not production CAD. Three intersecting rings indicate rotational axes."
+        },
+        {
+          "id": "wrist-iterations",
+          "type": "list",
+          "title": "Design iterations",
+          "sample": true,
+          "items": [
+            "Concept A — compare a nested-ring arrangement against a compact linkage.",
+            "Concept B — review bearing access and cable routing.",
+            "Concept C — document the selected architecture and the reasoning behind it."
+          ]
+        },
+        {
+          "id": "wrist-manufacture",
+          "type": "text",
+          "title": "Manufacturing & assembly",
+          "sample": true,
+          "text": "Example documentation: add drawings, material choices, manufacturing constraints, assembly photographs, and notes on fit. Explain what you made, which processes you used, and how inspection informed revisions."
+        },
+        {
+          "id": "wrist-validation",
+          "type": "list",
+          "title": "Testing & validation",
+          "sample": true,
+          "items": [
+            "Proposed test: compare commanded and measured orientation across the workspace.",
+            "Proposed test: inspect cable clearance at joint limits.",
+            "Proposed test: record repeatability with stated instrumentation and uncertainty."
+          ]
+        },
+        {
+          "id": "wrist-results",
+          "type": "text",
+          "title": "Results & lessons learned",
+          "sample": true,
+          "text": "Placeholder: no results are available for this illustrative example. Add measured outcomes, comparison to your requirements, limitations, and the changes you would make in the next iteration."
+        },
+        {
+          "id": "wrist-gallery",
+          "type": "gallery",
+          "title": "Design gallery",
+          "sample": true,
+          "images": [
+            {
+              "id": "wrist-gal-1",
+              "src": "assets/projects/2026/spherical-wrist/cover.svg",
+              "alt": "Sample three-axis wrist schematic",
+              "caption": "Concept illustration · sample",
+              "sample": true
+            },
+            {
+              "id": "wrist-gal-2",
+              "src": "assets/projects/2025/parallel-gripper/cover.svg",
+              "alt": "Sample parallel gripper schematic",
+              "caption": "End-effector study · sample",
+              "sample": true
+            }
+          ]
+        },
+        {
+          "id": "wrist-report",
+          "type": "document",
+          "title": "Project report",
+          "sample": true,
+          "resource": {
+            "id": "wrist-report-resource",
+            "title": "Sample project report",
+            "category": "Project reports",
+            "kind": "pdf",
+            "src": "assets/coursework/sample-report.pdf",
+            "sample": true
+          }
+        },
+        {
+          "id": "wrist-slides",
+          "type": "document",
+          "title": "Design review presentation",
+          "sample": true,
+          "resource": {
+            "id": "wrist-slides-resource",
+            "title": "Sample design review",
+            "category": "Presentations",
+            "kind": "pdf",
+            "src": "assets/coursework/sample-presentation.pdf",
+            "sample": true,
+            "original": "assets/coursework/sample-presentation.pptx"
+          }
+        },
+        {
+          "id": "wrist-demo",
+          "type": "video",
+          "title": "Demonstration video · sample",
+          "sample": true,
+          "src": "assets/projects/2026/spherical-wrist/sample-motion.mp4",
+          "text": "Synthetic motion graphic to demonstrate the video player. Not a recording of a physical robot."
+        },
+        {
+          "id": "wrist-model",
+          "type": "model",
+          "title": "Interactive model",
+          "sample": true,
+          "text": "Reserved for a future 3D model or simulation. Add a dedicated lazy-loaded viewer when the model is ready."
+        }
+      ]
+    },
+    {
+      "id": "robotic-bartender",
+      "title": "ROS2 Robotic Bartender",
+      "year": 2026,
+      "category": "Robotics & controls",
+      "date": "2026 · date to add",
+      "sample": false,
+      "course": "Course to add",
+      "team": "Placeholder: add team members.",
+      "contributions": "Placeholder: describe your specific contribution and distinguish it from the team’s work.",
+      "cover": "assets/projects/2026/robotic-bartender/cover.svg",
+      "overview": "Sample: this project entry demonstrates the portfolio layout. Replace the illustration and text with your actual project documentation. No design, analysis, or results are claimed.",
+      "blocks": [
+        {
+          "id": "robotic-bartender-overview",
+          "type": "text",
+          "title": "Project notes",
+          "text": "Placeholder: describe the problem, your design approach, and the evidence you collected. Add only the content blocks that help tell this project’s story.",
+          "sample": true
+        }
+      ]
+    },
+    {
+      "id": "sdr-enclosure",
+      "title": "Weatherproof SDR Enclosure",
+      "year": 2026,
+      "category": "Mechanical design",
+      "date": "2026 · date to add",
+      "sample": false,
+      "course": "Course to add",
+      "team": "Placeholder: add team members.",
+      "contributions": "Placeholder: describe your specific contribution and distinguish it from the team’s work.",
+      "cover": "assets/projects/2026/sdr-enclosure/cover.svg",
+      "overview": "Sample: this project entry demonstrates the portfolio layout. Replace the illustration and text with your actual project documentation. No design, analysis, or results are claimed.",
+      "blocks": [
+        {
+          "id": "sdr-enclosure-overview",
+          "type": "text",
+          "title": "Project notes",
+          "text": "Placeholder: describe the problem, your design approach, and the evidence you collected. Add only the content blocks that help tell this project’s story.",
+          "sample": true
+        }
+      ]
+    },
+    {
+      "id": "heat-exchanger",
+      "title": "Sample: Compact Heat Exchanger",
+      "year": 2026,
+      "category": "Thermal systems",
+      "date": "2026 · date to add",
+      "sample": true,
+      "course": "Course to add",
+      "team": "Placeholder: add team members.",
+      "contributions": "Placeholder: describe your specific contribution and distinguish it from the team’s work.",
+      "cover": "assets/projects/2026/heat-exchanger/cover.svg",
+      "overview": "Sample: this project entry demonstrates the portfolio layout. Replace the illustration and text with your actual project documentation. No design, analysis, or results are claimed.",
+      "blocks": [
+        {
+          "id": "heat-exchanger-overview",
+          "type": "text",
+          "title": "Project notes",
+          "text": "Placeholder: describe the problem, your design approach, and the evidence you collected. Add only the content blocks that help tell this project’s story.",
+          "sample": true
+        }
+      ]
+    },
+    {
+      "id": "parallel-gripper",
+      "title": "Sample: Parallel Gripper",
+      "year": 2025,
+      "category": "Mechanism design",
+      "date": "2025 · date to add",
+      "sample": true,
+      "course": "Course to add",
+      "team": "Placeholder: add team members.",
+      "contributions": "Placeholder: describe your specific contribution and distinguish it from the team’s work.",
+      "cover": "assets/projects/2025/parallel-gripper/cover.svg",
+      "overview": "Sample: this project entry demonstrates the portfolio layout. Replace the illustration and text with your actual project documentation. No design, analysis, or results are claimed.",
+      "blocks": [
+        {
+          "id": "parallel-gripper-overview",
+          "type": "text",
+          "title": "Project notes",
+          "text": "Placeholder: describe the problem, your design approach, and the evidence you collected. Add only the content blocks that help tell this project’s story.",
+          "sample": true
+        }
+      ]
+    },
+    {
+      "id": "turbine-study",
+      "title": "Sample: Turbine Study",
+      "year": 2025,
+      "category": "Fluid mechanics",
+      "date": "2025 · date to add",
+      "sample": true,
+      "course": "Course to add",
+      "team": "Placeholder: add team members.",
+      "contributions": "Placeholder: describe your specific contribution and distinguish it from the team’s work.",
+      "cover": "assets/projects/2025/turbine-study/cover.svg",
+      "overview": "Sample: this project entry demonstrates the portfolio layout. Replace the illustration and text with your actual project documentation. No design, analysis, or results are claimed.",
+      "blocks": [
+        {
+          "id": "turbine-study-overview",
+          "type": "text",
+          "title": "Project notes",
+          "text": "Placeholder: describe the problem, your design approach, and the evidence you collected. Add only the content blocks that help tell this project’s story.",
+          "sample": true
+        }
+      ]
+    },
+    {
+      "id": "test-fixture",
+      "title": "Sample: Materials Test Fixture",
+      "year": 2025,
+      "category": "Testing & validation",
+      "date": "2025 · date to add",
+      "sample": true,
+      "course": "Course to add",
+      "team": "Placeholder: add team members.",
+      "contributions": "Placeholder: describe your specific contribution and distinguish it from the team’s work.",
+      "cover": "assets/projects/2025/test-fixture/cover.svg",
+      "overview": "Sample: this project entry demonstrates the portfolio layout. Replace the illustration and text with your actual project documentation. No design, analysis, or results are claimed.",
+      "blocks": [
+        {
+          "id": "test-fixture-overview",
+          "type": "text",
+          "title": "Project notes",
+          "text": "Placeholder: describe the problem, your design approach, and the evidence you collected. Add only the content blocks that help tell this project’s story.",
+          "sample": true
+        }
+      ]
+    },
+    {
+      "id": "gear-reduction",
+      "title": "Sample: Gear Reduction",
+      "year": 2025,
+      "category": "Machine design",
+      "date": "2025 · date to add",
+      "sample": true,
+      "course": "Course to add",
+      "team": "Placeholder: add team members.",
+      "contributions": "Placeholder: describe your specific contribution and distinguish it from the team’s work.",
+      "cover": "assets/projects/2025/gear-reduction/cover.svg",
+      "overview": "Sample: this project entry demonstrates the portfolio layout. Replace the illustration and text with your actual project documentation. No design, analysis, or results are claimed.",
+      "blocks": [
+        {
+          "id": "gear-reduction-overview",
+          "type": "text",
+          "title": "Project notes",
+          "text": "Placeholder: describe the problem, your design approach, and the evidence you collected. Add only the content blocks that help tell this project’s story.",
+          "sample": true
+        }
+      ]
+    },
+    {
+      "id": "truss-structure",
+      "title": "Sample: Truss Structure",
+      "year": 2024,
+      "category": "Structural analysis",
+      "date": "2024 · date to add",
+      "sample": true,
+      "course": "Course to add",
+      "team": "Placeholder: add team members.",
+      "contributions": "Placeholder: describe your specific contribution and distinguish it from the team’s work.",
+      "cover": "assets/projects/2024/truss-structure/cover.svg",
+      "overview": "Sample: this project entry demonstrates the portfolio layout. Replace the illustration and text with your actual project documentation. No design, analysis, or results are claimed.",
+      "blocks": [
+        {
+          "id": "truss-structure-overview",
+          "type": "text",
+          "title": "Project notes",
+          "text": "Placeholder: describe the problem, your design approach, and the evidence you collected. Add only the content blocks that help tell this project’s story.",
+          "sample": true
+        }
+      ]
+    },
+    {
+      "id": "sensor-housing",
+      "title": "Sample: Sensor Housing",
+      "year": 2024,
+      "category": "Design & electronics",
+      "date": "2024 · date to add",
+      "sample": true,
+      "course": "Course to add",
+      "team": "Placeholder: add team members.",
+      "contributions": "Placeholder: describe your specific contribution and distinguish it from the team’s work.",
+      "cover": "assets/projects/2024/sensor-housing/cover.svg",
+      "overview": "Sample: this project entry demonstrates the portfolio layout. Replace the illustration and text with your actual project documentation. No design, analysis, or results are claimed.",
+      "blocks": [
+        {
+          "id": "sensor-housing-overview",
+          "type": "text",
+          "title": "Project notes",
+          "text": "Placeholder: describe the problem, your design approach, and the evidence you collected. Add only the content blocks that help tell this project’s story.",
+          "sample": true
+        }
+      ]
+    },
+    {
+      "id": "airfoil-study",
+      "title": "Sample: Airfoil Study",
+      "year": 2024,
+      "category": "Aerodynamics",
+      "date": "2024 · date to add",
+      "sample": true,
+      "course": "Course to add",
+      "team": "Placeholder: add team members.",
+      "contributions": "Placeholder: describe your specific contribution and distinguish it from the team’s work.",
+      "cover": "assets/projects/2024/airfoil-study/cover.svg",
+      "overview": "Sample: this project entry demonstrates the portfolio layout. Replace the illustration and text with your actual project documentation. No design, analysis, or results are claimed.",
+      "blocks": [
+        {
+          "id": "airfoil-study-overview",
+          "type": "text",
+          "title": "Project notes",
+          "text": "Placeholder: describe the problem, your design approach, and the evidence you collected. Add only the content blocks that help tell this project’s story.",
+          "sample": true
+        }
+      ]
+    },
+    {
+      "id": "suspension",
+      "title": "Sample: Suspension Assembly",
+      "year": 2024,
+      "category": "Dynamics",
+      "date": "2024 · date to add",
+      "sample": true,
+      "course": "Course to add",
+      "team": "Placeholder: add team members.",
+      "contributions": "Placeholder: describe your specific contribution and distinguish it from the team’s work.",
+      "cover": "assets/projects/2024/suspension/cover.svg",
+      "overview": "Sample: this project entry demonstrates the portfolio layout. Replace the illustration and text with your actual project documentation. No design, analysis, or results are claimed.",
+      "blocks": [
+        {
+          "id": "suspension-overview",
+          "type": "text",
+          "title": "Project notes",
+          "text": "Placeholder: describe the problem, your design approach, and the evidence you collected. Add only the content blocks that help tell this project’s story.",
+          "sample": true
+        }
+      ]
+    },
+    {
+      "id": "measurement",
+      "title": "Sample: Precision Measurement",
+      "year": 2023,
+      "category": "Engineering fundamentals",
+      "date": "2023 · date to add",
+      "sample": true,
+      "course": "Course to add",
+      "team": "Placeholder: add team members.",
+      "contributions": "Placeholder: describe your specific contribution and distinguish it from the team’s work.",
+      "cover": "assets/projects/2023/measurement/cover.svg",
+      "overview": "Sample: this project entry demonstrates the portfolio layout. Replace the illustration and text with your actual project documentation. No design, analysis, or results are claimed.",
+      "blocks": [
+        {
+          "id": "measurement-overview",
+          "type": "text",
+          "title": "Project notes",
+          "text": "Placeholder: describe the problem, your design approach, and the evidence you collected. Add only the content blocks that help tell this project’s story.",
+          "sample": true
+        }
+      ]
+    },
+    {
+      "id": "four-bar",
+      "title": "Sample: Four-bar Linkage",
+      "year": 2023,
+      "category": "Kinematics",
+      "date": "2023 · date to add",
+      "sample": true,
+      "course": "Course to add",
+      "team": "Placeholder: add team members.",
+      "contributions": "Placeholder: describe your specific contribution and distinguish it from the team’s work.",
+      "cover": "assets/projects/2023/four-bar/cover.svg",
+      "overview": "Sample: this project entry demonstrates the portfolio layout. Replace the illustration and text with your actual project documentation. No design, analysis, or results are claimed.",
+      "blocks": [
+        {
+          "id": "four-bar-overview",
+          "type": "text",
+          "title": "Project notes",
+          "text": "Placeholder: describe the problem, your design approach, and the evidence you collected. Add only the content blocks that help tell this project’s story.",
+          "sample": true
+        }
+      ]
+    },
+    {
+      "id": "machined-shaft",
+      "title": "Sample: Machined Shaft",
+      "year": 2023,
+      "category": "Manufacturing",
+      "date": "2023 · date to add",
+      "sample": true,
+      "course": "Course to add",
+      "team": "Placeholder: add team members.",
+      "contributions": "Placeholder: describe your specific contribution and distinguish it from the team’s work.",
+      "cover": "assets/projects/2023/machined-shaft/cover.svg",
+      "overview": "Sample: this project entry demonstrates the portfolio layout. Replace the illustration and text with your actual project documentation. No design, analysis, or results are claimed.",
+      "blocks": [
+        {
+          "id": "machined-shaft-overview",
+          "type": "text",
+          "title": "Project notes",
+          "text": "Placeholder: describe the problem, your design approach, and the evidence you collected. Add only the content blocks that help tell this project’s story.",
+          "sample": true
+        }
+      ]
+    },
+    {
+      "id": "pendulum",
+      "title": "Sample: Pendulum Experiment",
+      "year": 2023,
+      "category": "Dynamics",
+      "date": "2023 · date to add",
+      "sample": true,
+      "course": "Course to add",
+      "team": "Placeholder: add team members.",
+      "contributions": "Placeholder: describe your specific contribution and distinguish it from the team’s work.",
+      "cover": "assets/projects/2023/pendulum/cover.svg",
+      "overview": "Sample: this project entry demonstrates the portfolio layout. Replace the illustration and text with your actual project documentation. No design, analysis, or results are claimed.",
+      "blocks": [
+        {
+          "id": "pendulum-overview",
+          "type": "text",
+          "title": "Project notes",
+          "text": "Placeholder: describe the problem, your design approach, and the evidence you collected. Add only the content blocks that help tell this project’s story.",
+          "sample": true
+        }
+      ]
+    }
+  ],
+  "semesters": [
+    {
+      "id": "spring-2027",
+      "label": "Spring 2027",
+      "level": "Senior",
+      "courses": [
+        {
+          "id": "spring-2027-course-1",
+          "code": "SAMPLE 01",
+          "title": "Sample: Design elective",
+          "sample": true,
+          "status": "planned",
+          "description": "Sample: add a brief course description and the topics you explored. These resources demonstrate the document viewer and are not actual coursework submissions.",
+          "instructor": "Placeholder: instructor to add",
+          "resources": [
+            {
+              "id": "spring-2027-course-1-notes",
+              "title": "Sample typed reference sheet",
+              "category": "Reference sheets",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-notes.pdf",
+              "sample": true
+            },
+            {
+              "id": "spring-2027-course-1-image",
+              "title": "Sample handwritten notes",
+              "category": "Handwritten cheat sheets",
+              "kind": "image",
+              "src": "assets/coursework/sample-handwritten.png",
+              "sample": true
+            },
+            {
+              "id": "spring-2027-course-1-presentation",
+              "title": "Sample presentation",
+              "category": "Presentations",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-presentation.pdf",
+              "sample": true,
+              "original": "assets/coursework/sample-presentation.pptx"
+            },
+            {
+              "id": "spring-2027-course-1-report",
+              "title": "Sample project report",
+              "category": "Project reports",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-report.pdf",
+              "sample": true
+            }
+          ]
+        },
+        {
+          "id": "spring-2027-course-2",
+          "code": "SAMPLE 02",
+          "title": "Sample: Engineering elective",
+          "sample": true,
+          "status": "planned",
+          "description": "Sample: add a brief course description and the topics you explored. These resources demonstrate the document viewer and are not actual coursework submissions.",
+          "instructor": "Placeholder: instructor to add",
+          "resources": [
+            {
+              "id": "spring-2027-course-2-notes",
+              "title": "Sample typed reference sheet",
+              "category": "Reference sheets",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-notes.pdf",
+              "sample": true
+            },
+            {
+              "id": "spring-2027-course-2-image",
+              "title": "Sample handwritten notes",
+              "category": "Handwritten cheat sheets",
+              "kind": "image",
+              "src": "assets/coursework/sample-handwritten.png",
+              "sample": true
+            }
+          ]
+        },
+        {
+          "id": "spring-2027-course-3",
+          "code": "SAMPLE 03",
+          "title": "Sample: Technical elective",
+          "sample": true,
+          "status": "planned",
+          "description": "Sample: add a brief course description and the topics you explored. These resources demonstrate the document viewer and are not actual coursework submissions.",
+          "instructor": "Placeholder: instructor to add",
+          "resources": [
+            {
+              "id": "spring-2027-course-3-notes",
+              "title": "Sample typed reference sheet",
+              "category": "Reference sheets",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-notes.pdf",
+              "sample": true
+            },
+            {
+              "id": "spring-2027-course-3-image",
+              "title": "Sample handwritten notes",
+              "category": "Handwritten cheat sheets",
+              "kind": "image",
+              "src": "assets/coursework/sample-handwritten.png",
+              "sample": true
+            }
+          ]
+        },
+        {
+          "id": "spring-2027-course-4",
+          "code": "SAMPLE 04",
+          "title": "Sample: Breadth course",
+          "sample": true,
+          "status": "planned",
+          "description": "Sample: add a brief course description and the topics you explored. These resources demonstrate the document viewer and are not actual coursework submissions.",
+          "instructor": "Placeholder: instructor to add",
+          "resources": [
+            {
+              "id": "spring-2027-course-4-notes",
+              "title": "Sample typed reference sheet",
+              "category": "Reference sheets",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-notes.pdf",
+              "sample": true
+            },
+            {
+              "id": "spring-2027-course-4-image",
+              "title": "Sample handwritten notes",
+              "category": "Handwritten cheat sheets",
+              "kind": "image",
+              "src": "assets/coursework/sample-handwritten.png",
+              "sample": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fall-2026",
+      "label": "Fall 2026",
+      "level": "Senior",
+      "courses": [
+        {
+          "id": "fall-2026-course-1",
+          "code": "ME 132",
+          "title": "Dynamic Systems & Feedback",
+          "sample": false,
+          "status": "in progress",
+          "description": "Sample: add a brief course description and the topics you explored. These resources demonstrate the document viewer and are not actual coursework submissions.",
+          "instructor": "Placeholder: instructor to add",
+          "resources": [
+            {
+              "id": "fall-2026-course-1-notes",
+              "title": "Sample typed reference sheet",
+              "category": "Reference sheets",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-notes.pdf",
+              "sample": true
+            },
+            {
+              "id": "fall-2026-course-1-image",
+              "title": "Sample handwritten notes",
+              "category": "Handwritten cheat sheets",
+              "kind": "image",
+              "src": "assets/coursework/sample-handwritten.png",
+              "sample": true
+            },
+            {
+              "id": "fall-2026-course-1-presentation",
+              "title": "Sample presentation",
+              "category": "Presentations",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-presentation.pdf",
+              "sample": true,
+              "original": "assets/coursework/sample-presentation.pptx"
+            },
+            {
+              "id": "fall-2026-course-1-report",
+              "title": "Sample project report",
+              "category": "Project reports",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-report.pdf",
+              "sample": true
+            }
+          ]
+        },
+        {
+          "id": "fall-2026-course-2",
+          "code": "EECS C106A",
+          "title": "Introduction to Robotics",
+          "sample": false,
+          "status": "in progress",
+          "description": "Sample: add a brief course description and the topics you explored. These resources demonstrate the document viewer and are not actual coursework submissions.",
+          "instructor": "Placeholder: instructor to add",
+          "resources": [
+            {
+              "id": "fall-2026-course-2-notes",
+              "title": "Sample typed reference sheet",
+              "category": "Reference sheets",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-notes.pdf",
+              "sample": true
+            },
+            {
+              "id": "fall-2026-course-2-image",
+              "title": "Sample handwritten notes",
+              "category": "Handwritten cheat sheets",
+              "kind": "image",
+              "src": "assets/coursework/sample-handwritten.png",
+              "sample": true
+            }
+          ]
+        },
+        {
+          "id": "fall-2026-course-3",
+          "code": "SAMPLE 03",
+          "title": "Sample: Engineering elective",
+          "sample": true,
+          "status": "in progress",
+          "description": "Sample: add a brief course description and the topics you explored. These resources demonstrate the document viewer and are not actual coursework submissions.",
+          "instructor": "Placeholder: instructor to add",
+          "resources": [
+            {
+              "id": "fall-2026-course-3-notes",
+              "title": "Sample typed reference sheet",
+              "category": "Reference sheets",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-notes.pdf",
+              "sample": true
+            },
+            {
+              "id": "fall-2026-course-3-image",
+              "title": "Sample handwritten notes",
+              "category": "Handwritten cheat sheets",
+              "kind": "image",
+              "src": "assets/coursework/sample-handwritten.png",
+              "sample": true
+            }
+          ]
+        },
+        {
+          "id": "fall-2026-course-4",
+          "code": "SAMPLE 04",
+          "title": "Sample: Breadth course",
+          "sample": true,
+          "status": "in progress",
+          "description": "Sample: add a brief course description and the topics you explored. These resources demonstrate the document viewer and are not actual coursework submissions.",
+          "instructor": "Placeholder: instructor to add",
+          "resources": [
+            {
+              "id": "fall-2026-course-4-notes",
+              "title": "Sample typed reference sheet",
+              "category": "Reference sheets",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-notes.pdf",
+              "sample": true
+            },
+            {
+              "id": "fall-2026-course-4-image",
+              "title": "Sample handwritten notes",
+              "category": "Handwritten cheat sheets",
+              "kind": "image",
+              "src": "assets/coursework/sample-handwritten.png",
+              "sample": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spring-2026",
+      "label": "Spring 2026",
+      "level": "Junior",
+      "courses": [
+        {
+          "id": "spring-2026-course-1",
+          "code": "SAMPLE 01",
+          "title": "Sample: Mechanical design",
+          "sample": true,
+          "status": "completed",
+          "description": "Sample: add a brief course description and the topics you explored. These resources demonstrate the document viewer and are not actual coursework submissions.",
+          "instructor": "Placeholder: instructor to add",
+          "resources": [
+            {
+              "id": "spring-2026-course-1-notes",
+              "title": "Sample typed reference sheet",
+              "category": "Reference sheets",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-notes.pdf",
+              "sample": true
+            },
+            {
+              "id": "spring-2026-course-1-image",
+              "title": "Sample handwritten notes",
+              "category": "Handwritten cheat sheets",
+              "kind": "image",
+              "src": "assets/coursework/sample-handwritten.png",
+              "sample": true
+            },
+            {
+              "id": "spring-2026-course-1-presentation",
+              "title": "Sample presentation",
+              "category": "Presentations",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-presentation.pdf",
+              "sample": true,
+              "original": "assets/coursework/sample-presentation.pptx"
+            },
+            {
+              "id": "spring-2026-course-1-report",
+              "title": "Sample project report",
+              "category": "Project reports",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-report.pdf",
+              "sample": true
+            }
+          ]
+        },
+        {
+          "id": "spring-2026-course-2",
+          "code": "SAMPLE 02",
+          "title": "Sample: Thermal systems",
+          "sample": true,
+          "status": "completed",
+          "description": "Sample: add a brief course description and the topics you explored. These resources demonstrate the document viewer and are not actual coursework submissions.",
+          "instructor": "Placeholder: instructor to add",
+          "resources": [
+            {
+              "id": "spring-2026-course-2-notes",
+              "title": "Sample typed reference sheet",
+              "category": "Reference sheets",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-notes.pdf",
+              "sample": true
+            },
+            {
+              "id": "spring-2026-course-2-image",
+              "title": "Sample handwritten notes",
+              "category": "Handwritten cheat sheets",
+              "kind": "image",
+              "src": "assets/coursework/sample-handwritten.png",
+              "sample": true
+            }
+          ]
+        },
+        {
+          "id": "spring-2026-course-3",
+          "code": "SAMPLE 03",
+          "title": "Sample: Manufacturing",
+          "sample": true,
+          "status": "completed",
+          "description": "Sample: add a brief course description and the topics you explored. These resources demonstrate the document viewer and are not actual coursework submissions.",
+          "instructor": "Placeholder: instructor to add",
+          "resources": [
+            {
+              "id": "spring-2026-course-3-notes",
+              "title": "Sample typed reference sheet",
+              "category": "Reference sheets",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-notes.pdf",
+              "sample": true
+            },
+            {
+              "id": "spring-2026-course-3-image",
+              "title": "Sample handwritten notes",
+              "category": "Handwritten cheat sheets",
+              "kind": "image",
+              "src": "assets/coursework/sample-handwritten.png",
+              "sample": true
+            }
+          ]
+        },
+        {
+          "id": "spring-2026-course-4",
+          "code": "SAMPLE 04",
+          "title": "Sample: Technical elective",
+          "sample": true,
+          "status": "completed",
+          "description": "Sample: add a brief course description and the topics you explored. These resources demonstrate the document viewer and are not actual coursework submissions.",
+          "instructor": "Placeholder: instructor to add",
+          "resources": [
+            {
+              "id": "spring-2026-course-4-notes",
+              "title": "Sample typed reference sheet",
+              "category": "Reference sheets",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-notes.pdf",
+              "sample": true
+            },
+            {
+              "id": "spring-2026-course-4-image",
+              "title": "Sample handwritten notes",
+              "category": "Handwritten cheat sheets",
+              "kind": "image",
+              "src": "assets/coursework/sample-handwritten.png",
+              "sample": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fall-2025",
+      "label": "Fall 2025",
+      "level": "Junior",
+      "courses": [
+        {
+          "id": "fall-2025-course-1",
+          "code": "SAMPLE 01",
+          "title": "Sample: Dynamics",
+          "sample": true,
+          "status": "completed",
+          "description": "Sample: add a brief course description and the topics you explored. These resources demonstrate the document viewer and are not actual coursework submissions.",
+          "instructor": "Placeholder: instructor to add",
+          "resources": [
+            {
+              "id": "fall-2025-course-1-notes",
+              "title": "Sample typed reference sheet",
+              "category": "Reference sheets",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-notes.pdf",
+              "sample": true
+            },
+            {
+              "id": "fall-2025-course-1-image",
+              "title": "Sample handwritten notes",
+              "category": "Handwritten cheat sheets",
+              "kind": "image",
+              "src": "assets/coursework/sample-handwritten.png",
+              "sample": true
+            },
+            {
+              "id": "fall-2025-course-1-presentation",
+              "title": "Sample presentation",
+              "category": "Presentations",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-presentation.pdf",
+              "sample": true,
+              "original": "assets/coursework/sample-presentation.pptx"
+            },
+            {
+              "id": "fall-2025-course-1-report",
+              "title": "Sample project report",
+              "category": "Project reports",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-report.pdf",
+              "sample": true
+            }
+          ]
+        },
+        {
+          "id": "fall-2025-course-2",
+          "code": "SAMPLE 02",
+          "title": "Sample: Fluid mechanics",
+          "sample": true,
+          "status": "completed",
+          "description": "Sample: add a brief course description and the topics you explored. These resources demonstrate the document viewer and are not actual coursework submissions.",
+          "instructor": "Placeholder: instructor to add",
+          "resources": [
+            {
+              "id": "fall-2025-course-2-notes",
+              "title": "Sample typed reference sheet",
+              "category": "Reference sheets",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-notes.pdf",
+              "sample": true
+            },
+            {
+              "id": "fall-2025-course-2-image",
+              "title": "Sample handwritten notes",
+              "category": "Handwritten cheat sheets",
+              "kind": "image",
+              "src": "assets/coursework/sample-handwritten.png",
+              "sample": true
+            }
+          ]
+        },
+        {
+          "id": "fall-2025-course-3",
+          "code": "SAMPLE 03",
+          "title": "Sample: Materials",
+          "sample": true,
+          "status": "completed",
+          "description": "Sample: add a brief course description and the topics you explored. These resources demonstrate the document viewer and are not actual coursework submissions.",
+          "instructor": "Placeholder: instructor to add",
+          "resources": [
+            {
+              "id": "fall-2025-course-3-notes",
+              "title": "Sample typed reference sheet",
+              "category": "Reference sheets",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-notes.pdf",
+              "sample": true
+            },
+            {
+              "id": "fall-2025-course-3-image",
+              "title": "Sample handwritten notes",
+              "category": "Handwritten cheat sheets",
+              "kind": "image",
+              "src": "assets/coursework/sample-handwritten.png",
+              "sample": true
+            }
+          ]
+        },
+        {
+          "id": "fall-2025-course-4",
+          "code": "SAMPLE 04",
+          "title": "Sample: Engineering analysis",
+          "sample": true,
+          "status": "completed",
+          "description": "Sample: add a brief course description and the topics you explored. These resources demonstrate the document viewer and are not actual coursework submissions.",
+          "instructor": "Placeholder: instructor to add",
+          "resources": [
+            {
+              "id": "fall-2025-course-4-notes",
+              "title": "Sample typed reference sheet",
+              "category": "Reference sheets",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-notes.pdf",
+              "sample": true
+            },
+            {
+              "id": "fall-2025-course-4-image",
+              "title": "Sample handwritten notes",
+              "category": "Handwritten cheat sheets",
+              "kind": "image",
+              "src": "assets/coursework/sample-handwritten.png",
+              "sample": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spring-2025",
+      "label": "Spring 2025",
+      "level": "Sophomore",
+      "courses": [
+        {
+          "id": "spring-2025-course-1",
+          "code": "SAMPLE 01",
+          "title": "Sample: Solid mechanics",
+          "sample": true,
+          "status": "completed",
+          "description": "Sample: add a brief course description and the topics you explored. These resources demonstrate the document viewer and are not actual coursework submissions.",
+          "instructor": "Placeholder: instructor to add",
+          "resources": [
+            {
+              "id": "spring-2025-course-1-notes",
+              "title": "Sample typed reference sheet",
+              "category": "Reference sheets",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-notes.pdf",
+              "sample": true
+            },
+            {
+              "id": "spring-2025-course-1-image",
+              "title": "Sample handwritten notes",
+              "category": "Handwritten cheat sheets",
+              "kind": "image",
+              "src": "assets/coursework/sample-handwritten.png",
+              "sample": true
+            },
+            {
+              "id": "spring-2025-course-1-presentation",
+              "title": "Sample presentation",
+              "category": "Presentations",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-presentation.pdf",
+              "sample": true,
+              "original": "assets/coursework/sample-presentation.pptx"
+            },
+            {
+              "id": "spring-2025-course-1-report",
+              "title": "Sample project report",
+              "category": "Project reports",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-report.pdf",
+              "sample": true
+            }
+          ]
+        },
+        {
+          "id": "spring-2025-course-2",
+          "code": "SAMPLE 02",
+          "title": "Sample: Differential equations",
+          "sample": true,
+          "status": "completed",
+          "description": "Sample: add a brief course description and the topics you explored. These resources demonstrate the document viewer and are not actual coursework submissions.",
+          "instructor": "Placeholder: instructor to add",
+          "resources": [
+            {
+              "id": "spring-2025-course-2-notes",
+              "title": "Sample typed reference sheet",
+              "category": "Reference sheets",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-notes.pdf",
+              "sample": true
+            },
+            {
+              "id": "spring-2025-course-2-image",
+              "title": "Sample handwritten notes",
+              "category": "Handwritten cheat sheets",
+              "kind": "image",
+              "src": "assets/coursework/sample-handwritten.png",
+              "sample": true
+            }
+          ]
+        },
+        {
+          "id": "spring-2025-course-3",
+          "code": "SAMPLE 03",
+          "title": "Sample: Engineering design",
+          "sample": true,
+          "status": "completed",
+          "description": "Sample: add a brief course description and the topics you explored. These resources demonstrate the document viewer and are not actual coursework submissions.",
+          "instructor": "Placeholder: instructor to add",
+          "resources": [
+            {
+              "id": "spring-2025-course-3-notes",
+              "title": "Sample typed reference sheet",
+              "category": "Reference sheets",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-notes.pdf",
+              "sample": true
+            },
+            {
+              "id": "spring-2025-course-3-image",
+              "title": "Sample handwritten notes",
+              "category": "Handwritten cheat sheets",
+              "kind": "image",
+              "src": "assets/coursework/sample-handwritten.png",
+              "sample": true
+            }
+          ]
+        },
+        {
+          "id": "spring-2025-course-4",
+          "code": "SAMPLE 04",
+          "title": "Sample: Breadth course",
+          "sample": true,
+          "status": "completed",
+          "description": "Sample: add a brief course description and the topics you explored. These resources demonstrate the document viewer and are not actual coursework submissions.",
+          "instructor": "Placeholder: instructor to add",
+          "resources": [
+            {
+              "id": "spring-2025-course-4-notes",
+              "title": "Sample typed reference sheet",
+              "category": "Reference sheets",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-notes.pdf",
+              "sample": true
+            },
+            {
+              "id": "spring-2025-course-4-image",
+              "title": "Sample handwritten notes",
+              "category": "Handwritten cheat sheets",
+              "kind": "image",
+              "src": "assets/coursework/sample-handwritten.png",
+              "sample": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fall-2024",
+      "label": "Fall 2024",
+      "level": "Sophomore",
+      "courses": [
+        {
+          "id": "fall-2024-course-1",
+          "code": "SAMPLE 01",
+          "title": "Sample: Statics",
+          "sample": true,
+          "status": "completed",
+          "description": "Sample: add a brief course description and the topics you explored. These resources demonstrate the document viewer and are not actual coursework submissions.",
+          "instructor": "Placeholder: instructor to add",
+          "resources": [
+            {
+              "id": "fall-2024-course-1-notes",
+              "title": "Sample typed reference sheet",
+              "category": "Reference sheets",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-notes.pdf",
+              "sample": true
+            },
+            {
+              "id": "fall-2024-course-1-image",
+              "title": "Sample handwritten notes",
+              "category": "Handwritten cheat sheets",
+              "kind": "image",
+              "src": "assets/coursework/sample-handwritten.png",
+              "sample": true
+            },
+            {
+              "id": "fall-2024-course-1-presentation",
+              "title": "Sample presentation",
+              "category": "Presentations",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-presentation.pdf",
+              "sample": true,
+              "original": "assets/coursework/sample-presentation.pptx"
+            },
+            {
+              "id": "fall-2024-course-1-report",
+              "title": "Sample project report",
+              "category": "Project reports",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-report.pdf",
+              "sample": true
+            }
+          ]
+        },
+        {
+          "id": "fall-2024-course-2",
+          "code": "SAMPLE 02",
+          "title": "Sample: Linear algebra",
+          "sample": true,
+          "status": "completed",
+          "description": "Sample: add a brief course description and the topics you explored. These resources demonstrate the document viewer and are not actual coursework submissions.",
+          "instructor": "Placeholder: instructor to add",
+          "resources": [
+            {
+              "id": "fall-2024-course-2-notes",
+              "title": "Sample typed reference sheet",
+              "category": "Reference sheets",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-notes.pdf",
+              "sample": true
+            },
+            {
+              "id": "fall-2024-course-2-image",
+              "title": "Sample handwritten notes",
+              "category": "Handwritten cheat sheets",
+              "kind": "image",
+              "src": "assets/coursework/sample-handwritten.png",
+              "sample": true
+            }
+          ]
+        },
+        {
+          "id": "fall-2024-course-3",
+          "code": "SAMPLE 03",
+          "title": "Sample: Programming",
+          "sample": true,
+          "status": "completed",
+          "description": "Sample: add a brief course description and the topics you explored. These resources demonstrate the document viewer and are not actual coursework submissions.",
+          "instructor": "Placeholder: instructor to add",
+          "resources": [
+            {
+              "id": "fall-2024-course-3-notes",
+              "title": "Sample typed reference sheet",
+              "category": "Reference sheets",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-notes.pdf",
+              "sample": true
+            },
+            {
+              "id": "fall-2024-course-3-image",
+              "title": "Sample handwritten notes",
+              "category": "Handwritten cheat sheets",
+              "kind": "image",
+              "src": "assets/coursework/sample-handwritten.png",
+              "sample": true
+            }
+          ]
+        },
+        {
+          "id": "fall-2024-course-4",
+          "code": "SAMPLE 04",
+          "title": "Sample: Breadth course",
+          "sample": true,
+          "status": "completed",
+          "description": "Sample: add a brief course description and the topics you explored. These resources demonstrate the document viewer and are not actual coursework submissions.",
+          "instructor": "Placeholder: instructor to add",
+          "resources": [
+            {
+              "id": "fall-2024-course-4-notes",
+              "title": "Sample typed reference sheet",
+              "category": "Reference sheets",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-notes.pdf",
+              "sample": true
+            },
+            {
+              "id": "fall-2024-course-4-image",
+              "title": "Sample handwritten notes",
+              "category": "Handwritten cheat sheets",
+              "kind": "image",
+              "src": "assets/coursework/sample-handwritten.png",
+              "sample": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spring-2024",
+      "label": "Spring 2024",
+      "level": "Freshman",
+      "courses": [
+        {
+          "id": "spring-2024-course-1",
+          "code": "SAMPLE 01",
+          "title": "Sample: Physics",
+          "sample": true,
+          "status": "completed",
+          "description": "Sample: add a brief course description and the topics you explored. These resources demonstrate the document viewer and are not actual coursework submissions.",
+          "instructor": "Placeholder: instructor to add",
+          "resources": [
+            {
+              "id": "spring-2024-course-1-notes",
+              "title": "Sample typed reference sheet",
+              "category": "Reference sheets",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-notes.pdf",
+              "sample": true
+            },
+            {
+              "id": "spring-2024-course-1-image",
+              "title": "Sample handwritten notes",
+              "category": "Handwritten cheat sheets",
+              "kind": "image",
+              "src": "assets/coursework/sample-handwritten.png",
+              "sample": true
+            },
+            {
+              "id": "spring-2024-course-1-presentation",
+              "title": "Sample presentation",
+              "category": "Presentations",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-presentation.pdf",
+              "sample": true,
+              "original": "assets/coursework/sample-presentation.pptx"
+            },
+            {
+              "id": "spring-2024-course-1-report",
+              "title": "Sample project report",
+              "category": "Project reports",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-report.pdf",
+              "sample": true
+            }
+          ]
+        },
+        {
+          "id": "spring-2024-course-2",
+          "code": "SAMPLE 02",
+          "title": "Sample: Calculus",
+          "sample": true,
+          "status": "completed",
+          "description": "Sample: add a brief course description and the topics you explored. These resources demonstrate the document viewer and are not actual coursework submissions.",
+          "instructor": "Placeholder: instructor to add",
+          "resources": [
+            {
+              "id": "spring-2024-course-2-notes",
+              "title": "Sample typed reference sheet",
+              "category": "Reference sheets",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-notes.pdf",
+              "sample": true
+            },
+            {
+              "id": "spring-2024-course-2-image",
+              "title": "Sample handwritten notes",
+              "category": "Handwritten cheat sheets",
+              "kind": "image",
+              "src": "assets/coursework/sample-handwritten.png",
+              "sample": true
+            }
+          ]
+        },
+        {
+          "id": "spring-2024-course-3",
+          "code": "SAMPLE 03",
+          "title": "Sample: Engineering foundations",
+          "sample": true,
+          "status": "completed",
+          "description": "Sample: add a brief course description and the topics you explored. These resources demonstrate the document viewer and are not actual coursework submissions.",
+          "instructor": "Placeholder: instructor to add",
+          "resources": [
+            {
+              "id": "spring-2024-course-3-notes",
+              "title": "Sample typed reference sheet",
+              "category": "Reference sheets",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-notes.pdf",
+              "sample": true
+            },
+            {
+              "id": "spring-2024-course-3-image",
+              "title": "Sample handwritten notes",
+              "category": "Handwritten cheat sheets",
+              "kind": "image",
+              "src": "assets/coursework/sample-handwritten.png",
+              "sample": true
+            }
+          ]
+        },
+        {
+          "id": "spring-2024-course-4",
+          "code": "SAMPLE 04",
+          "title": "Sample: Breadth course",
+          "sample": true,
+          "status": "completed",
+          "description": "Sample: add a brief course description and the topics you explored. These resources demonstrate the document viewer and are not actual coursework submissions.",
+          "instructor": "Placeholder: instructor to add",
+          "resources": [
+            {
+              "id": "spring-2024-course-4-notes",
+              "title": "Sample typed reference sheet",
+              "category": "Reference sheets",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-notes.pdf",
+              "sample": true
+            },
+            {
+              "id": "spring-2024-course-4-image",
+              "title": "Sample handwritten notes",
+              "category": "Handwritten cheat sheets",
+              "kind": "image",
+              "src": "assets/coursework/sample-handwritten.png",
+              "sample": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fall-2023",
+      "label": "Fall 2023",
+      "level": "Freshman",
+      "courses": [
+        {
+          "id": "fall-2023-course-1",
+          "code": "SAMPLE 01",
+          "title": "Sample: Introduction to engineering",
+          "sample": true,
+          "status": "completed",
+          "description": "Sample: add a brief course description and the topics you explored. These resources demonstrate the document viewer and are not actual coursework submissions.",
+          "instructor": "Placeholder: instructor to add",
+          "resources": [
+            {
+              "id": "fall-2023-course-1-notes",
+              "title": "Sample typed reference sheet",
+              "category": "Reference sheets",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-notes.pdf",
+              "sample": true
+            },
+            {
+              "id": "fall-2023-course-1-image",
+              "title": "Sample handwritten notes",
+              "category": "Handwritten cheat sheets",
+              "kind": "image",
+              "src": "assets/coursework/sample-handwritten.png",
+              "sample": true
+            },
+            {
+              "id": "fall-2023-course-1-presentation",
+              "title": "Sample presentation",
+              "category": "Presentations",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-presentation.pdf",
+              "sample": true,
+              "original": "assets/coursework/sample-presentation.pptx"
+            },
+            {
+              "id": "fall-2023-course-1-report",
+              "title": "Sample project report",
+              "category": "Project reports",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-report.pdf",
+              "sample": true
+            }
+          ]
+        },
+        {
+          "id": "fall-2023-course-2",
+          "code": "SAMPLE 02",
+          "title": "Sample: Calculus",
+          "sample": true,
+          "status": "completed",
+          "description": "Sample: add a brief course description and the topics you explored. These resources demonstrate the document viewer and are not actual coursework submissions.",
+          "instructor": "Placeholder: instructor to add",
+          "resources": [
+            {
+              "id": "fall-2023-course-2-notes",
+              "title": "Sample typed reference sheet",
+              "category": "Reference sheets",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-notes.pdf",
+              "sample": true
+            },
+            {
+              "id": "fall-2023-course-2-image",
+              "title": "Sample handwritten notes",
+              "category": "Handwritten cheat sheets",
+              "kind": "image",
+              "src": "assets/coursework/sample-handwritten.png",
+              "sample": true
+            }
+          ]
+        },
+        {
+          "id": "fall-2023-course-3",
+          "code": "SAMPLE 03",
+          "title": "Sample: Chemistry",
+          "sample": true,
+          "status": "completed",
+          "description": "Sample: add a brief course description and the topics you explored. These resources demonstrate the document viewer and are not actual coursework submissions.",
+          "instructor": "Placeholder: instructor to add",
+          "resources": [
+            {
+              "id": "fall-2023-course-3-notes",
+              "title": "Sample typed reference sheet",
+              "category": "Reference sheets",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-notes.pdf",
+              "sample": true
+            },
+            {
+              "id": "fall-2023-course-3-image",
+              "title": "Sample handwritten notes",
+              "category": "Handwritten cheat sheets",
+              "kind": "image",
+              "src": "assets/coursework/sample-handwritten.png",
+              "sample": true
+            }
+          ]
+        },
+        {
+          "id": "fall-2023-course-4",
+          "code": "SAMPLE 04",
+          "title": "Sample: Breadth course",
+          "sample": true,
+          "status": "completed",
+          "description": "Sample: add a brief course description and the topics you explored. These resources demonstrate the document viewer and are not actual coursework submissions.",
+          "instructor": "Placeholder: instructor to add",
+          "resources": [
+            {
+              "id": "fall-2023-course-4-notes",
+              "title": "Sample typed reference sheet",
+              "category": "Reference sheets",
+              "kind": "pdf",
+              "src": "assets/coursework/sample-notes.pdf",
+              "sample": true
+            },
+            {
+              "id": "fall-2023-course-4-image",
+              "title": "Sample handwritten notes",
+              "category": "Handwritten cheat sheets",
+              "kind": "image",
+              "src": "assets/coursework/sample-handwritten.png",
+              "sample": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "afrotc": {
+    "title": "Air Force ROTC",
+    "description": "Placeholder: add a short reflection on your Air Force ROTC experience, leadership, and service. These stock photographs are layout examples, not photographs of your experience.",
+    "photos": [
+      {
+        "id": "af-flight",
+        "src": "assets/afrotc/flight.jpg",
+        "alt": "Stock photograph of an aircraft wing above clouds",
+        "caption": "Stock placeholder · flight",
+        "sample": true,
+        "position": "50% 50%"
+      },
+      {
+        "id": "af-horizon",
+        "src": "assets/afrotc/horizon.jpg",
+        "alt": "Stock landscape photograph of a mountain lake",
+        "caption": "Stock placeholder · landscape",
+        "sample": true,
+        "position": "50% 50%"
+      },
+      {
+        "id": "af-trail",
+        "src": "assets/afrotc/trail.jpg",
+        "alt": "Stock mountain landscape",
+        "caption": "Stock placeholder · outdoors",
+        "sample": true,
+        "position": "50% 50%"
+      },
+      {
+        "id": "af-woodland",
+        "src": "assets/afrotc/woodland.jpg",
+        "alt": "Stock forest photograph",
+        "caption": "Stock placeholder · woodland",
+        "sample": true,
+        "position": "50% 50%"
+      }
+    ]
+  },
+  "nature": {
+    "title": "Nature & Photography",
+    "description": "Placeholder: share a few places and perspectives that inspire you outside the workshop. Replace these stock images with your own photographs.",
+    "photos": [
+      {
+        "id": "nature-mountain",
+        "src": "assets/nature/mountain.jpg",
+        "alt": "Sunlight on a rugged mountain peak",
+        "caption": "Stock placeholder · mountains",
+        "sample": true,
+        "position": "50% 50%"
+      },
+      {
+        "id": "nature-forest",
+        "src": "assets/nature/forest.jpg",
+        "alt": "Light filtering through a green forest",
+        "caption": "Stock placeholder · forest",
+        "sample": true,
+        "position": "50% 50%"
+      },
+      {
+        "id": "nature-lake",
+        "src": "assets/nature/lake.jpg",
+        "alt": "Mountain landscape reflected in a lake",
+        "caption": "Stock placeholder · reflection",
+        "sample": true,
+        "position": "50% 50%"
+      },
+      {
+        "id": "nature-coast",
+        "src": "assets/nature/coast.jpg",
+        "alt": "Ocean coast in evening light",
+        "caption": "Stock placeholder · coast",
+        "sample": true,
+        "position": "50% 50%"
+      }
+    ]
+  },
+  "veterans": {
+    "id": "veterans-history",
+    "title": "Veterans History Project",
+    "year": 2026,
+    "category": "Eagle Scout Service Project",
+    "date": "Date to add",
+    "course": "",
+    "team": "Placeholder: add collaborators and interview participants with permission.",
+    "contributions": "Placeholder: describe your individual role and project scope.",
+    "cover": "assets/veterans-history/archive.jpg",
+    "overview": "Placeholder: tell the story of your Eagle Scout service project and how it preserves veterans’ experiences. The cover is a stock photograph; the documents and media below are illustrative samples.",
+    "blocks": [
+      {
+        "id": "vh-story",
+        "type": "text",
+        "title": "Preserving personal histories",
+        "text": "Placeholder: explain the project’s purpose, your planning process, and how the interviews and historical materials were organized. Add permissions and accessibility transcripts alongside any recordings.",
+        "sample": true
+      },
+      {
+        "id": "vh-document",
+        "type": "document",
+        "title": "Historical documents",
+        "resource": {
+          "id": "vh-doc",
+          "title": "Sample archive document",
+          "category": "Reference sheets",
+          "kind": "pdf",
+          "src": "assets/coursework/sample-report.pdf",
+          "sample": true
+        },
+        "sample": true
+      },
+      {
+        "id": "vh-audio",
+        "type": "audio",
+        "title": "Recording player · sample",
+        "src": "assets/piano/sample-tones.wav",
+        "text": "Synthetic demonstration tones only. Replace with an interview recording and transcript.",
+        "sample": true
+      },
+      {
+        "id": "vh-video",
+        "type": "video",
+        "title": "Video player · sample",
+        "src": "assets/projects/2026/spherical-wrist/sample-motion.mp4",
+        "text": "Synthetic motion graphic only. Replace with a project video.",
+        "sample": true
+      }
+    ]
+  },
+  "piano": {
+    "cover": "assets/piano/piano.jpg",
+    "description": "Placeholder: a collection of selected performances. The cover is a stock photograph. The demonstration recording below contains original synthetic tones, not a performance by Kevin.",
+    "performances": [
+      {
+        "id": "sample-performance",
+        "title": "Sample: Player demonstration",
+        "composer": "Original synthetic demonstration",
+        "date": "Performance date to add",
+        "description": "A short original tone sequence for testing audio playback. Replace with a piece you performed, its composer, date, and recording.",
+        "audio": "assets/piano/sample-tones.wav",
+        "video": "assets/projects/2026/spherical-wrist/sample-motion.mp4",
+        "sample": true
+      }
+    ]
+  },
+  "contact": {
+    "email": "kevin.yi@example.com",
+    "phone": "+1 (555) 010-2027",
+    "linkedin": "https://www.linkedin.com/",
+    "youtube": "https://www.youtube.com/",
+    "sample": true
+  }
+}

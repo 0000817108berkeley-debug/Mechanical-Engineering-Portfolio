@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img">
+    <defs><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#6b8193" stroke-opacity=".09"/></pattern>
+    <linearGradient id="metal" x2="1" y2="1"><stop stop-color="#8a9eaa"/><stop offset=".45" stop-color="#435662"/><stop offset="1" stop-color="#243542"/></linearGradient>
+    <linearGradient id="dark" x2=".8" y2="1"><stop stop-color="#526575"/><stop offset="1" stop-color="#1c2c38"/></linearGradient></defs>
+    <rect width="600" height="600" fill="#151e28"/><rect width="600" height="600" fill="url(#grid)"/>
+    <g fill="none" stroke="#6b8193" stroke-width="1" opacity=".3"><path d="M36 60V36H60M540 36h24v24M36 540v24h24M540 564h24v-24"/><path d="M300 72v456M72 300h456" stroke-dasharray="3 10"/></g>
+    <g stroke="#91c5df" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M104 376l115-54 296 0-115 54Z" fill="#203441"/><path d="M104 376v19h296v-19l115-54v20l-115 53" fill="#172a36"/><path d="M104 374l74-118h148l74 118M104 374h296M178 256l74 118 74-118M178 256v118m148-118v118" fill="none" stroke-width="8"/><path d="M219 320l74-118h148l74 118M293 202l74 118 74-118M178 256l115-54m33 54 115-54" fill="none" stroke-width="7"/><path d="M102 425h300m-300-8v16m300-16v16" stroke-width="1"/></g>
+    <text x="38" y="548" font-family="monospace" font-size="10" letter-spacing="2" fill="#8a9dab">2024 / TRUSS-STRUCTURE</text>
+    <text x="562" y="548" text-anchor="end" font-family="monospace" font-size="10" fill="#7b8c98">ILLUSTRATION</text></svg>

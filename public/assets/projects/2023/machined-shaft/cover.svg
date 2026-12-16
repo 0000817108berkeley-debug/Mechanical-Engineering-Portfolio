@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img">
+    <defs><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#6b8193" stroke-opacity=".09"/></pattern>
+    <linearGradient id="metal" x2="1" y2="1"><stop stop-color="#8a9eaa"/><stop offset=".45" stop-color="#435662"/><stop offset="1" stop-color="#243542"/></linearGradient>
+    <linearGradient id="dark" x2=".8" y2="1"><stop stop-color="#526575"/><stop offset="1" stop-color="#1c2c38"/></linearGradient></defs>
+    <rect width="600" height="600" fill="#18252b"/><rect width="600" height="600" fill="url(#grid)"/>
+    <g fill="none" stroke="#6b8193" stroke-width="1" opacity=".3"><path d="M36 60V36H60M540 36h24v24M36 540v24h24M540 564h24v-24"/><path d="M300 72v456M72 300h456" stroke-dasharray="3 10"/></g>
+    <g stroke="#a8c6c5" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(-27 300 300)"><path d="M142 258h78v-28h155v28h76v84h-76v28H220v-28h-78Z" fill="url(#metal)"/><ellipse cx="142" cy="300" rx="22" ry="42" fill="#233a48"/><ellipse cx="451" cy="300" rx="22" ry="42" fill="#536b7a"/><ellipse cx="451" cy="300" rx="10" ry="21" fill="#142733"/><path d="M220 230v140m155-140v140m-140-135v130m125-130v130"/><path d="M140 300h315" stroke-dasharray="6 4" stroke-width="1"/></g></g>
+    <text x="38" y="548" font-family="monospace" font-size="10" letter-spacing="2" fill="#8a9dab">2023 / MACHINED-SHAFT</text>
+    <text x="562" y="548" text-anchor="end" font-family="monospace" font-size="10" fill="#7b8c98">ILLUSTRATION</text></svg>

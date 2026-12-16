@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img">
+    <defs><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#6b8193" stroke-opacity=".09"/></pattern>
+    <linearGradient id="metal" x2="1" y2="1"><stop stop-color="#8a9eaa"/><stop offset=".45" stop-color="#435662"/><stop offset="1" stop-color="#243542"/></linearGradient>
+    <linearGradient id="dark" x2=".8" y2="1"><stop stop-color="#526575"/><stop offset="1" stop-color="#1c2c38"/></linearGradient></defs>
+    <rect width="600" height="600" fill="#18252b"/><rect width="600" height="600" fill="url(#grid)"/>
+    <g fill="none" stroke="#6b8193" stroke-width="1" opacity=".3"><path d="M36 60V36H60M540 36h24v24M36 540v24h24M540 564h24v-24"/><path d="M300 72v456M72 300h456" stroke-dasharray="3 10"/></g>
+    <g stroke="#a8c6c5" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="300" cy="456" rx="156" ry="28" fill="#0d141c" stroke="none"/>
+<path d="M154 325l119-68 185 106-119 70Z" fill="url(#metal)"/>
+<path d="M154 325v67l185 107v-66Z" fill="url(#dark)"/><path d="M339 433l119-70v67l-119 69Z" fill="#213845"/>
+<path d="M178 330l96-52 159 88-95 55Z" fill="#152b36"/>
+<path d="M178 330v27l160 89v-25M338 446l95-55v-25" fill="none"/>
+<path d="M154 211l119-68 185 106-119 70Z" fill="url(#metal)"/><path d="M154 211v15l185 107v-14M339 333l119-69v-15" fill="#334c5e"/>
+<path d="M184 212l89-50 154 89-89 50Z" fill="none"/>
+<path d="M172 238v72M273 176v72M438 275v72M338 333v72" stroke-dasharray="4 5"/>
+<circle cx="223" cy="399" r="14" transform="skewY(29) translate(0 -120)" fill="#16232e"/>
+<path d="M372 425v27m15-36v27m15-36v27" stroke-width="6"/>
+<text x="93" y="120" font-family="monospace" font-size="11" stroke="none" fill="#91c5df">EXPLODED ASSEMBLY</text></g>
+    <text x="38" y="548" font-family="monospace" font-size="10" letter-spacing="2" fill="#8a9dab">2026 / SDR-ENCLOSURE</text>
+    <text x="562" y="548" text-anchor="end" font-family="monospace" font-size="10" fill="#7b8c98">ILLUSTRATION</text></svg>
