@@ -553,6 +553,22 @@ export async function handleRequest(
       request.method === "GET" ? request.headers.get("Range") : null;
     if (rangeHeader) {
       const metadata = await env.BUCKET.head(objectKey);
+      // Cache preconditions precede Range, including an unsatisfiable range.
+      // Reuse its metadata read instead of fetching an unused object body.
+      if (
+        metadata &&
+        matchesIfNoneMatch(
+          request.headers.get("If-None-Match"),
+          metadata.httpEtag ?? "",
+        )
+      ) {
+        const headers = new Headers({
+          "Cache-Control": "public, max-age=31536000, immutable",
+          "Content-Length": String(metadata.size),
+        });
+        if (metadata.httpEtag) headers.set("ETag", metadata.httpEtag);
+        return new Response(null, { status: 304, headers });
+      }
       const match = /^bytes=(\d*)-(\d*)$/.exec(rangeHeader.trim());
       const ifRange = request.headers.get("If-Range");
       if (metadata && match && (!ifRange || ifRange === metadata.httpEtag)) {
@@ -594,8 +610,10 @@ export async function handleRequest(
           request.headers.get("If-None-Match"),
           object.httpEtag,
         )
-      )
+      ) {
+        void object.body.cancel().catch(() => undefined);
         return new Response(null, { status: 304, headers });
+      }
       headers.set("Accept-Ranges", "bytes");
       if (requestedRange) {
         headers.set(

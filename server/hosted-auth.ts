@@ -37,14 +37,15 @@ export async function digest(value: string) {
   );
 }
 export function json(value: unknown, status = 200, extra: HeadersInit = {}) {
+  const headers = new Headers({
+    "Content-Type": "application/json; charset=utf-8",
+    "Cache-Control": "private, no-store",
+    "X-Content-Type-Options": "nosniff",
+  });
+  new Headers(extra).forEach((value, name) => headers.set(name, value));
   return new Response(JSON.stringify(value), {
     status,
-    headers: {
-      "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": "private, no-store",
-      "X-Content-Type-Options": "nosniff",
-      ...Object.fromEntries(new Headers(extra)),
-    },
+    headers,
   });
 }
 export class HttpError extends Error {

@@ -429,6 +429,41 @@ test("conditional portfolio and R2 reads weakly match proxy tags, lists and wild
     });
     assert.equal(cachedRange.status, 304);
     assert.equal(cachedRange.body, null);
+    let objectReads = 0;
+    const get = f.env.BUCKET.get;
+    f.env.BUCKET.get = (...args) => {
+      objectReads++;
+      return get(...args);
+    };
+    for (const condition of ['W/"asset,revision-1"', "*"]) {
+      const cachedInvalidRange = await f.request(mediaRoute, {
+        headers: {
+          ...publicHeaders,
+          Range: "bytes=99999-",
+          "If-None-Match": condition,
+        },
+      });
+      assert.equal(cachedInvalidRange.status, 304);
+      assert.equal(cachedInvalidRange.body, null);
+      assert.equal(
+        cachedInvalidRange.headers.get("ETag"),
+        '"asset,revision-1"',
+      );
+      allowsAnonymousRead(cachedInvalidRange);
+    }
+    assert.equal(
+      objectReads,
+      0,
+      "A matching cache precondition requires no R2 body read.",
+    );
+    const staleInvalidRange = await f.request(mediaRoute, {
+      headers: {
+        ...publicHeaders,
+        Range: "bytes=99999-",
+        "If-None-Match": '"stale"',
+      },
+    });
+    assert.equal(staleInvalidRange.status, 416);
     const absent = await f.request(
       assetRoute + "uploads/000000000000000000000000.pdf",
       { headers: { ...publicHeaders, "If-None-Match": "*" } },

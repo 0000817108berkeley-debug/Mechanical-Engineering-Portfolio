@@ -1,7 +1,9 @@
 import { defineConfig } from "@playwright/test";
+import { browserTestURL } from "./tests/browser-server";
 
 export default defineConfig({
   testDir: "./tests",
+  globalSetup: "./tests/browser-server.ts",
   outputDir: "./test-results/engines",
   testMatch: /engines\.spec\.ts/,
   workers: 1,
@@ -9,7 +11,7 @@ export default defineConfig({
   expect: { timeout: 10_000 },
   reporter: "list",
   use: {
-    baseURL: process.env.PORTFOLIO_TEST_URL || "http://127.0.0.1:5173",
+    baseURL: browserTestURL(),
     headless: true,
     reducedMotion: "reduce",
     screenshot: "only-on-failure",

@@ -4,8 +4,47 @@ import { readFile } from "node:fs/promises";
 import { hash } from "bcryptjs";
 import { chromium, type Page } from "@playwright/test";
 import worker, { handleRequest } from "./hosted";
-import { digest, now } from "./hosted-auth";
+import { digest, json, now } from "./hosted-auth";
 import { hostedFixture } from "./hosted-test-fixture";
+
+test("JSON responses override headers case-insensitively without weakening private auth responses", async () => {
+  const overrides: HeadersInit[] = [
+    { "Cache-Control": "public, no-cache" },
+    { "cache-control": "public, no-cache" },
+    new Headers({ "CACHE-CONTROL": "public, no-cache" }),
+  ];
+  for (const extra of overrides) {
+    const response = json({ saved: true }, 200, extra);
+    assert.equal(response.headers.get("Cache-Control"), "public, no-cache");
+    assert.equal(
+      response.headers.get("Content-Type"),
+      "application/json; charset=utf-8",
+    );
+    assert.equal(response.headers.get("X-Content-Type-Options"), "nosniff");
+  }
+  const f = await hostedFixture();
+  try {
+    const portfolio = await f.request("/api/portfolio");
+    assert.equal(portfolio.headers.get("Cache-Control"), "public, no-cache");
+    await portfolio.body?.cancel();
+    const auth = await f.login();
+    assert.equal(auth.response.status, 200);
+    assert.equal(
+      auth.response.headers.get("Cache-Control"),
+      "private, no-store",
+    );
+    assert.match(
+      auth.response.headers.get("Set-Cookie")!,
+      /HttpOnly; Secure; SameSite=Strict/,
+    );
+    const session = await f.request("/api/auth/session", {
+      headers: { Cookie: auth.cookie },
+    });
+    assert.equal(session.headers.get("Cache-Control"), "private, no-store");
+  } finally {
+    f.close();
+  }
+});
 
 test("hosted mutations require owner session, exact origin and CSRF; saves use revisions and logout invalidates", async () => {
   const f = await hostedFixture();

@@ -95,7 +95,7 @@ await writeFile(
           binding: hosting.d1,
           database_name: "portfolio-local",
           database_id: "00000000-0000-4000-8000-000000000000",
-          migrations_dir: "../../drizzle",
+          migrations_dir: "../.openai/drizzle",
         },
       ],
       r2_buckets: [{ binding: hosting.r2, bucket_name: "portfolio-local" }],

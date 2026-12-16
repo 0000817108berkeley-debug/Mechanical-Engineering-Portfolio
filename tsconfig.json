@@ -18,5 +18,12 @@
     "noFallthroughCasesInSwitch": true,
     "types": ["vite/client", "node"]
   },
-  "include": ["src", "server", "build", "vite.config.ts"]
+  "include": [
+    "src",
+    "server",
+    "build",
+    "vite.config.ts",
+    "playwright*.config.ts",
+    "tests/browser-server.ts"
+  ]
 }
