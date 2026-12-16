@@ -17,9 +17,14 @@ import type { HostedEnv } from "./hosted-types";
 import { applyPortfolioDocumentHead } from "../src/page-metadata";
 
 declare const __PORTFOLIO_DOCUMENT__: string;
+declare const __PORTFOLIO_ASSET_LENGTHS__: Record<string, number> | undefined;
 const productionDocument =
   typeof __PORTFOLIO_DOCUMENT__ === "string"
     ? __PORTFOLIO_DOCUMENT__
+    : undefined;
+const bundledAssetLengths =
+  typeof __PORTFOLIO_ASSET_LENGTHS__ === "object"
+    ? __PORTFOLIO_ASSET_LENGTHS__
     : undefined;
 
 const MIME: Record<string, string> = {
@@ -139,17 +144,33 @@ function bundledRangeResponse(request: Request, response: Response) {
   const range = request.headers.get("Range");
   const length = response.headers.get("Content-Length");
   const encoding = response.headers.get("Content-Encoding");
-  if (
-    !range ||
-    !length ||
-    !/^\d+$/.test(length) ||
-    (encoding && encoding !== "identity")
-  )
+  if (encoding && encoding !== "identity") return response;
+  // This is reached only after the R2 lookup and validated bundled fallback.
+  // An explicit upstream header always wins over the deployment's size map.
+  const size =
+    length === null
+      ? bundledAssetLengths?.[decodeURIComponent(new URL(request.url).pathname)]
+      : /^\d+$/.test(length)
+        ? Number(length)
+        : undefined;
+  if (size === undefined || !Number.isSafeInteger(size) || size < 0)
     return response;
-  const size = Number(length);
-  if (!Number.isSafeInteger(size)) return response;
+  const fullResponse = () => {
+    if (length !== null && response.headers.get("Accept-Ranges") === "bytes")
+      return response;
+    const headers = new Headers(response.headers);
+    headers.set("Accept-Ranges", "bytes");
+    if (length === null) headers.set("Content-Length", String(size));
+    // Preserve the original body/known-length stream on complete responses.
+    return new Response(response.body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers,
+    });
+  };
+  if (!range) return fullResponse();
   const match = /^bytes=(\d*)-(\d*)$/.exec(range.trim());
-  if (!match) return response; // Unsupported/multipart ranges may be ignored.
+  if (!match) return fullResponse(); // Unsupported/multipart ranges may be ignored.
   const ifRange = request.headers.get("If-Range");
   if (ifRange) {
     const modified = Date.parse(response.headers.get("Last-Modified") ?? "");
@@ -160,7 +181,7 @@ function bundledRangeResponse(request: Request, response: Response) {
         Number.isFinite(modified) &&
         Number.isFinite(date) &&
         modified <= date;
-    if (!matches) return response;
+    if (!matches) return fullResponse();
   }
   const start = match[1]
     ? Number(match[1])

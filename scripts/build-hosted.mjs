@@ -1,7 +1,15 @@
 import { build as bundle } from "esbuild";
 import { build as viteBuild } from "vite";
-import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
-import { resolve, dirname, basename } from "node:path";
+import {
+  cp,
+  mkdir,
+  readFile,
+  readdir,
+  rm,
+  stat,
+  writeFile,
+} from "node:fs/promises";
+import { resolve, dirname, basename, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -18,6 +26,22 @@ await viteBuild({
 });
 const documentPath = resolve(output, "client/index.html");
 const documentHtml = await readFile(documentPath, "utf8");
+// The native static binding may omit Content-Length inside the Worker even
+// though its HTTP response later includes it. Record final regular-file sizes
+// so the read-only media bridge can stream precise ranges without buffering.
+const assetRoot = resolve(output, "client/assets");
+const assetLengths = {};
+async function recordAssetLengths(directory) {
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const file = resolve(directory, entry.name);
+    if (entry.isDirectory()) await recordAssetLengths(file);
+    else if (entry.isFile()) {
+      const pathname = `/assets/${relative(assetRoot, file).replaceAll("\\", "/")}`;
+      assetLengths[pathname] = (await stat(file)).size;
+    }
+  }
+}
+await recordAssetLengths(assetRoot);
 await mkdir(resolve(output, "server"), { recursive: true });
 await bundle({
   absWorkingDir: root,
@@ -30,7 +54,10 @@ await bundle({
   minify: true,
   conditions: ["workerd", "browser"],
   external: ["node:*", "cloudflare:workers"],
-  define: { __PORTFOLIO_DOCUMENT__: JSON.stringify(documentHtml) },
+  define: {
+    __PORTFOLIO_DOCUMENT__: JSON.stringify(documentHtml),
+    __PORTFOLIO_ASSET_LENGTHS__: JSON.stringify(assetLengths),
+  },
 });
 // Assets-first hosts serve an index.html before invoking the Worker. Keep the
 // page template in the Worker so every document reflects the saved portfolio.
