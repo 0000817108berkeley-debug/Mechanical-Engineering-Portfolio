@@ -60,8 +60,17 @@ test(
       data.profile.resume.hidden = true;
       data.profile.photo.hidden = true;
       data.work = [];
-      data.projects = [];
-      data.semesters = [];
+      data.projects = [{
+        id: "demo-project", title: "Original project", year: 2026,
+        category: "Design", date: "Spring", cover: "", overview: "", blocks: [],
+      }];
+      data.semesters = [{
+        id: "demo-term", label: "Spring 2026", level: "Junior",
+        courses: [{
+          id: "demo-course", code: "ME 100", title: "Original course",
+          status: "completed", description: "", resources: [],
+        }],
+      }];
       data.certifications = [];
       data.afrotc.photos = [];
       data.nature.photos = [];
@@ -362,6 +371,25 @@ test(
       const name = owner.page.locator("#editor-profile-name");
       await expect(name).toHaveValue(data.profile.name);
       await name.fill("Saved through owner Developer Mode");
+      const openSection = async (label: string, depth = 0) => {
+        await owner.page
+          .getByRole("navigation", { name: "Editable sections" })
+          .getByRole("button", { name: label, exact: true })
+          .click();
+        let form = owner.page.locator(".editor-form");
+        for (let i = 0; i < depth; i++) {
+          form = form.locator(".editor-entry").first();
+          if ((await form.getAttribute("open")) === null)
+            await form.locator(":scope > summary").click();
+        }
+      };
+      const project = owner.page.locator("#editor-projects-0-title");
+      const course = owner.page.locator("#editor-semesters-0-courses-0-title");
+      await openSection("University Projects", 1);
+      await project.fill("Fixture linkage design");
+      await openSection("Coursework", 2);
+      await course.fill("Fixture dynamics lab");
+      await openSection("Summary");
       const saveResponse = owner.page.waitForResponse(
         (response) =>
           response.url().endsWith("/api/portfolio") &&
@@ -383,6 +411,19 @@ test(
       const second = (await (
         await fixture.request("/api/portfolio")
       ).json()) as HostedSnapshot;
+      assert.equal(second.data.projects[0].title, "Fixture linkage design");
+      assert.equal(second.data.semesters[0].courses[0].title, "Fixture dynamics lab");
+      for (const page of [published.page, preview.page]) {
+        await expect(page.locator("#university-projects")).toContainText("Fixture linkage design");
+        await expect(page.locator("#coursework")).toContainText("Fixture dynamics lab");
+      }
+      await owner.page.reload();
+      await expect(name).toHaveValue("Saved through owner Developer Mode");
+      await openSection("University Projects", 1);
+      await expect(project).toHaveValue("Fixture linkage design");
+      await openSection("Coursework", 2);
+      await expect(course).toHaveValue("Fixture dynamics lab");
+      await openSection("Summary");
 
       // A subsequent failure keeps the last server-verified data and explains it.
       failures.add("public");

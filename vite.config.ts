@@ -5,6 +5,11 @@ import { pdfAssets } from "./build/pdf-assets";
 
 export default defineConfig(async ({ command, mode }) => ({
   base: "./",
+  // Keep the running preview's optimized modules separate from other Vite
+  // processes. Replacing its cache mid-session can break lazy PDF imports.
+  cacheDir: command === "serve" && mode === "development"
+    ? "node_modules/.vite-portfolio-preview"
+    : undefined,
   plugins: [
     react(),
     portfolioHead(),
