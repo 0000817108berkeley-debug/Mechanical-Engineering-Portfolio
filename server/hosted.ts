@@ -28,6 +28,7 @@ const bundledAssetLengths =
     : undefined;
 
 const MIME: Record<string, string> = {
+  svg: "image/svg+xml",
   png: "image/png",
   jpg: "image/jpeg",
   jpeg: "image/jpeg",
@@ -614,6 +615,11 @@ export async function handleRequest(
         void object.body.cancel().catch(() => undefined);
         return new Response(null, { status: 304, headers });
       }
+      if (upload[1].endsWith(".svg"))
+        headers.set(
+          "Content-Security-Policy",
+          "sandbox; default-src 'none'; style-src 'unsafe-inline'",
+        );
       headers.set("Accept-Ranges", "bytes");
       if (requestedRange) {
         headers.set(

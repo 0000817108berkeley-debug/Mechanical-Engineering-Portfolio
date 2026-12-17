@@ -150,7 +150,7 @@ test(
         .locator("#editor-customSections-0-entries-0-acquiredHow")
         .fill("Developed in a disposable test example, not a portfolio claim.");
       await skills
-        .getByLabel("Upload square thumbnail (jpg or png)", { exact: true })
+        .getByLabel("Upload square thumbnail", { exact: true })
         .setInputFiles({
           name: "fixture.png",
           mimeType: "image/png",
@@ -162,6 +162,29 @@ test(
       await expect(
         page.locator("#editor-customSections-0-entries-0-thumbnail"),
       ).toHaveValue(/^assets\/uploads\//);
+      const toggle = skills
+        .getByRole("checkbox", { name: "Use SVG for Square thumbnail" })
+        .first();
+      const picker = skills
+        .getByLabel("Upload square thumbnail", { exact: true })
+        .first();
+      await toggle.check();
+      await expect(picker).toHaveAttribute("accept", ".svg");
+      await expect(
+        page.locator("#editor-customSections-0-entries-0-thumbnail"),
+      ).toHaveValue(/\.png$/);
+      await picker.setInputFiles({
+        name: "skill.svg",
+        mimeType: "image/svg+xml",
+        buffer: Buffer.from(
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4"/></svg>',
+        ),
+      });
+      await expect(
+        page.locator("#editor-customSections-0-entries-0-thumbnail"),
+      ).toHaveValue(/\.svg$/);
+      await toggle.uncheck();
+      await expect(picker).toHaveAttribute("accept", /\.png/);
       const uploadedPath = await page
         .locator("#editor-customSections-0-entries-0-thumbnail")
         .inputValue();

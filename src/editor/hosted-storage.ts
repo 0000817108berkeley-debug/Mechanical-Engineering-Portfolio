@@ -41,7 +41,11 @@ function extensionOf(reference: string) {
 }
 function validateAsset(reference: string, bytes: Uint8Array) {
   try {
-    validateAssetBytes(`.${extensionOf(reference)}`, bytes, true);
+    validateAssetBytes(
+      `.${extensionOf(reference)}`,
+      bytes,
+      !reference.startsWith("assets/uploads/"),
+    );
   } catch (error) {
     throw new Error(
       `${error instanceof Error ? error.message : "Invalid asset."} (${reference})`,
@@ -239,7 +243,8 @@ export class HostedPortfolioStorage implements PortfolioStorage {
       validateAsset(reference, bytes);
       const name = reference.split("/").pop()!;
       if (
-        !/\.svg$/i.test(reference) &&
+        (!/\.svg$/i.test(reference) ||
+          reference.startsWith("assets/uploads/")) &&
         (!/^[a-zA-Z0-9_. -]{1,180}$/.test(name) || name.includes(".."))
       )
         throw new Error(
@@ -250,7 +255,10 @@ export class HostedPortfolioStorage implements PortfolioStorage {
     const replacements = new Map<string, string>();
     for (const reference of references) {
       const bytes = decoded.get(reference)!;
-      if (/\.svg$/i.test(reference)) {
+      if (
+        /\.svg$/i.test(reference) &&
+        !reference.startsWith("assets/uploads/")
+      ) {
         const trusted = await readAsset(reference);
         if (
           trusted.length !== bytes.length ||

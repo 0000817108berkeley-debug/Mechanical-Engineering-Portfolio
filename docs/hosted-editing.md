@@ -53,7 +53,7 @@ To restore: sign in → **Import portfolio data** → select your archive → re
 
 The same archive format transfers content between local Developer Mode and the hosted site. Online changes do not automatically update `src/content/portfolio.json`; import a hosted export into the local editor and save when you want a matching repository copy. Local changes do not automatically replace the hosted database; import and save them on the hosted site when ready.
 
-Archives contain portfolio data and assets, not passwords, passkey credentials, or browser sessions. HTTPS links remain links; their remote contents are not downloaded into the archive. The portable media limit is **60 MB total**, with **20 MB per file**. Original bundled SVG assets can round-trip, while new SVG uploads are not accepted. Larger externally hosted media remain external references.
+Archives contain portfolio data and assets, not passwords, passkey credentials, or browser sessions. HTTPS links remain links; their remote contents are not downloaded into the archive. The portable media limit is **60 MB total**, with **20 MB per file**. Original bundled SVGs and static SVG uploads (up to 2 MB each) can round-trip. Larger externally hosted media remain external references.
 
 ## Keeping the site available
 

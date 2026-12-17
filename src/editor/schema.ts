@@ -227,7 +227,7 @@ export const customEntrySchema = obj({
   ...item,
   doNotExpand: optional({ kind: "boolean", label: "Do Not Expand" }),
   title: str("Entry title"),
-  thumbnail: asset("Square thumbnail (JPG or PNG)", "image"),
+  thumbnail: asset("Square thumbnail", "image"),
   thumbnailSample: optional({
     kind: "boolean",
     label: "Thumbnail is a placeholder",
@@ -328,6 +328,8 @@ export const portfolioSchema = obj({
       }),
       linkedin: url("LinkedIn URL"),
       github: url("GitHub URL"),
+      linkedinLogo: optional(asset("LinkedIn logo", "image")),
+      githubLogo: optional(asset("GitHub logo", "image")),
       linksSample: optional({
         kind: "boolean",
         label: "Social links are placeholders",

@@ -57,7 +57,12 @@ import { FILE_LIMIT } from "../assets/validation";
 import "./editor.css";
 
 type Json =
-  string | number | boolean | undefined | Json[] | { [key: string]: Json };
+  | string
+  | number
+  | boolean
+  | undefined
+  | Json[]
+  | { [key: string]: Json };
 type Path = (string | number)[];
 type ArrayChange = { from: number; to: number } | { remove: number };
 interface EditorProps {
@@ -183,7 +188,12 @@ interface FormProps {
   path: Path;
   label: string;
   change: (path: Path, value: Json, arrayChange?: ArrayChange) => void;
-  upload: (file: File, path: Path, kind?: AssetKind) => Promise<void>;
+  upload: (
+    file: File,
+    path: Path,
+    kind?: AssetKind,
+    svg?: boolean,
+  ) => Promise<void>;
   filterText?: string;
   focusedField?: string;
 }
@@ -407,6 +417,7 @@ function FormField({
   filterText,
   focusedField,
 }: FormProps) {
+  const [format, setFormat] = useState<{ source: Json; svg: boolean }>();
   const contentData = useEditorContent();
   const id = `editor-${path.join("-")}`;
   const key = String(path.at(-1));
@@ -550,11 +561,20 @@ function FormField({
     typeof value === "string" &&
     /\.(png|jpe?g|webp|gif|svg)$/i.test(value);
   const fieldError = fieldValueError(schema, value);
-  const accepted = schema.assetKind
-    ? assetExtensions[schema.assetKind]
-        .filter((extension) => extension !== ".svg")
-        .join(",")
-    : ACCEPT;
+  const supportsSvg =
+    !schema.assetKind || assetExtensions[schema.assetKind].includes(".svg");
+  const svg =
+    supportsSvg &&
+    (format && format.source === value
+      ? format.svg
+      : /\.svg(?:[?#]|$)/i.test(String(value)));
+  const accepted = svg
+    ? ".svg"
+    : schema.assetKind
+      ? assetExtensions[schema.assetKind]
+          .filter((extension) => extension !== ".svg")
+          .join(",")
+      : ACCEPT;
   const validationProps = {
     "aria-invalid": fieldError ? (true as const) : undefined,
     "aria-describedby": fieldError ? `${id}-error` : undefined,
@@ -674,6 +694,19 @@ function FormField({
           Use CSS object-position, for example 50% 35% to move the crop upward.
         </small>
       )}
+      {schema.asset && supportsSvg && (
+        <label className="editor-checkbox">
+          <input
+            type="checkbox"
+            checked={svg}
+            aria-label={"Use SVG for " + label}
+            onChange={(event) =>
+              setFormat({ source: value, svg: event.target.checked })
+            }
+          />
+          <span>Use SVG for replacement</span>
+        </label>
+      )}
       {schema.asset && (
         <div className="editor-asset">
           <label className="editor-upload">
@@ -684,16 +717,21 @@ function FormField({
               aria-label={`Upload ${label.toLowerCase()}`}
               onChange={(event) => {
                 const file = event.target.files?.[0];
-                if (file) void upload(file, path, schema.assetKind);
+                if (file) void upload(file, path, schema.assetKind, svg);
                 event.target.value = "";
               }}
             />
           </label>
           <small>
-            Up to 20 MB ·{" "}
-            {schema.assetKind
-              ? accepted.replaceAll(".", "").replaceAll(",", ", ").toUpperCase()
-              : "images, documents, audio, video, or models"}
+            {svg ? "Static SVG · Up to 2 MB" : "Up to 20 MB · "}
+            {svg
+              ? null
+              : schema.assetKind
+                ? accepted
+                    .replaceAll(".", "")
+                    .replaceAll(",", ", ")
+                    .toUpperCase()
+                : "images, documents, audio, video, or models"}
           </small>
           {imagePreview && !fieldError && (
             <MediaImage
@@ -957,19 +995,26 @@ export default function Editor({
   };
   applyUpload.current = (original, path, src) =>
     change(currentUploadPath(original, data, path), src, undefined, true);
-  const upload = async (file: File, path: Path, kind?: AssetKind) =>
+  const upload = async (
+    file: File,
+    path: Path,
+    kind?: AssetKind,
+    svg = false,
+  ) =>
     perform(async () => {
       if (file.size > FILE_LIMIT)
         throw new Error("Choose a file no larger than 20 MB.");
+      const extensions = svg
+        ? [".svg"]
+        : kind
+          ? assetExtensions[kind].filter((ext) => ext !== ".svg")
+          : ACCEPT.split(",");
       if (
-        kind &&
-        !assetExtensions[kind]
-          .filter((extension) => extension !== ".svg")
-          .includes(file.name.slice(file.name.lastIndexOf(".")).toLowerCase())
+        !extensions.includes(
+          file.name.slice(file.name.lastIndexOf(".")).toLowerCase(),
+        )
       )
-        throw new Error(
-          `Choose a ${kind} file. Supported uploads: ${assetExtensions[kind].filter((extension) => extension !== ".svg").join(", ")}.`,
-        );
+        throw new Error("Supported uploads: " + extensions.join(", ") + ".");
       const src = await store.upload(file);
       if (!mounted.current) return;
       applyUpload.current(data, path, src);

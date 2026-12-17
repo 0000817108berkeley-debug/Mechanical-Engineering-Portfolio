@@ -94,7 +94,11 @@ export function SummarySection({
                 aria-label="View LinkedIn link"
                 onClick={() => onExternal("LinkedIn", data.profile.linkedin)}
               >
-                <BrandIcon brand="linkedin" />
+                {data.profile.linkedinLogo ? (
+                  <img alt="" src={asset(data.profile.linkedinLogo)} />
+                ) : (
+                  <BrandIcon brand="linkedin" />
+                )}
               </button>
             )}
             {showSocials && data.profile.github && (
@@ -103,7 +107,11 @@ export function SummarySection({
                 aria-label="View GitHub link"
                 onClick={() => onExternal("GitHub", data.profile.github)}
               >
-                <BrandIcon brand="github" />
+                {data.profile.githubLogo ? (
+                  <img alt="" src={asset(data.profile.githubLogo)} />
+                ) : (
+                  <BrandIcon brand="github" />
+                )}
               </button>
             )}
             <span className="location">

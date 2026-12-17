@@ -5,7 +5,7 @@ Open **Developer Mode → Skills & custom sections**. Older portfolios receive a
 ## Add a skill or entry
 
 1. Expand the Skills section and its **Entries** list, then choose **Add entry**.
-2. Set **Entry title** and upload a square thumbnail, usually a JPG or PNG. Leave it empty for the neutral image placeholder.
+2. Set **Entry title** and upload a square thumbnail, usually a JPG or PNG. Check **Use SVG for replacement** to upload a static SVG logo. Leave it empty for the neutral image placeholder.
 3. Write a **Description** and **How it was acquired / learned**. Use these fields for concrete experience, projects, or training.
 4. Add images, supporting materials, or additional content blocks when useful. These use the same galleries, PDF/media viewers, and modular blocks as the project portfolio.
 5. Preview the entry and save it.

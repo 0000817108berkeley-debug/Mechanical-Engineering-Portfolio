@@ -386,6 +386,35 @@ test("hosted import preflights all bytes and trusted SVGs before any upload", as
   assert.equal(requests, 1);
 });
 
+test("uploaded SVG logos can be restored without an existing hosted file", async (t) => {
+  const data = portfolio();
+  const path = "assets/uploads/000000000000000000000001.svg";
+  data.profile.githubLogo = path;
+  let writes = 0;
+  t.mock.method(globalThis, "fetch", async (input: string) => {
+    assert.equal(input, "/api/upload");
+    writes++;
+    return json({ src: path });
+  });
+  const store = new HostedPortfolioStorage();
+  await assert.rejects(
+    store.importData(
+      archive(data, {
+        [path]: Buffer.from(
+          '<svg xmlns="http://www.w3.org/2000/svg"><script/></svg>',
+        ),
+      }),
+    ),
+    /Unsupported/,
+  );
+  assert.equal(writes, 0);
+  assert.deepEqual(
+    await store.importData(archive(data, { [path]: svg })),
+    data,
+  );
+  assert.equal(writes, 1);
+});
+
 test("SVG restoration rejects SPA fallback and preserves only byte-identical trusted originals", async (t) => {
   const data = portfolio();
   data.profile.universityLogo = "assets/logo.svg";

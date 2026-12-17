@@ -321,6 +321,10 @@ a {
   display: grid;
   place-items: center;
 }
+.social-link img {
+  object-fit: contain;
+}
+.social-link img,
 .social-link svg {
   width: calc(20px * var(--intro-icon-scale, 1.7));
   height: calc(20px * var(--intro-icon-scale, 1.7));

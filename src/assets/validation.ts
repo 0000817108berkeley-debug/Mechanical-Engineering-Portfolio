@@ -1,6 +1,9 @@
+import { validateStaticSvg } from "./static-svg";
+
 /** Browser-safe file checks shared by local/hosted uploads and archive preflight. */
 export const FILE_LIMIT = 20 * 1024 * 1024;
 export const allowedExtensions = new Set([
+  ".svg",
   ".png",
   ".jpg",
   ".jpeg",
@@ -19,17 +22,17 @@ export const allowedExtensions = new Set([
   ".vtt",
 ]);
 
-/** allowSvg checks its format only; the caller must separately establish trust. */
+/** Only original bundled SVGs can bypass static artwork validation. */
 export function validateAssetBytes(
   extension: string,
   bytes: Uint8Array,
-  allowSvg = false,
+  trustedSvg = false,
 ) {
   if (!bytes.length || bytes.length > FILE_LIMIT)
     throw new Error("Each file must be between 1 byte and 20 MB.");
-  if (!allowedExtensions.has(extension) && !(extension === ".svg" && allowSvg))
+  if (!allowedExtensions.has(extension))
     throw new Error(
-      "Unsupported file. Use PNG, JPG, WebP, GIF, PDF, MP3, WAV, OGG, M4A, MP4, WebM, PPTX, GLB, GLTF, or WebVTT. SVG uploads are disabled.",
+      "Unsupported file. Use PNG, JPG, WebP, GIF, PDF, MP3, WAV, OGG, M4A, MP4, WebM, PPTX, GLB, GLTF, or WebVTT. Static SVG logos are also supported.",
     );
   const ascii = String.fromCharCode(...bytes.subarray(0, 16));
   const starts = (...header: number[]) =>
@@ -70,6 +73,10 @@ export function validateAssetBytes(
       throw new Error("Invalid GLTF file.");
     }
   } else if (extension === ".svg") {
+    if (!trustedSvg) {
+      validateStaticSvg(bytes);
+      return extension;
+    }
     let valid = false;
     try {
       const text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);

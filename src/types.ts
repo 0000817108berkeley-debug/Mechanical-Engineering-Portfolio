@@ -172,6 +172,8 @@ export interface PortfolioData {
     universityLogoSample?: boolean;
     linkedin: string;
     github: string;
+    linkedinLogo?: string;
+    githubLogo?: string;
     linksSample?: boolean;
   };
   certifications: (Item & {

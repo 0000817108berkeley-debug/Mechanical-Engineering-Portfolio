@@ -310,6 +310,23 @@ test("hosted uploads enforce ownership, signatures, traversal and size limits be
     const auth = { Cookie: cookie, "X-CSRF-Token": data.csrfToken };
     for (const [name, body] of [
       ["../escape.png", png],
+      ...[
+        "<script/>",
+        '<g onload="bad()"/>',
+        "<foreignObject/>",
+        '<use href="https://example.com"/>',
+        '<path fill="u&#114;l(//example.com)"/>',
+        '<style>@import "external.css"</style>',
+        "<g>",
+      ].map(
+        (markup) =>
+          [
+            "unsafe.svg",
+            Buffer.from(
+              '<svg xmlns="http://www.w3.org/2000/svg">' + markup + "</svg>",
+            ),
+          ] as const,
+      ),
       ["untrusted.svg", Buffer.from("<svg/>")],
       ["fake.png", Buffer.from("<script>bad</script>")],
       ["captions.vtt", Buffer.from("WEBVTTinvalid")],
@@ -336,6 +353,22 @@ test("hosted uploads enforce ownership, signatures, traversal and size limits be
       413,
     );
     assert.equal(f.assets.size, 0);
+    const vector =
+      '<svg xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="a"/></defs><path fill="url(#a)" d="M0 0"/></svg>';
+    const logo = await f.request("/api/upload", {
+      method: "POST",
+      headers: { ...auth, "X-File-Name": "logo.svg" },
+      body: vector,
+    });
+    assert.equal(logo.status, 200);
+    const logoPath = ((await logo.json()) as { src: string }).src;
+    const displayed = await f.request("/" + logoPath);
+    assert.equal(displayed.headers.get("Content-Type"), "image/svg+xml");
+    assert.match(
+      displayed.headers.get("Content-Security-Policy") ?? "",
+      /sandbox/,
+    );
+    assert.equal(await displayed.text(), vector);
     const uploaded = await f.request("/api/upload", {
       method: "POST",
       headers: { ...auth, "X-File-Name": "fixture.png" },
